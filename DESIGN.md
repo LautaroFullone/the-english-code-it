@@ -177,12 +177,12 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 ### Neutral
 - **Brand Navy** (navy, #1b2163): Method and Nosotras grounds, featured program card, icon discs on paper, body text color on paper.
 - **Deep Navy** (navy-deep, #13163d): Page base, the scrolled header bar, Programas, FAQ and the CurvedLoop band ground; headline text on paper.
-- **Indigo** (indigo, #2f2f75): Parte II ground, scrollbar thumb.
+- **Indigo** (indigo, #2f2f75): The light violet ground of the removed Parte II section, kept as a reserved token for a future section (a second stage, a callout band). Today it only colours the scrollbar thumb. Parte II is deliberately not mentioned anywhere on the site: it is an optional extra, and the page sells the two programs (3 and 5 months).
 - **Ink** (ink, #0b0c1e): Footer ground, the "BUG" bar in the closing headline, shadow tint.
 - **Word Bar** (bar, #1f223a): The dark bar behind a single word on paper ("TE BLOQUEÁS.").
 - **Cold Paper** (paper, #f2f4f5): Reading-section ground (with a 6% navy-tinted noise), light text on navy, light buttons and the FAB.
 - **Paper Shade** (paper-shade, #e4e8ec): Reserved second paper tone in the theme.
-- **Lavender** (lavender, #b3b8cc): Quietest text on navy: mono module numbers, Parte II stat labels, footer copy.
+- **Lavender** (lavender, #b3b8cc): Quietest text on navy: mono module numbers, footer copy.
 - **Glitch Cyan** (glitch-cyan, #35d4dd): Exists only as the cyan half of the wordmark's offset.
 
 ### Named Rules

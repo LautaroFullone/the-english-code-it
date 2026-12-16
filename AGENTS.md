@@ -18,7 +18,7 @@ Astro 7 estático, Tailwind CSS 4 (plugin de Vite, tokens en `src/styles/global.
 
 ## Estructura
 
-- `src/pages/index.astro` arma la página en este orden: Hero, Problema, Metodo, Semana, Programas, ParteDos, Testimonios, Nosotras, Profes, Faq, Cinta, Cierre, Footer. Header y WhatsAppFlotante van fuera de `<main>`.
+- `src/pages/index.astro` arma la página en este orden: Hero, Problema, Metodo, Semana, Programas, Testimonios, Nosotras, Profes, Faq, Cinta, Cierre, Footer. Header y WhatsAppFlotante van fuera de `<main>`.
 - `src/sections/*.astro`: una sección por archivo. `src/sections/metodo/Final.astro` es el cuerpo de Metodo (titular, texto y recorrido de 4 módulos).
 - `src/data/site.ts` (contacto, navegación) y `src/data/metodo.ts` (copy del método). Los datos marcados PENDIENTE son de ejemplo.
 - `src/components/`: Grainient y CurvedLoop (React Bits, CurvedLoop editado con `bandColor`, `bandHeight` y `padY`), Header, WhatsAppFlotante, VideoTestimonio, Wordmark, Icon.
