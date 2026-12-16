@@ -1,0 +1,81 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+---
+
+<header class="hdr" data-site-header>
+	<div class="wrap pt-3 md:pt-4">
+		<div class="hdr-bar flex h-14 items-center justify-between gap-6 rounded-2xl pl-5 pr-2 md:h-16">
+			<a href="#top" class="shrink-0 text-[1.05rem] no-underline md:text-[1.2rem]" aria-label="The English Code IT, volver al inicio">
+				<Wordmark />
+			</a>
+
+			<nav aria-label="Secciones" class="hidden lg:block">
+				<ul class="flex items-center gap-1">
+					{
+						nav.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="rounded-lg px-3.5 py-2 text-[0.95rem] font-medium text-pale no-underline transition-colors duration-200 hover:bg-white/10 hover:text-paper"
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<a
+				href={site.calendly}
+				target="_blank"
+				rel="noopener"
+				class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-paper px-4 text-[0.95rem] font-bold text-navy-deep no-underline transition-colors duration-200 hover:bg-red-deep hover:text-white"
+			>
+				<span class="hidden sm:inline">Agendá tu asesoría</span>
+				<span class="sm:hidden">Agendá</span>
+				<Icon name="arrowUpRight" class="icon h-4 w-4" strokeWidth={2.25} />
+			</a>
+		</div>
+	</div>
+</header>
+
+<style>
+	/* Flota sobre el hero: transparente arriba, se oscurece al pasarlo */
+	.hdr {
+		position: fixed;
+		inset: 0 0 auto 0;
+		z-index: 50;
+		pointer-events: none;
+	}
+	.hdr-bar {
+		pointer-events: auto;
+		background: rgb(255 255 255 / 0.07);
+		border: 1px solid rgb(255 255 255 / 0.16);
+		backdrop-filter: blur(12px) saturate(1.3);
+		-webkit-backdrop-filter: blur(12px) saturate(1.3);
+		transition:
+			background-color 0.4s,
+			box-shadow 0.4s,
+			border-color 0.4s;
+	}
+	.hdr[data-scrolled] .hdr-bar {
+		background: rgb(19 22 61 / 0.88);
+		border-color: rgb(255 255 255 / 0.12);
+		box-shadow: 0 18px 40px -22px rgb(11 12 30 / 0.9);
+	}
+</style>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-site-header]');
+	const hero = document.getElementById('top');
+	const update = () => {
+		const limit = (hero?.offsetHeight ?? 600) - 90;
+		header?.toggleAttribute('data-scrolled', window.scrollY > limit);
+	};
+	update();
+	window.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update, { passive: true });
+</script>

@@ -1,0 +1,297 @@
+---
+name: The English Code IT
+description: Inglés para profesionales IT que entienden todo pero se traban al hablar. A navy-and-paper landing in the voice of their Instagram feed.
+colors:
+  navy: "#1b2163"
+  navy-deep: "#13163d"
+  ink: "#0b0c1e"
+  bar: "#1f223a"
+  indigo: "#2f2f75"
+  code-blue: "#444dcc"
+  paper: "#f2f4f5"
+  paper-shade: "#e4e8ec"
+  pale-blue: "#d3d8ea"
+  lavender: "#b3b8cc"
+  red: "#eb3643"
+  red-deep: "#c9202d"
+  glitch-cyan: "#35d4dd"
+typography:
+  display-hero:
+    fontFamily: "Bebas Neue, Oswald, Arial Narrow, sans-serif"
+    fontSize: "clamp(4.25rem, 11.2vw, 11.5rem)"
+    fontWeight: 400
+    lineHeight: 0.86
+    letterSpacing: "0.005em"
+  display:
+    fontFamily: "Bebas Neue, Oswald, Arial Narrow, sans-serif"
+    fontSize: "clamp(3rem, 6.2vw, 5.75rem)"
+    fontWeight: 400
+    lineHeight: 0.9
+    letterSpacing: "0.005em"
+  headline:
+    fontFamily: "Bebas Neue, Oswald, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.4rem, 4.4vw, 3.75rem)"
+    fontWeight: 400
+    lineHeight: 0.9
+    letterSpacing: "0.005em"
+  title:
+    fontFamily: "Figtree Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.33
+  body-lead:
+    fontFamily: "Figtree Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  body:
+    fontFamily: "Figtree Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "JetBrains Mono Variable, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.8rem"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "0.12em"
+  hand:
+    fontFamily: "Caveat, cursive"
+    fontSize: "1.5rem"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "0em"
+rounded:
+  photo-tight: "4px"
+  control: "8px"
+  button: "12px"
+  card: "16px"
+  full: "999px"
+spacing:
+  gutter: "1.25rem"
+  gutter-md: "2.5rem"
+  container: "78rem"
+  row: "1.75rem"
+  block: "5rem"
+  section: "6rem"
+  section-md: "9rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.red-deep}"
+    textColor: "#ffffff"
+    rounded: "{rounded.button}"
+    padding: "0 1.6rem"
+    height: "3.5rem"
+  button-primary-hover:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.navy-deep}"
+  button-ghost:
+    textColor: "{colors.paper}"
+    rounded: "{rounded.button}"
+    padding: "0 1.6rem"
+    height: "3.5rem"
+  button-ghost-hover:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.navy-deep}"
+  button-ghost-dark:
+    textColor: "{colors.navy-deep}"
+    rounded: "{rounded.button}"
+    padding: "0 1.6rem"
+    height: "3.5rem"
+  button-ghost-dark-hover:
+    backgroundColor: "{colors.navy-deep}"
+    textColor: "{colors.paper}"
+  header-cta:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.navy-deep}"
+    rounded: "{rounded.control}"
+    padding: "0 1rem"
+    height: "2.75rem"
+  header-cta-hover:
+    backgroundColor: "{colors.red-deep}"
+    textColor: "#ffffff"
+  whatsapp-fab:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.navy-deep}"
+    rounded: "{rounded.full}"
+    padding: "0.75rem 1.25rem 0.75rem 1rem"
+    height: "3.5rem"
+  word-bar:
+    backgroundColor: "{colors.bar}"
+    textColor: "{colors.paper}"
+    padding: "0.08em 0.16em 0"
+  card-paper:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.navy-deep}"
+    rounded: "{rounded.card}"
+    padding: "2.75rem"
+  card-navy:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.card}"
+    padding: "2.75rem"
+  chat-bubble:
+    backgroundColor: "#ffffff"
+    textColor: "{colors.navy-deep}"
+    rounded: "{rounded.card}"
+    padding: "1rem 1.25rem"
+---
+
+# Design System: The English Code IT
+
+## Overview
+
+**Creative North Star: "The Feed, Unmuted"**
+
+The site is their Instagram line set at web scale: deep navy grounds, cold paper reading sections, condensed caps that do the talking, and one red note that points at the action. Sections alternate between navy-family grounds (navy, deep navy, indigo, ink) and textured paper, each a full-bleed band with generous vertical air and left-aligned type. Hierarchy comes from scale contrast, not from decoration: display headlines are enormous, body copy is quiet and short-measured.
+
+Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in three places only (the hero's Grainient field and headline landing, the CurvedLoop band, the testimonial videos on click); everything else is still and fast.
+
+Confirmed rejections: cream or warm paper grounds; stock-photo academy heroes; dark terminal costume; eyebrow or kicker labels above headings.
+
+**Key Characteristics:**
+- Navy-family grounds alternating with cool grey-white textured paper.
+- Bebas Neue display caps at viewport scale over a quiet Figtree body.
+- Red as a single rationed note per screen, owned by the primary CTA when one is present.
+- Single-word bars, one handwritten accent pair, mono reserved for meta.
+- Hairline-ruled lists instead of boxed cards for most sequences.
+
+## Colors
+
+A cold, saturated navy world with one hot red and a family of pale blue-greys for reading.
+
+### Primary
+- **Signal Red** (red, #eb3643): The brand red. Hero pivot-word block ("MÉTODO."), CurvedLoop separators, the red corner of the hero and closing gradients, module-title hover, text selection.
+- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
+
+### Secondary
+- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients.
+- **Pale Blue** (pale-blue, #d3d8ea): Secondary text on navy grounds (subtitles, list copy, FAQ answers), the "INGLÉS." word in the hero, alternate chat bubble, focus ring on dark.
+
+### Neutral
+- **Brand Navy** (navy, #1b2163): Method and Nosotras grounds, featured program card, icon discs on paper, body text color on paper.
+- **Deep Navy** (navy-deep, #13163d): Page base, header, Programas, FAQ, CurvedLoop band ground; headline text on paper.
+- **Indigo** (indigo, #2f2f75): Parte II ground, the CurvedLoop band fill, scrollbar thumb.
+- **Ink** (ink, #0b0c1e): Footer ground, the "BUG" bar in the closing headline, shadow tint.
+- **Word Bar** (bar, #1f223a): The dark bar behind a single word on paper ("TE BLOQUEÁS.").
+- **Cold Paper** (paper, #f2f4f5): Reading-section ground (with a 6% navy-tinted noise), light text on navy, light buttons and the FAB.
+- **Paper Shade** (paper-shade, #e4e8ec): Reserved second paper tone in the theme.
+- **Lavender** (lavender, #b3b8cc): Quietest text on navy: mono module numbers, Parte II stat labels, footer copy.
+- **Glitch Cyan** (glitch-cyan, #35d4dd): Exists only as the cyan half of the wordmark's offset.
+
+### Named Rules
+**The One Red Note Rule.** Red appears as one note per screen: the action, or the pivot word. When a red primary CTA is on screen it wins, and no other red competes in that section. The hero is the one authored pair: the pinned red "MÉTODO." block and the red CTA it leads to. Secondary actions (header CTA, FAB) stay paper and turn red only on hover.
+
+**The Cold Paper Rule.** Paper sections are cool grey-white (paper) with navy-tinted grain. Never cream, never warm off-white.
+
+## Typography
+
+**Display Font:** Bebas Neue (with Oswald, Arial Narrow)
+**Body Font:** Figtree Variable (with ui-sans-serif, system-ui)
+**Label/Mono Font:** JetBrains Mono Variable (with ui-monospace)
+**Accent Font:** Caveat 500
+
+**Character:** Shouty condensed caps carry every headline, set tight and huge; a friendly geometric sans keeps the reading calm. Mono and handwriting are spices, measured out.
+
+### Hierarchy
+- **Display Hero** (400, clamp(4.25rem, 11.2vw, 11.5rem), 0.86): The hero headline only, one colour per word.
+- **Display** (400, clamp(3rem, 6.2vw, 5.75rem), 0.9): Section h2s, uppercase. Closing headline runs larger (to 7.5rem); program numbers ("3 meses") run to 7rem at 0.82.
+- **Headline** (400, clamp(2.4rem, 4.4vw, 3.75rem), 0.9): Sub-headings inside sections, pull statements ("Nosotras pensamos distinto."), pillar and card titles at 2.4 to 2.6rem, module names.
+- **Title** (Figtree 700, 1.25 to 1.5rem): List-row heads (scenes, week items, teacher names) and FAQ questions (600, 1.25rem).
+- **Body Lead** (400, 1.125rem, 1.625): Section intros and subtitles, 30 to 38rem max width.
+- **Body** (400, 1.0625rem, 1.6): Row copy, 30 to 36rem max width. `text-wrap: pretty` on paragraphs, `balance` on headings.
+- **Label** (JetBrains Mono 500, 0.72 to 0.85rem, 0.08 to 0.16em tracking, often uppercase): Times, numbering, meta, stat labels, sign-off, status row.
+- **Hand** (Caveat 500, 1.5rem or 0.78em of the parent display line): The handwritten aside.
+
+### Named Rules
+**The Two Hands Rule.** Caveat appears at most twice per page. Today: "skill profesional." closing the method headline, and the polaroid caption "De chicas, juntas." A third use means one of the others goes.
+
+**The Mono Is Meta Rule.** JetBrains Mono is only for times, numbers, meta and short labels (09:30, 01, "1:1 · 60 min · Meet", the sign-off). Never for sentences or prose.
+
+**The No Kicker Rule.** No eyebrow or kicker label sits above a heading. The heading opens the section; context goes beside or below it.
+
+## Layout
+
+One centred container, `min(100% - 2.5rem, 78rem)`, widening the gutter to 2.5rem per side from 768px. Sections are full-bleed colour bands with 6rem vertical padding on mobile and 8 to 9rem from md. Inside, blocks are separated by 5 to 7rem.
+
+Desktop compositions are asymmetric two-column grids (roughly 1fr to 1.6fr, 5rem gap at lg): a headline column against a ruled list, or a photo against copy. Lists are three to five hairline-ruled rows (1.75 to 2.25rem vertical padding) with a fixed-width lead column (time, number or icon disc) and a copy column. Program and "qué es / qué no es" pairs sit in two equal columns with a 1.5rem gap. Everything stacks to a single column below lg; the testimonial videos become a horizontal snap row (78% then 46% columns) below md; hero CTAs stack full-width below sm.
+
+The hero fills the viewport under the 4 to 4.5rem sticky header, headline left-aligned, with a mono status row pinned to its bottom edge.
+
+## Elevation & Depth
+
+Depth is mostly tonal: alternating navy and paper bands, and navy cards on paper. Shadows are soft, low and navy-tinted, used only where something sits physically on top of something else.
+
+### Shadow Vocabulary
+- **Lifted CTA** (`box-shadow: 0 10px 28px -10px rgb(11 12 30 / 0.7)`): The hero primary button over the gradient.
+- **Floating Disc** (`box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65)`): The WhatsApp FAB and the testimonial play disc (0.8 alpha).
+- **Pinned Print** (`box-shadow: 0 18px 40px -14px rgb(11 12 30 / 0.7)`): The rotated polaroid.
+- **Bubble** (`box-shadow: 0 6px 18px -10px rgb(19 22 61 / 0.35)`): Chat bubbles on paper.
+- **Word Lift** (`box-shadow: 0 0.12em 0.4em rgb(11 12 30 / 0.35)`): The red hero word block.
+
+### Named Rules
+**The Soft Navy Shadow Rule.** Every shadow is a negative-spread blur tinted with ink or deep navy. No hard offset shadows, no grey shadows.
+
+## Shapes
+
+Gently rounded, never pill-everything. Buttons are 12px; nav links and the header CTA 8px; cards, photos, video frames and chat bubbles 16px; the FAB, icon discs and FAQ toggles are full circles; the polaroid and focus ring use a tight 4px. Word bars are square-cornered blocks. Lists and stats are drawn with hairline rules (white at 15 to 20% on navy, navy at 20% on paper) rather than boxes. The one tilted object is the polaroid (rotate 4deg).
+
+## Components
+
+### Buttons
+Big, bold and few: two per action row at most.
+- **Shape:** gently rounded (12px), 3.5rem tall, Figtree 700 at 1.125rem, 1.6rem side padding.
+- **Primary:** Action Red fill, white text, trailing arrow. Used for the Calendly booking: hero, featured program card, closing section.
+- **Hover / Focus:** primary flips to paper with deep navy text and the arrow slides 4px right; all buttons press 1px down at 99% scale on active; 0.25s expo-out. Focus is a 2px pale-blue outline (navy on paper) at 3px offset.
+- **Ghost:** 1.5px paper border at 55%, paper text, fills paper on hover. Used for "Escribinos por WhatsApp" next to the primary.
+- **Ghost Dark:** the paper-ground version, 1.5px deep navy border at 40%, fills deep navy on hover.
+
+### Cards / Containers
+- **Corner Style:** 16px.
+- **Background:** paper card on navy, navy or deep navy card on paper; the featured option is the navy one with a 15% white ring.
+- **Shadow Strategy:** none; contrast does the lifting (see Elevation).
+- **Internal Padding:** 2rem, 2.5 to 2.75rem from md.
+
+### Navigation
+Solid deep navy sticky header with a 10% white bottom hairline, 4rem tall (4.5rem md). Glitch wordmark left, four Figtree 500 anchors centre in pale blue (8px rounded hover wash at 8% white, text to paper; hidden below lg), and a paper CTA right that turns Action Red on hover.
+
+### Ruled List Row
+The workhorse sequence: hairline top rule, last row closes with a bottom rule. A fixed lead column holds a mono time or number, or a 44px navy icon disc; then a Figtree title and body copy. The module list dims siblings to 45% on hover and turns the hovered title Signal Red.
+
+### Word Bar
+A solid block behind one word or short phrase inside a display headline, padded 0.08em 0.16em 0, square corners. Dark (Word Bar on paper, Ink on the closing gradient) by default; the hero's "MÉTODO." is the red version and counts as that screen's red note.
+
+### Glitch Wordmark
+"THE ENGLISH CODE" in Figtree 900 italic, paper with a 2px Signal Red and Glitch Cyan offset; a short stepped jolt on hover or focus (off under reduced motion). The footer repeats the name plain, without the glitch.
+
+### Grainient Hero Field
+React Bits Grainient filling the hero: deep navy to navy to indigo to code blue to red at 118deg, slow drift, cursor stir, static CSS gradient fallback. The closing section reuses the same palette as a still CSS gradient with grain, not a second WebGL field.
+
+### CurvedLoop Band
+React Bits CurvedLoop: one wave-shaped indigo band on deep navy carrying their phrases in Bebas caps, paper text, Signal Red separators.
+
+### WhatsApp FAB
+Round 3.5rem disc, icon only: code-blue fill, paper glyph and 2px paper ring, Floating Disc shadow, flips to paper with a navy glyph on hover. Appears only after the hero leaves and hides over the closing section.
+
+### Chat Bubbles and Video Cards
+Testimonial messages are 16px bubbles alternating white (left) and pale blue (right) with a mono name. Video cards are 9:16 navy-gradient frames with the name in display caps and a centred play disc; the video loads only on click.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep paper sections on Cold Paper (#f2f4f5) with the navy-tinted grain.
+- **Do** give each screen one red note, and let the red primary CTA own it when present.
+- **Do** put a dark bar behind single words for emphasis ("TE BLOQUEÁS.", "BUG"); in the hero, "MÉTODO." carries the red version.
+- **Do** use mono for times, numbering, meta and short labels only.
+- **Do** separate list items with hairline rules and a fixed lead column instead of boxing each one.
+- **Do** keep motion to the hero field and headline landing, the one CurvedLoop band, and click-to-play video; honour reduced motion.
+
+### Don't:
+- **Don't** use cream or warm off-white grounds.
+- **Don't** put an eyebrow or kicker label above a heading.
+- **Don't** use Caveat more than twice on a page.
+- **Don't** set prose, sentences or body copy in mono.
+- **Don't** apply the glitch effect to anything but the navbar wordmark.
+- **Don't** add a second CurvedLoop marquee or use the Grainient outside the hero.
+- **Don't** place a second red element in a section whose red CTA is visible.
+- **Don't** use hard offset shadows or grey shadows.

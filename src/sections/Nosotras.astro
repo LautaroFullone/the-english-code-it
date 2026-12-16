@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import jardin from '../assets/fotos/tati-vicky-jardin.jpg';
+import deChicas from '../assets/fotos/de-chicas.jpg';
+---
+
+<section id="nosotras" class="bg-navy py-24 md:py-36" aria-labelledby="nosotras-title">
+	<div class="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
+		<div class="relative">
+			<Image
+				src={jardin}
+				alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín."
+				widths={[480, 817]}
+				sizes="(min-width: 1024px) 40rem, 92vw"
+				class="aspect-[817/500] w-full rounded-2xl object-cover"
+				loading="lazy"
+			/>
+			<figure class="polaroid absolute -bottom-10 right-4 w-[38%] max-w-[13rem] md:-bottom-14 md:-right-6">
+				<Image src={deChicas} alt="Tati y Vicky de chicas, abrazadas." widths={[220, 440]} sizes="13rem" class="w-full" loading="lazy" />
+				<figcaption class="hand pt-2 text-center text-[1.5rem] text-navy-deep">De chicas, juntas.</figcaption>
+			</figure>
+		</div>
+
+		<div class="mt-8 lg:mt-0">
+			<h2 id="nosotras-title" class="display text-[clamp(3.2rem,6vw,5.5rem)]">Somos Tati y Vicky</h2>
+			<div class="mt-8 max-w-[36rem] space-y-4 text-lg leading-relaxed text-pale">
+				<p>
+					Nacimos en Buenos Aires, estudiamos inglés desde chicas y somos profesoras recibidas. En 2020 fundamos English Station, una academia
+					online.
+				</p>
+				<p>
+					Cuando empezamos a dar clases a profesionales escuchábamos siempre lo mismo: <em class="text-paper not-italic">«Sé inglés, pero no puedo hablarlo»</em>.
+				</p>
+				<p>
+					Después Tati trabajó varios años en una empresa de software y vio de cerca a gente muy fuerte técnicamente perder oportunidades
+					internacionales por no poder explicar sus ideas en inglés. De ahí nacieron The English Code y el método T-TECH.
+				</p>
+			</div>
+			<p class="display mt-10 text-[clamp(2.4rem,4vw,3.2rem)] text-paper">Nosotras pensamos distinto.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.polaroid {
+		background: var(--color-paper);
+		padding: 0.6rem 0.6rem 0.4rem;
+		transform: rotate(4deg);
+		box-shadow: 0 18px 40px -14px rgb(11 12 30 / 0.7);
+		border-radius: 4px;
+	}
+</style>

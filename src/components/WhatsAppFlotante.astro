@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<a
+	href={site.whatsapp}
+	target="_blank"
+	rel="noopener"
+	class="wa-flotante fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full no-underline md:bottom-7 md:right-7"
+	aria-label="Escribinos por WhatsApp"
+	data-visible="false"
+>
+	<Icon name="whatsapp" class="icon h-7 w-7" />
+</a>
+
+<style>
+	.wa-flotante {
+		background: var(--color-code);
+		color: var(--color-paper);
+		border: 2px solid rgb(242 244 245 / 0.9);
+		box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65);
+		transition:
+			transform 0.45s var(--ease-out-expo),
+			opacity 0.3s var(--ease-out-expo),
+			background-color 0.2s,
+			color 0.2s;
+	}
+	.wa-flotante:hover {
+		background: var(--color-paper);
+		color: var(--color-navy-deep);
+	}
+	/* Aparece cuando el hero, que ya tiene el botón, sale de pantalla */
+	.wa-flotante[data-visible='false'] {
+		opacity: 0;
+		transform: translateY(1.5rem);
+		pointer-events: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.wa-flotante {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const fab = document.querySelector<HTMLElement>('.wa-flotante');
+	const hero = document.getElementById('top');
+	const cierre = document.getElementById('asesoria');
+	if (fab && hero) {
+		let pastHero = false;
+		let atClose = false;
+		const sync = () => (fab.dataset.visible = String(pastHero && !atClose));
+		new IntersectionObserver(([e]) => {
+			pastHero = !e.isIntersecting;
+			sync();
+		}).observe(hero);
+		if (cierre)
+			new IntersectionObserver(([e]) => {
+				atClose = e.isIntersecting;
+				sync();
+			}).observe(cierre);
+	}
+</script>

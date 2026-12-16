@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	nombre: string;
+	rol: string;
+	/** MP4 en /public/videos. Sin src, la tarjeta queda como placeholder. */
+	src?: string;
+	poster?: string;
+}
+
+const { nombre, rol, src, poster } = Astro.props;
+---
+
+<figure class="video-testimonio relative">
+	<div class="frame relative aspect-[9/16] overflow-hidden rounded-2xl" data-src={src} data-poster={poster}>
+		<button
+			type="button"
+			class="cover absolute inset-0 flex w-full flex-col items-start justify-end p-7 text-left disabled:cursor-default"
+			aria-label={src ? `Reproducir el testimonio de ${nombre}, ${rol}` : `Testimonio de ${nombre}: video pendiente`}
+			disabled={!src}
+		>
+			{poster && <img src={poster} alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />}
+						<span class="play absolute left-1/2 top-[42%] grid -translate-x-1/2 -translate-y-1/2 h-[4.5rem] w-[4.5rem] place-items-center self-center rounded-full bg-paper text-navy-deep">
+				<Icon name="play" class="icon ml-1 h-7 w-7" strokeWidth={2} />
+			</span>
+			<span class="relative">
+				<span class="display block text-[3.2rem] leading-[0.9] text-paper">{nombre}</span>
+				<span class="mt-1 block text-lg font-semibold leading-tight text-pale">{rol}</span>
+				{!src && <span class="mt-4 block font-mono text-[0.8rem] text-pale">Video pendiente</span>}
+			</span>
+		</button>
+	</div>
+	<figcaption class="sr-only">{nombre}, {rol}</figcaption>
+</figure>
+
+<style>
+	.cover {
+		background:
+			radial-gradient(90% 55% at 100% 100%, rgb(68 77 204 / 0.5), rgb(68 77 204 / 0) 70%),
+			linear-gradient(165deg, var(--color-navy) 0%, var(--color-navy-deep) 70%);
+	}
+	.play {
+		box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.8);
+		transition: transform 0.4s var(--ease-out-expo);
+	}
+	.cover:not(:disabled):hover .play {
+		transform: scale(1.08);
+	}
+	.cover:disabled .play {
+		background: rgb(242 244 245 / 0.14);
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.video-testimonio .frame').forEach((frame) => {
+		const button = frame.querySelector<HTMLButtonElement>('.cover');
+		const src = frame.dataset.src;
+		if (!button || !src) return;
+		button.addEventListener('click', () => {
+			const video = document.createElement('video');
+			video.src = src;
+			video.controls = true;
+			video.playsInline = true;
+			video.autoplay = true;
+			video.preload = 'auto';
+			if (frame.dataset.poster) video.poster = frame.dataset.poster;
+			video.className = 'absolute inset-0 h-full w-full object-cover bg-ink';
+			frame.appendChild(video);
+			button.remove();
+			video.focus();
+		});
+	});
+</script>

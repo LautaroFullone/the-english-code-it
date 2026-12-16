@@ -1,0 +1,29 @@
+{
+  "title": "The English Code IT · dirección fijada por vos",
+  "question": "Esta es la dirección con tus indicaciones. Confirmala o ajustala con un comentario.",
+  "options": [
+    {
+      "id": "r3-gradient",
+      "kind": "grounded",
+      "label": "Gradiente de marca, tipografía al frente",
+      "lineage": "Tu demo anterior y su feed: marino, índigo y rojo con grano",
+      "thesis": "Un hero de gradiente vivo marino→índigo→rojo con grano, donde el titular condensado es el protagonista y cada palabra tiene su color.",
+      "palette": ["#13163D", "#1B2163", "#444DCC", "#EB3643", "#F2F4F5", "#D3D8EA"],
+      "materials": ["gradiente con grano que se mueve lento", "papel frío #F2F4F5 (no crema) para las secciones de lectura", "pastillas y etiquetas mono, un acento manuscrito"],
+      "viewport": "Header sólido y uniforme marino oscuro con el logo glitch (el único glitch de la web), cuatro anclas y el botón de asesoría; debajo, el gradiente a pantalla completa con «NO ES TU INGLÉS.» en blanco con «INGLÉS» en azul pálido, «ES EL MÉTODO.» con «MÉTODO» en rojo, bajada corta y dos acciones: asesoría gratis y TECH por WhatsApp.",
+      "risk": "Es la estructura más conocida de la categoría (Open English, Lingoda, Preply la usan): la diferencia la tienen que hacer el titular, la voz de ellas y las secciones de abajo.",
+      "raised": [
+        {"from": "challenger-glazier", "raise": "El rojo es una sola nota por pantalla: la acción o la palabra que gira."},
+        {"from": "challenger-specimen", "raise": "Jerarquía por contraste de escala: condensadas enormes contra etiquetas mono chicas."},
+        {"from": "challenger-jacquard", "raise": "El programa como secuencia numerada (semana 01→12), no como grilla de tarjetas iguales."},
+        {"from": "r1-challenger-versailles", "raise": "El movimiento va en secuencia y en pocos lugares: hero, una cinta y los testimonios."}
+      ],
+      "comp": ".impeccable/mocks/decision/r3-gradient.png",
+      "html": ".impeccable/mocks/decision/r3-gradient.html"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": false,
+  "steer": true
+}

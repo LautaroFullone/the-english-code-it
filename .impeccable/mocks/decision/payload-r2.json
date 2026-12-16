@@ -1,0 +1,60 @@
+{
+  "title": "The English Code IT · mundo visual (registro seguro)",
+  "question": "Tres direcciones conocidas, todas con «No es tu inglés. Es el método.» y color por palabra. Elegí una, o la estándar.",
+  "options": [
+    {
+      "id": "r2-cover",
+      "kind": "grounded",
+      "label": "Tapa de revista marina",
+      "lineage": "Tapas tipográficas de revista con la persona delante del título",
+      "thesis": "Un titular gigante de borde a borde sobre marino, con Tati y Vicky recortadas delante de las letras, como tapa de revista.",
+      "palette": ["#1B2163", "#F2F4F5", "#EB3643", "#D3D8EA", "#13163D"],
+      "materials": ["marino plano a sangre", "foto recortada sobre la tipografía", "pastillas mono blancas"],
+      "viewport": "Header marino uniforme con el logo glitch; «NO ES TU INGLÉS.» enorme en blanco con «INGLÉS» en rojo, Tati y Vicky recortadas tapando parte de las letras; «ES EL MÉTODO.» debajo en azul pálido; asesoría en un botón rojo sólido.",
+      "risk": "Muy reconocible y efectiva, pero la tapa con persona delante del título es un recurso conocido; depende de un buen recorte de la foto.",
+      "comp": ".impeccable/mocks/decision/r2-cover.png",
+      "html": ".impeccable/mocks/decision/r2-cover.html"
+    },
+    {
+      "id": "r2-glitch",
+      "kind": "grounded",
+      "label": "Glitch de marca",
+      "lineage": "El desfasaje rojo y cian de su logo, llevado a sistema",
+      "thesis": "El error de su logo es el lenguaje: «INGLÉS» tiembla en rojo y cian como un bug y «MÉTODO» aterriza limpio.",
+      "palette": ["#13163D", "#F2F4F5", "#EB3643", "#3AD7E0", "#1B2163"],
+      "materials": ["desfasaje RGB del logo", "marino sólido", "etiquetas mono tipo <tag>"],
+      "viewport": "Pantalla tipográfica completa sobre marino oscuro: «NO ES TU INGLÉS.» con «INGLÉS» glitcheando en rojo/cian, «ES EL MÉTODO.» firme con «MÉTODO» en rojo; header uniforme con el logo glitch y un solo botón de asesoría.",
+      "risk": "El glitch abusado cansa y roza lo «tech oscuro»: va solo en el titular, el logo y un par de momentos.",
+      "comp": ".impeccable/mocks/decision/r2-glitch.png",
+      "html": ".impeccable/mocks/decision/r2-glitch.html"
+    },
+    {
+      "id": "r2-syntax",
+      "kind": "grounded",
+      "label": "Inglés con resaltado de sintaxis",
+      "lineage": "Los temas de color de un editor de código, aplicados al idioma",
+      "thesis": "Cada palabra lleva el color de su rol como en un editor: lo que creés en gris de comentario, el método en colores de keyword.",
+      "palette": ["#1B2163", "#F2F4F5", "#EB3643", "#B3B8CC", "#D3D8EA"],
+      "materials": ["marino como tema de editor", "números de línea en mono", "fotos reales para no caer en lo oscuro"],
+      "viewport": "Header uniforme como barra de pestañas; «No es tu inglés.» en lavanda tipo comentario con números de línea, «Es el método.» enorme en blanco y rojo; asesoría como botón sólido.",
+      "risk": "Es la que más mezcla IT y educación, pero tiende al «hacker oscuro» si el editor gana a las personas.",
+      "comp": ".impeccable/mocks/decision/r2-syntax.png",
+      "html": ".impeccable/mocks/decision/r2-syntax.html"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Landing de academia online (Open English, Lingoda, Preply)",
+    "thesis": "La estructura que usan Open English, Lingoda y Preply, con su paleta y hecha impecable.",
+    "palette": ["#1B2163", "#3B3FC4", "#E0342F", "#FFFFFF"],
+    "materials": ["gradiente con grano", "tarjetas redondeadas", "fila de stats"],
+    "viewport": "Titular centrado sobre gradiente marino-rojo, dos botones y una fila de stats.",
+    "risk": "Se ve como cualquier academia online, por diseño.",
+    "comp": ".impeccable/mocks/decision/canon.png",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}

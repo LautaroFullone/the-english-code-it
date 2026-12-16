@@ -1,0 +1,75 @@
+---
+import Icon from '../components/Icon.astro';
+
+// Escenas de un día de trabajo: los horarios son ilustrativos.
+const escenas = [
+	{
+		hora: '09:30',
+		lugar: 'Daily',
+		texto: 'Entendés todo lo que dicen. Cuando te toca hablar, la respuesta no sale.'
+	},
+	{
+		hora: '11:00',
+		lugar: 'Entrevista técnica',
+		texto: 'Sabés la respuesta. Tu cabeza traduce, las palabras no salen y la oportunidad se va.'
+	},
+	{
+		hora: '16:00',
+		lugar: 'Meeting con stakeholders',
+		texto: 'Tenés que explicar tu trabajo y defender una idea. Te quedás en mute.'
+	}
+];
+---
+
+<section id="contenido" class="paper py-24 md:py-36" aria-labelledby="problema-title">
+	<div class="wrap grid gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+		<div>
+			<h2 id="problema-title" class="display text-[clamp(3.25rem,7vw,6rem)] text-navy-deep">
+				Sabés lo que hacés…
+				<span class="block">pero en inglés</span>
+				<span class="block"><span class="bar">te bloqueás.</span></span>
+			</h2>
+			<p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-navy">
+				Estudiaste inglés de la forma tradicional. Lo leés, lo escuchás, lo entendés. Pero cuando importa, en la entrevista o en la
+				meeting, te quedás en blanco.
+			</p>
+		</div>
+
+		<ol class="self-end" aria-label="Un día cualquiera">
+			{
+				escenas.map((e) => (
+					<li class="escena grid grid-cols-[4.5rem_1fr] gap-x-5 border-t border-navy/20 py-7 last:border-b md:grid-cols-[5.5rem_1fr]">
+						<span class="pt-1 font-mono text-sm font-medium tabular-nums text-code">{e.hora}</span>
+						<div>
+							<h3 class="text-xl font-bold text-navy-deep">
+								{e.lugar}
+								<Icon name="micOff" class="icon ml-1.5 inline-block h-[1.05rem] w-[1.05rem] -translate-y-px align-middle text-red-deep" strokeWidth={2.25} />
+							</h3>
+							<p class="mt-1.5 max-w-[32rem] leading-relaxed text-navy">{e.texto}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+
+	<div class="wrap mt-20 md:mt-28">
+		<p class="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+			<a href="#metodo" class="group inline-flex items-center gap-2 font-semibold text-navy no-underline">
+				<span class="underline decoration-navy/40 group-hover:decoration-navy">Mirá el método</span>
+				<Icon name="arrowRight" class="icon h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.25} />
+			</a>
+		</p>
+	</div>
+</section>
+
+<style>
+	/* Barra oscura detrás de una palabra, como en sus piezas de papel */
+	.bar {
+		display: inline-block;
+		background: var(--color-bar);
+		color: var(--color-paper);
+		padding: 0.08em 0.16em 0;
+		margin-top: 0.06em;
+	}
+</style>

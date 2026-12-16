@@ -1,0 +1,42 @@
+---
+import '@fontsource/bebas-neue/400.css';
+import '@fontsource/caveat/500.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'The English Code IT · Inglés para profesionales IT',
+	description = 'No es tu inglés. Es el método. Entrenamos tu inglés para entrevistas, meetings y stakeholders con el método T-TECH: 100% speaking. Agendá tu asesoría gratis.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#13163d" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+	</head>
+	<body>
+		<a
+			href="#contenido"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2 focus:text-navy-deep"
+			>Ir al contenido</a
+		>
+		<slot />
+	</body>
+</html>

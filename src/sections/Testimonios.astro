@@ -1,0 +1,64 @@
+---
+import VideoTestimonio from '../components/VideoTestimonio.astro';
+
+// PENDIENTE: confirmar con Tati y Vicky que cada alumno está de acuerdo en aparecer con nombre y cara.
+// Cuando lleguen los MP4, van a /public/videos y se pasa `src="/videos/christian.mp4"`.
+const videos = [
+	{ nombre: 'Christian', rol: 'Software Developer' },
+	{ nombre: 'Agustina', rol: 'Functional Analyst' },
+	{ nombre: 'Mauricio', rol: 'Ingeniero Electrónico' }
+];
+
+const mensajes = [
+	{ nombre: 'Eze', texto: 'Desde el minuto cero hablando inglés.' },
+	{ nombre: 'Nico', texto: '…preguntas que no me hicieron nunca en otros lados.' },
+	{ nombre: 'Una alumna', texto: 'Sentí que el programa era diferente a lo que había probado antes.' },
+	{ nombre: 'Calvin', texto: 'De a poquitos voy mejorando.' }
+];
+---
+
+<section id="testimonios" class="paper py-24 md:py-36" aria-labelledby="testimonios-title">
+	<div class="wrap">
+		<div>
+			<h2 id="testimonios-title" class="display text-[clamp(3rem,6.2vw,5.75rem)] text-navy-deep">
+				Dejaron de quedarse en <span class="text-red-deep">mute</span>
+			</h2>
+			<p class="mt-5 max-w-[30rem] text-lg leading-relaxed text-navy">Lo cuentan nuestros alumnos, con sus palabras.</p>
+		</div>
+
+		<div class="mt-14 grid grid-flow-col auto-cols-[78%] gap-5 overflow-x-auto pb-4 [scrollbar-width:thin] sm:auto-cols-[46%] md:grid-flow-row md:grid-cols-3 md:overflow-visible md:pb-0">
+			{videos.map((v) => <VideoTestimonio nombre={v.nombre} rol={v.rol} />)}
+		</div>
+
+		<div class="mt-20 grid gap-12 md:mt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+			<figure class="rounded-2xl bg-navy-deep p-8 text-paper md:p-11">
+				<blockquote>
+					<p class="display text-[clamp(2.4rem,4vw,3.4rem)] leading-[0.95]">
+						Simuló la entrevista con su profe. Pasó a la instancia con el <span class="text-pale">VP</span>.
+					</p>
+				</blockquote>
+				<figcaption class="mt-6 max-w-[32rem] leading-relaxed text-pale">
+					<strong class="font-semibold text-paper">Tici</strong> preparó con su profe una entrevista con una Sr. Manager de una multinacional y avanzó a la instancia con el VP. De la profe destaca «su
+					calidez y gran profesionalismo».
+				</figcaption>
+			</figure>
+
+			<ul class="chat flex flex-col justify-center gap-4" aria-label="Mensajes de alumnos">
+				{
+					mensajes.map((m, i) => (
+						<li class:list={['bubble max-w-[30rem] rounded-2xl px-5 py-4', i % 2 ? 'self-end bg-pale text-navy-deep' : 'self-start bg-white text-navy-deep']}>
+							<p class="text-lg leading-snug">«{m.texto}»</p>
+							<p class="mt-1.5 font-mono text-xs font-medium text-code">{m.nombre}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.bubble {
+		box-shadow: 0 6px 18px -10px rgb(19 22 61 / 0.35);
+	}
+</style>

@@ -1,0 +1,92 @@
+---
+import Cinta from './Cinta.astro';
+
+// Las descripciones de cada módulo son propuesta de copy: confirmar con Tati y Vicky.
+const pilares = [
+	{
+		titulo: '100% speaking',
+		texto: 'Desde la primera clase hablás. No hay libro genérico ni unidades para completar.'
+	},
+	{
+		titulo: 'Situaciones reales de IT',
+		texto: 'Simulamos entrevistas, explicás tu trabajo, preparás tu próxima meeting. Lo que te pasa a vos.'
+	},
+	{
+		titulo: 'Corrección sin cortar',
+		texto: 'La gramática se corrige en el momento, sin frenar la práctica. Seguís hablando.'
+	}
+];
+
+const modulos = [
+	{ nombre: 'Speaking bajo presión', texto: 'Responder cuando no hay tiempo para traducir: entrevistas y preguntas que no esperabas.' },
+	{ nombre: 'Professional storytelling', texto: 'Contar tu experiencia, tus proyectos y tus decisiones técnicas con una historia clara.' },
+	{ nombre: 'Meetings and real interactions', texto: 'Dailies, reviews y charlas con stakeholders, como pasan de verdad.' },
+	{ nombre: 'Global communication', texto: 'Trabajar con equipos internacionales y comunicarte con confianza cuando importa.' }
+];
+---
+
+<section id="metodo" class="bg-navy py-24 md:py-36" aria-labelledby="metodo-title">
+	<div class="wrap">
+		<div class="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
+			<h2 id="metodo-title" class="display text-[clamp(3rem,6.2vw,5.75rem)]">
+				No enseñamos inglés como materia. Lo entrenamos como una
+				<span class="hand block pt-2 text-[0.78em] text-pale">skill profesional.</span>
+			</h2>
+			<div class="max-w-[34rem] space-y-4 text-lg leading-relaxed text-pale">
+				<p>
+					El método <strong class="font-semibold text-paper">T-TECH</strong> nació de ver, desde adentro de una empresa de software, a profesionales
+					muy fuertes técnicamente que perdían oportunidades internacionales por no poder explicar sus ideas en inglés.
+				</p>
+				<p>No necesitás inglés perfecto. Necesitás inglés que funcione en tu trabajo.</p>
+			</div>
+		</div>
+
+		<ul class="mt-20 grid gap-10 md:mt-24 md:grid-cols-3 md:gap-8">
+			{
+				pilares.map((p) => (
+					<li class="border-t-2 border-pale/30 pt-6">
+						<h3 class="display text-[2.4rem] text-paper">{p.titulo}</h3>
+						<p class="mt-3 leading-relaxed text-pale">{p.texto}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<Cinta />
+
+	<div class="wrap">
+		<div class="mt-12 md:mt-16">
+			<h3 class="display text-[clamp(2.4rem,4.4vw,3.75rem)]">Cuatro módulos, un recorrido</h3>
+			<ol class="modulos mt-10">
+				{
+					modulos.map((m, i) => (
+						<li class="modulo group grid items-baseline gap-x-8 gap-y-2 border-t border-white/15 py-7 last:border-b md:grid-cols-[6rem_minmax(0,1.1fr)_minmax(0,1fr)] md:py-9">
+							<span class="font-mono text-sm tabular-nums text-lavender">{String(i + 1).padStart(2, '0')}</span>
+							<span class="display text-[clamp(2rem,3.6vw,3.25rem)] leading-[0.95] text-paper transition-colors duration-300">{m.nombre}</span>
+							<p class="max-w-[30rem] leading-relaxed text-pale">{m.texto}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Al pasar por un módulo, se aísla y el resto se atenúa */
+	@media (hover: hover) {
+		.modulos:hover .modulo {
+			opacity: 0.45;
+		}
+		.modulos .modulo {
+			transition: opacity 0.4s var(--ease-out-expo);
+		}
+		.modulos .modulo:hover {
+			opacity: 1;
+		}
+		.modulos .modulo:hover .display {
+			color: var(--color-red);
+		}
+	}
+</style>

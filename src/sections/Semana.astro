@@ -1,0 +1,94 @@
+---
+import Icon, { type IconName } from '../components/Icon.astro';
+
+const semana: { icon: IconName; titulo: string; meta: string; texto: string }[] = [
+	{
+		icon: 'video',
+		titulo: 'Clase individual',
+		meta: '1:1 · 60 min · Meet',
+		texto: 'Armada para tu caso: simular una entrevista, explicar tu trabajo o preparar la meeting que se viene.'
+	},
+	{
+		icon: 'users',
+		titulo: 'Clase grupal',
+		meta: 'Opcional · con Tati o Vicky',
+		texto: 'Una vez por semana: debatir temas de IT y dar tu opinión frente a otros profesionales.'
+	},
+	{
+		icon: 'mic',
+		titulo: 'Tarea de audio',
+		meta: 'Semanal · con corrección',
+		texto: 'Grabás, te devolvemos la corrección y seguís practicando entre clase y clase.'
+	},
+	{
+		icon: 'bookOpen',
+		titulo: 'Material',
+		meta: 'Google Classroom',
+		texto: 'Las clases quedan grabadas, con PDFs para repasar cuando quieras.'
+	},
+	{
+		icon: 'messageCircle',
+		titulo: 'Comunidad',
+		meta: 'Extra',
+		texto: 'Grupo de WhatsApp de alumnos y acceso a la base de CVs de una consultora.'
+	}
+];
+
+const es = ['Entrenamiento 100% speaking', 'Situaciones reales de tu trabajo en IT', 'Corrección en el momento, sin cortar la práctica'];
+const noEs = ['Un curso con libro genérico', 'Gramática estudiada como materia', 'Clases tradicionales'];
+---
+
+<section class="paper py-24 md:py-36" aria-labelledby="semana-title">
+	<div class="wrap">
+		<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+			<h2 id="semana-title" class="display text-[clamp(3rem,6.2vw,5.75rem)] text-navy-deep">Así es una semana en TEC</h2>
+			<p class="pb-2 text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold text-red-deep">Spoiler: no son clases tradicionales.</p>
+		</div>
+
+		<ul class="mt-14 md:mt-16">
+			{
+				semana.map((s) => (
+					<li class="grid grid-cols-[2.75rem_1fr] items-start gap-x-5 border-t border-navy/20 py-7 last:border-b md:grid-cols-[3rem_minmax(0,16rem)_minmax(0,14rem)_1fr] md:items-baseline md:gap-x-8">
+						<span class="grid h-11 w-11 place-items-center rounded-full bg-navy text-paper md:row-span-1 md:self-center">
+							<Icon name={s.icon} class="icon h-5 w-5" />
+						</span>
+						<h3 class="self-center text-2xl font-bold text-navy-deep md:self-baseline">{s.titulo}</h3>
+						<span class="col-start-2 mt-1 font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em] text-code md:col-start-auto md:mt-0">
+							{s.meta}
+						</span>
+						<p class="col-start-2 mt-2 max-w-[34rem] leading-relaxed text-navy md:col-start-auto md:mt-0">{s.texto}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<!-- <div class="mt-20 grid gap-6 md:mt-24 md:grid-cols-2">
+			<div class="rounded-2xl bg-navy-deep p-8 text-paper md:p-10">
+				<h3 class="display text-[2.6rem]">Qué es</h3>
+				<ul class="mt-6 space-y-4">
+					{
+						es.map((t) => (
+							<li class="flex items-start gap-3 text-lg">
+								<Icon name="check" class="icon mt-1 text-pale" strokeWidth={2.5} />
+								{t}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<div class="rounded-2xl border-[1.5px] border-navy/25 p-8 md:p-10">
+				<h3 class="display text-[2.6rem] text-navy-deep">Qué no es</h3>
+				<ul class="mt-6 space-y-4">
+					{
+						noEs.map((t) => (
+							<li class="flex items-start gap-3 text-lg text-navy">
+								<Icon name="x" class="icon mt-1 text-code" strokeWidth={2.5} />
+								<span>{t}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div> -->
+	</div>
+</section>

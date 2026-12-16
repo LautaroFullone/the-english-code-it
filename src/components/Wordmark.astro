@@ -1,0 +1,60 @@
+---
+// El único glitch de la web: el nombre del negocio, con el desfasaje rojo y cian de su logo.
+interface Props {
+	class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['wordmark', className]} data-text="THE ENGLISH CODE">THE ENGLISH CODE</span>
+
+<style>
+	.wordmark {
+		position: relative;
+		display: inline-block;
+		font-family: var(--font-sans);
+		font-weight: 900;
+		font-style: italic;
+		letter-spacing: -0.01em;
+		line-height: 1;
+		color: var(--color-paper);
+		text-shadow:
+			-2px 0 var(--color-red),
+			2px 0 #35d4dd;
+		white-space: nowrap;
+	}
+
+	/* Un tirón corto de señal al pasar el mouse por el logo */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(a:hover) > .wordmark,
+		:global(a:focus-visible) > .wordmark {
+			animation: jolt 0.42s steps(2, end) 1;
+		}
+	}
+
+	@keyframes jolt {
+		0% {
+			text-shadow:
+				-4px 0 var(--color-red),
+				4px 0 #35d4dd;
+			transform: translateX(1px);
+		}
+		35% {
+			text-shadow:
+				3px 0 var(--color-red),
+				-3px 0 #35d4dd;
+			transform: translateX(-2px) skewX(-6deg);
+			clip-path: inset(12% 0 46% 0);
+		}
+		60% {
+			clip-path: none;
+			transform: translateX(1px);
+		}
+		100% {
+			text-shadow:
+				-2px 0 var(--color-red),
+				2px 0 #35d4dd;
+			transform: none;
+		}
+	}
+</style>

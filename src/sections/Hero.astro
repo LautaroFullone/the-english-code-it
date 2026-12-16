@@ -1,0 +1,161 @@
+---
+import Grainient from '../components/Grainient';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+// Paleta del feed: de marino oscuro a rojo, pasando por índigo y azul código.
+const gradient = ['#13163d', '#1b2163', '#2f2f75', '#444dcc', '#eb3643'];
+---
+
+<section id="top" class="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
+	<div class="hero-bg absolute inset-0 -z-10" aria-hidden="true">
+		<Grainient
+			client:idle
+			colors={gradient}
+			angle={118}
+			flow={0.95}
+			scale={1.15}
+			speed={0.55}
+			silk={0.28}
+			softness={1}
+			grainAmount={0.11}
+			grainSize={1.3}
+			contrast={1.05}
+			saturation={1.05}
+			stir={0.7}
+			clickSwirl={false}
+			intro={false}
+			dpr={1.5}
+		/>
+	</div>
+
+	<div class="wrap flex min-h-dvh flex-col justify-center pb-28 pt-32 md:pb-32 md:pt-36">
+		<h1 id="hero-title" class="display hero-title">
+			<span class="line">
+				<span class="w" style="--i:0">No</span>
+				<span class="w" style="--i:1">es</span>
+				<span class="w" style="--i:2">tu</span>
+				<span class="w w-pale" style="--i:3">inglés.</span>
+			</span>
+			<span class="line">
+				<span class="w" style="--i:5">Es</span>
+				<span class="w" style="--i:6">el</span>
+				<span class="w w-red" style="--i:7"><span>método.</span></span>
+			</span>
+		</h1>
+
+		<p class="hero-sub mt-8 max-w-[38rem] text-lg leading-relaxed text-pale md:text-[1.3rem]">
+			Inglés para profesionales IT que entienden todo pero se traban al hablar. Entrenamos tu speaking para entrevistas, meetings y
+			stakeholders.
+		</p>
+
+		<div class="hero-cta mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+			<a href={site.calendly} target="_blank" rel="noopener" class="btn btn-primary hero-primary">
+				Agendá tu asesoría gratis
+				<Icon name="arrowRight" class="icon btn-arrow" strokeWidth={2.25} />
+			</a>
+			<a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost">
+				<Icon name="whatsapp" />
+				Escribinos por WhatsApp
+			</a>
+		</div>
+	</div>
+
+	
+</section>
+
+<style>
+	/* Si WebGL no carga, queda el mismo degradé estático */
+	.hero-bg {
+		background:
+			radial-gradient(70% 60% at 92% 100%, #eb3643 0%, rgb(235 54 67 / 0) 70%),
+			radial-gradient(60% 70% at 70% 35%, #444dcc 0%, rgb(68 77 204 / 0) 70%),
+			linear-gradient(118deg, #13163d 0%, #1b2163 45%, #2f2f75 100%);
+	}
+
+	.hero-title {
+		font-size: clamp(4.25rem, 11.2vw, 11.5rem);
+		line-height: 0.86;
+		color: var(--color-paper);
+	}
+
+	.line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.2em;
+		row-gap: 0.1em;
+	}
+	.line + .line {
+		margin-top: 0.04em;
+	}
+
+	.w {
+		display: inline-block;
+	}
+
+	.w-pale {
+		color: var(--color-pale);
+	}
+
+	/* La palabra que gira, en bloque rojo como en sus piezas */
+	.w-red > span {
+		display: inline-block;
+		background: var(--color-red);
+		color: #fff;
+		padding: 0.06em 0.14em 0;
+		margin-left: 0.02em;
+		box-shadow: 0 0.12em 0.4em rgb(11 12 30 / 0.35);
+	}
+
+	.hero-primary {
+		box-shadow: 0 10px 28px -10px rgb(11 12 30 / 0.7);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.w {
+			animation: land 0.9s var(--ease-out-expo) both;
+			animation-delay: calc(var(--i) * 70ms + 80ms);
+		}
+
+		.w-red > span {
+			animation: stamp 0.7s var(--ease-out-expo) both;
+			animation-delay: 720ms;
+		}
+
+		.hero-sub,
+		.hero-cta {
+			animation: rise 0.9s var(--ease-out-expo) both;
+			animation-delay: 620ms;
+		}
+
+		.hero-cta {
+			animation-delay: 760ms;
+		}
+	}
+
+	@keyframes land {
+		from {
+			transform: translateY(0.32em);
+			clip-path: inset(-0.5em -0.3em 100% -0.3em);
+		}
+		to {
+			transform: none;
+			clip-path: inset(-0.5em -0.3em -0.3em -0.3em);
+		}
+	}
+
+	@keyframes stamp {
+		from {
+			background-color: transparent;
+			box-shadow: none;
+		}
+	}
+
+	@keyframes rise {
+		from {
+			transform: translateY(14px);
+			opacity: 0;
+		}
+	}
+</style>

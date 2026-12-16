@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1b2163;
+  --color-navy-deep: #13163d;
+  --color-ink: #0b0c1e;
+  --color-bar: #1f223a;
+  --color-indigo: #2f2f75;
+  --color-code: #444dcc;
+  --color-paper: #f2f4f5;
+  --color-paper-shade: #e4e8ec;
+  --color-pale: #d3d8ea;
+  --color-lavender: #b3b8cc;
+  --color-red: #eb3643;
+  --color-red-deep: #c9202d;
+
+  --font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+  --font-hand: "Caveat", cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-indigo) var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-navy-deep);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pale);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .paper :focus-visible {
+    outline-color: var(--color-navy);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-indigo);
+    border-radius: 10px;
+    border: 2px solid var(--color-ink);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.005em;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  /* Pastilla blanca en mono, como las de su feed */
+
+  /* Papel con textura suave, el fondo claro de sus piezas */
+  .paper {
+    background-color: var(--color-paper);
+    background-image: var(--paper-grain);
+    color: var(--color-navy-deep);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.5rem;
+    padding: 0 1.6rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      background-color 0.25s var(--ease-out-expo),
+      color 0.25s var(--ease-out-expo),
+      border-color 0.25s var(--ease-out-expo),
+      transform 0.25s var(--ease-out-expo);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+  }
+
+  .btn-primary {
+    background: var(--color-red-deep);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-paper);
+    color: var(--color-navy-deep);
+  }
+  .btn-primary .btn-arrow {
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  .btn-primary:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-ghost {
+    border: 1.5px solid rgb(242 244 245 / 0.55);
+    color: var(--color-paper);
+  }
+  .btn-ghost:hover {
+    background: var(--color-paper);
+    border-color: var(--color-paper);
+    color: var(--color-navy-deep);
+  }
+
+  .btn-ghost-dark {
+    border: 1.5px solid rgb(19 22 61 / 0.4);
+    color: var(--color-navy-deep);
+  }
+  .btn-ghost-dark:hover {
+    background: var(--color-navy-deep);
+    border-color: var(--color-navy-deep);
+    color: var(--color-paper);
+  }
+
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      width: min(100% - 5rem, 78rem);
+    }
+  }
+}
+
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 0 0.24 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

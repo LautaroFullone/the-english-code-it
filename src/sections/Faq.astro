@@ -1,0 +1,52 @@
+---
+import Icon from '../components/Icon.astro';
+
+const preguntas = [
+	{
+		q: '¿Cuánto cuesta el programa?',
+		a: 'Depende del programa que te sirva. No publicamos precios: te lo contamos en la asesoría gratuita, después de ver tu nivel y lo que necesitás. Y si cambiamos la pregunta: ¿cuánto te está costando no hablar inglés?'
+	},
+	{
+		q: '¿Qué nivel de inglés necesito?',
+		a: 'Si ya tenés base y te trabás al hablar, el de 3 meses. Si arrancás con un nivel más bajo, el de 5. Lo definimos juntos en la asesoría.'
+	},
+	{
+		q: '¿Cuánto tiempo por semana?',
+		a: 'Una clase individual de 60 minutos, la clase grupal si querés sumarte y una tarea de audio que te corregimos.'
+	},
+	{
+		q: '¿Las clases son en vivo?',
+		a: 'Sí, por Meet. Además quedan grabadas en Google Classroom, junto con los PDFs.'
+	},
+	{
+		q: '¿Qué pasa en la asesoría?',
+		a: 'Es gratis y dura entre 30 y 40 minutos. Vemos tu caso, tu nivel y tus objetivos, y te contamos cómo funciona el programa.'
+	},
+	{
+		q: '¿Y cuando termino?',
+		a: 'Si querés seguir, está la Parte II: tres meses más con mucho más listening de conversaciones reales y un speaking cada vez más natural.'
+	}
+];
+---
+
+<section class="bg-navy-deep py-24 md:py-36" aria-labelledby="faq-title">
+	<div class="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+		<h2 id="faq-title" class="display text-[clamp(3rem,5.6vw,5rem)]">Preguntas frecuentes</h2>
+
+		<div class="faq">
+			{
+				preguntas.map((p, i) => (
+					<details class="group border-t border-white/15 last:border-b" open={i === 0}>
+						<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-semibold text-paper transition-colors duration-200 hover:text-pale [&::-webkit-details-marker]:hidden">
+							{p.q}
+							<span class="grid h-9 w-9 flex-none place-items-center rounded-full border border-white/25 transition-transform duration-300 group-open:rotate-45">
+								<Icon name="plus" class="icon h-4 w-4" strokeWidth={2.25} />
+							</span>
+						</summary>
+						<p class="max-w-[40rem] pb-7 pr-12 text-lg leading-relaxed text-pale">{p.a}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
