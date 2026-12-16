@@ -1,0 +1,166 @@
+---
+import Icon from '../../components/Icon.astro';
+import Voz from './Voz.astro';
+import { semana } from '../../data/semana';
+import { tonos, tonoVars } from './tonos';
+
+// Mobile: lista de renglones. El elegido se transforma en card (se colorea, el icono crece y el
+// título pasa a ser el titular grande). La "×" lo cierra; pueden quedar todos cerrados.
+---
+
+<ul class="ar mt-14" data-acordeon-card>
+	{
+		semana.map((s, i) => (
+			<li class="ar-item" data-open={i === 0 ? '' : undefined} style={tonoVars(tonos[i])}>
+				<h3 class="ar-fila">
+					<button type="button" id={`ar-b${i}`} aria-label={s.titulo} aria-controls={`ar-p${i}`} aria-expanded={i === 0 ? 'true' : 'false'} class="ar-btn flex w-full items-center gap-4 text-left">
+						<span class="ar-ico grid shrink-0 place-items-center rounded-full">
+							<Icon name={s.icon} class="icon" />
+						</span>
+						<span class="ar-tit text-xl font-bold">{s.titulo}</span>
+						<Icon name="plus" class="icon ar-mas ml-auto h-5 w-5 shrink-0" />
+					</button>
+				</h3>
+				<div id={`ar-p${i}`} role="region" aria-labelledby={`ar-b${i}`} class="ar-panel">
+					<div class="ar-clip">
+						<div class="ar-card">
+							<h4 class="display text-[clamp(2.6rem,10vw,3.4rem)]">{s.titulo}</h4>
+							<p class="ar-body mt-4 max-w-[30rem] text-lg leading-relaxed">{s.texto}</p>
+							{s.icon === 'mic' && <div class="mt-8"><Voz bg="#13163d" /></div>}
+						</div>
+					</div>
+				</div>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.ar-btn {
+		color: var(--color-navy);
+		padding-block: 1.25rem;
+		transition: padding 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ar-ico {
+		width: 2.5rem;
+		height: 2.5rem;
+		background: #d5d8e6;
+		color: var(--color-navy);
+		transition: background-color 0.35s, color 0.35s, width 0.5s cubic-bezier(0.16, 1, 0.3, 1), height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ar-ico :global(svg) {
+		width: 1.25rem;
+		height: 1.25rem;
+		transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1), height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ar-tit {
+		transition: opacity 0.25s;
+	}
+	.ar-item :global(.ar-mas) {
+		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s;
+	}
+	.ar-body {
+		color: var(--body);
+	}
+	.ar-card {
+		margin-top: 2.5rem;
+		color: var(--fg);
+		opacity: 0;
+		transform: translateY(-6px);
+		transition: opacity 0.3s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ar-item {
+		border-top: 1px solid rgb(27 33 99 / 0.2);
+		border-radius: 0;
+		padding: 0;
+		margin-block: 0;
+		background-color: transparent;
+		transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+			padding 0.5s cubic-bezier(0.16, 1, 0.3, 1), margin 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ar-item:last-child {
+		border-bottom: 1px solid rgb(27 33 99 / 0.2);
+	}
+	.ar-item[data-open] {
+		background-color: var(--bg);
+		border-color: transparent;
+		border-radius: 1rem;
+		padding: 1.75rem;
+		margin-block: 0.5rem;
+	}
+	.ar-item[data-open] .ar-btn {
+		padding-block: 0;
+		align-items: flex-start;
+		color: var(--fg);
+	}
+	.ar-item[data-open] .ar-ico {
+		width: 3rem;
+		height: 3rem;
+		background: var(--ico);
+		color: var(--icofg);
+	}
+	.ar-item[data-open] .ar-ico :global(svg) {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+	.ar-item[data-open] .ar-tit {
+		opacity: 0;
+	}
+	.ar-item[data-open] :global(.ar-mas) {
+		transform: rotate(45deg);
+		color: var(--fg);
+	}
+	.ar-panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.ar-item[data-open] .ar-panel {
+		grid-template-rows: 1fr;
+	}
+	.ar-clip {
+		overflow: hidden;
+		min-height: 0;
+	}
+	.ar-item[data-open] .ar-card {
+		opacity: 1;
+		transform: none;
+		transition-delay: 0.15s;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ar-item,
+		.ar-panel,
+		.ar-card,
+		.ar-btn,
+		.ar-ico,
+		.ar-ico :global(svg),
+		.ar-tit,
+		.ar-item :global(.ar-mas) {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-acordeon-card]').forEach((root) => {
+		const items = [...root.querySelectorAll<HTMLElement>('.ar-item')];
+		const btns = items.map((li) => li.querySelector<HTMLButtonElement>('.ar-btn')!);
+		const estado = (i: number, abierto: boolean) => {
+			items[i].toggleAttribute('data-open', abierto);
+			btns[i].setAttribute('aria-expanded', String(abierto));
+		};
+		const alternar = (i: number) => {
+			const abrir = !items[i].hasAttribute('data-open');
+			items.forEach((_, k) => estado(k, abrir && k === i));
+			if (abrir) setTimeout(() => items[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 520);
+		};
+		btns.forEach((b, i) => {
+			b.addEventListener('click', () => alternar(i));
+			b.addEventListener('keydown', (e) => {
+				const n = btns.length;
+				const to = e.key === 'ArrowDown' ? (i + 1) % n : e.key === 'ArrowUp' ? (i - 1 + n) % n : -1;
+				if (to >= 0) { e.preventDefault(); btns[to].focus(); }
+			});
+		});
+	});
+</script>

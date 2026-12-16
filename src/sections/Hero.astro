@@ -19,11 +19,11 @@ const gradient = ['#13163d', '#1b2163', '#2f2f75', '#444dcc', '#eb3643'];
 			silk={0.28}
 			softness={1}
 			grainAmount={0.11}
-			grainSize={1.3}
+			grainSize={1.1}
 			contrast={1.05}
 			saturation={1.05}
 			stir={0.7}
-			clickSwirl={false}
+			clickSwirl={true}
 			intro={false}
 			dpr={1.5}
 		/>
@@ -71,6 +71,12 @@ const gradient = ['#13163d', '#1b2163', '#2f2f75', '#444dcc', '#eb3643'];
 			radial-gradient(70% 60% at 92% 100%, #eb3643 0%, rgb(235 54 67 / 0) 70%),
 			radial-gradient(60% 70% at 70% 35%, #444dcc 0%, rgb(68 77 204 / 0) 70%),
 			linear-gradient(118deg, #13163d 0%, #1b2163 45%, #2f2f75 100%);
+	}
+
+	/* Texto del hero no seleccionable: evita que la selección rompa el diseño */
+	.hero {
+		-webkit-user-select: none;
+		user-select: none;
 	}
 
 	.hero-title {
