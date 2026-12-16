@@ -1,9 +1,10 @@
 ---
-// Solo desarrollo: elige la variante de Semana. Borrar al decidir.
+// TEMPORAL: elige la variante de Semana. Visible también en producción para probar en el celular.
+// Borrar este componente (y su uso en index.astro) al decidir.
 ---
 
 {
-	import.meta.env.DEV && (
+	(
 		<div id="semana-switch" class="fixed bottom-4 left-4 z-[100] flex items-center gap-1 rounded-full bg-ink/90 p-1.5 font-mono text-xs text-paper shadow-lg backdrop-blur">
 			<span class="px-2 text-lavender">Semana</span>
 			{[1, 2, 3, 4].map((n) => (
