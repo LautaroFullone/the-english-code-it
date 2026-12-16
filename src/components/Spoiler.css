@@ -1,137 +1,35 @@
-/* "No son clases tradicionales.": la frase se tacha en vivo, la línea entra torcida y se endereza.
-   El texto no se mueve. */
-.sp-frase {
-	position: relative;
+/* Sellos azules (el azul de la cinta) con la frase en blanco. Cada sello cae un poco más grande,
+   se estampa y queda levemente torcido. Hasta que arranca la animación no se ve nada. */
+.sp {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.28em;
+}
+@media (min-width: 1024px) {
+	.sp {
+		align-items: flex-end;
+	}
+}
+.sp-b {
 	display: inline-block;
-}
-.sp-txt {
-	position: relative;
-	display: inline-block;
-	transition: color 0.8s;
-}
-.sp-w {
-	position: relative;
-	display: inline-block;
-}
-.sp-frase[data-phase='settle'] .sp-txt,
-.sp-frase[data-phase='settle'] .sp-w {
-	color: color-mix(in srgb, var(--color-navy-deep) 55%, transparent);
-}
-
-/* línea: el contenedor gira, el interior se despliega de izquierda a derecha */
-.sp-linea {
-	position: absolute;
-	left: -2%;
-	right: -2%;
-	top: var(--top, 54%);
-	height: var(--h, 0.09em);
-	min-height: 3px;
-	transform: rotate(var(--a, -6deg));
-	pointer-events: none;
-}
-.sp-linea > span:not(.sp-punta) {
-	display: block;
-	width: 100%;
-	height: 100%;
-	border-radius: 2px;
-	background: var(--c, var(--color-red-deep));
-	transform: scaleX(0);
-	transform-origin: left center;
-}
-.sp-frase[data-phase='strike'] .sp-linea > span:not(.sp-punta),
-.sp-frase[data-phase='settle'] .sp-linea > span:not(.sp-punta) {
-	transform: scaleX(1);
-	transition: transform var(--d, 0.6s) cubic-bezier(0.76, 0, 0.24, 1) var(--delay, 0s);
-}
-.sp-frase[data-phase='settle'] .sp-linea {
-	transform: rotate(0deg);
-	transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.sp-frase[data-phase='idle'] .sp-linea,
-.sp-frase[data-phase='idle'] .sp-linea > span {
-	transition: none;
-}
-
-/* 1 · garabato: se dibuja a mano y se convierte en la línea recta */
-.sp-garabato {
-	position: absolute;
-	inset: -0.08em -3%;
-	width: 106%;
-	height: calc(100% + 0.16em);
-	fill: none;
-	stroke: var(--color-red-deep);
-	stroke-width: 3px;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	overflow: visible;
-	pointer-events: none;
-}
-.sp-garabato path {
-	vector-effect: non-scaling-stroke;
-	stroke-dasharray: 1;
-	stroke-dashoffset: 1;
-}
-.sp-frase[data-phase='strike'] .sp-garabato path,
-.sp-frase[data-phase='settle'] .sp-garabato path {
-	stroke-dashoffset: 0;
-	transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0, 0.3, 1);
-}
-.sp-frase[data-phase='settle'] .sp-garabato {
+	padding: 0.1em 0.38em 0.02em;
+	border-radius: 0.14em;
+	background: var(--color-code);
+	color: var(--color-paper);
 	opacity: 0;
-	transition: opacity 0.25s;
+	transform: scale(1.4) rotate(calc(var(--r, -1.5deg) * 3));
 }
-.sp-v1 .sp-linea {
-	--a: 0deg;
-}
-.sp-v1[data-phase='strike'] .sp-linea > span {
-	transform: scaleX(0);
-}
-.sp-v1[data-phase='settle'] .sp-linea > span {
-	transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) 0.1s;
-}
-
-/* 3 · marcador grueso */
-.sp-v3 .sp-linea {
-	--h: 0.2em;
-	--top: 40%;
-	--a: -4deg;
-	--c: rgb(201 32 45 / 0.62);
-	mix-blend-mode: multiply;
-}
-
-/* 5 · pluma: una punta roja guía la línea */
-.sp-punta {
-	position: absolute;
-	left: 0;
-	top: 50%;
-	width: 0.2em;
-	height: 0.2em;
-	margin: -0.1em 0 0 -0.1em;
-	border-radius: 50%;
+.sp-b.rojo {
 	background: var(--color-red-deep);
-	opacity: 0;
 }
-.sp-frase[data-phase='strike'] .sp-punta {
-	left: 100%;
+.sp[data-phase='on'] .sp-b {
 	opacity: 1;
-	transition: left 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+	transform: scale(1) rotate(var(--r, -1.5deg));
+	transition: transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--i, 0) * 0.55s), opacity 0.15s linear calc(var(--i, 0) * 0.55s);
 }
-.sp-frase[data-phase='settle'] .sp-punta {
-	left: 100%;
-	opacity: 0;
-	transition: opacity 0.3s;
-}
-.sp-frase[data-phase='idle'] .sp-punta {
-	transition: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-	.sp-txt,
-	.sp-linea,
-	.sp-linea > span,
-	.sp-garabato,
-	.sp-garabato path,
-	.sp-punta {
+	.sp-b {
 		transition: none !important;
 	}
 }

@@ -151,7 +151,7 @@ components:
 
 The site is their Instagram line set at web scale: deep navy grounds, cold paper reading sections, condensed caps that do the talking, and one red note that points at the action. Sections alternate between navy-family grounds (navy, deep navy, indigo, ink) and textured paper, each a full-bleed band with generous vertical air and left-aligned type. Hierarchy comes from scale contrast, not from decoration: display headlines are enormous, body copy is quiet and short-measured.
 
-Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in four places only (the hero's Grainient field and headline landing, the CurvedLoop band, the Método journey line that colours itself once, the testimonial videos on click); everything else is still and fast.
+Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in six places only (the hero's Grainient field and headline landing, the CurvedLoop band, the Método journey line that colours itself once, the testimonial videos on click, the two stamps beside the Semana headline, the live audio capsule in Semana); everything else is still and fast. Semana's cards also open and close on mobile.
 
 Confirmed rejections: cream or warm paper grounds; stock-photo academy heroes; dark terminal costume; eyebrow or kicker labels above headings.
 
@@ -295,7 +295,7 @@ Testimonial messages are 16px bubbles alternating white (left) and pale blue (ri
 - **Do** put a dark bar behind single words for emphasis ("TE BLOQUEÁS.", "BUG"); in the hero, "MÉTODO." carries the red version.
 - **Do** use mono for times, numbering, meta and short labels only.
 - **Do** separate list items with hairline rules and a fixed lead column instead of boxing each one.
-- **Do** keep motion to the hero field and headline landing, the one CurvedLoop band, the single Método journey line and click-to-play video; honour reduced motion.
+- **Do** keep motion to the hero field and headline landing, the one CurvedLoop band, the single Método journey line, click-to-play video, and Semana's two stamps and audio capsule; honour reduced motion.
 - **Do** make unlit nodes opaque and tone-matched to their track so lines never show through them.
 
 ### Don't:
@@ -309,3 +309,7 @@ Testimonial messages are 16px bubbles alternating white (left) and pale blue (ri
 - **Don't** use hard offset shadows or grey shadows.
 - **Don't** loop the journey line; it plays once and stays complete.
 - **Don't** use gradient text.
+
+### Semana (stamps and cards)
+
+Beside the "Así es una semana en TEC" headline sit two stamps in white caps: "No son clases tradicionales:" on Code Blue, answered half a second later by "hablás desde la primera clase." on Signal Red, the screen's one red note. Each drops in slightly larger, lands with a small overshoot and stays a degree or so off level (-1.5° and +1.2°). Nothing shows before the headline is in view; it replays if it re-enters. On desktop the section is a full-width Clase individual card over four smaller blocks; on mobile it is a list where the chosen row becomes the card (colour ramp from navy to pale blue, none black), and the × closes it so all can be shut.

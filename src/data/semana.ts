@@ -21,7 +21,7 @@ export const semana: ItemSemana[] = [
 	{
 		icon: 'mic',
 		titulo: 'Audios con feedback',
-		texto: 'A lo largo de las clases nos mandás audios como ejercicio y te los devolvemos corregidos, con los puntos que encontramos para mejorar.'
+		texto: 'Durante las clases nos mandás audios como ejercicio y te los devolvemos corregidos, con puntos para mejorar.'
 	},
 	{
 		icon: 'bookOpen',

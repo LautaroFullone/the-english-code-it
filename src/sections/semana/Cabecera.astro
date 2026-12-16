@@ -4,10 +4,5 @@ import Spoiler from '../../components/Spoiler';
 
 <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
 	<h2 id="semana-title" class="display text-[clamp(3rem,6.2vw,5.75rem)] text-navy-deep">Así es una semana en TEC</h2>
-	<!-- Cinco variantes para elegir (switch dev). Al decidir, dejar una y borrar las otras. -->
-	<div data-sp="1"><Spoiler client:visible variant={1} /></div>
-	<div data-sp="2"><Spoiler client:visible variant={2} /></div>
-	<div data-sp="3"><Spoiler client:visible variant={3} /></div>
-	<div data-sp="4"><Spoiler client:visible variant={4} /></div>
-	<div data-sp="5"><Spoiler client:visible variant={5} /></div>
+	<div class="lg:ml-auto"><Spoiler client:visible /></div>
 </div>
