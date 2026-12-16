@@ -1,0 +1,198 @@
+---
+import { origen, cierre, modulos } from '../../data/metodo';
+---
+
+<div class="wrap">
+	<div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
+		<h2 class="display text-[clamp(2.8rem,5.6vw,5rem)]">
+			No enseñamos inglés como materia. Lo entrenamos como una
+			<span class="hand block pt-2 text-[0.78em] text-pale">skill profesional.</span>
+		</h2>
+		<div class="max-w-[30rem] space-y-3 text-lg leading-relaxed text-pale">
+			<p>{origen}</p>
+			<p class="font-semibold text-paper">{cierre}</p>
+		</div>
+	</div>
+
+	<ol class="mtl relative mt-16 grid gap-8 md:mt-20 md:grid-cols-4 md:gap-6" data-metodo-recorrido>
+		<span class="mtl-fill" aria-hidden="true"></span>
+		{
+			modulos.map((m, i) => (
+				<li class="mtl-step relative pl-10 md:pl-0 md:pt-8">
+					<span class="mtl-dot absolute left-0 h-5 w-5" aria-hidden="true">
+						<span class="mtl-core"></span>
+						<span class="mtl-ring"></span>
+					</span>
+					<span class="font-mono text-sm tabular-nums text-lavender">{String(i + 1).padStart(2, '0')}</span>
+					<h3 class="display mt-1 text-[clamp(1.9rem,2.8vw,2.4rem)] leading-[0.95] text-paper">{m.nombre}</h3>
+					<p class="mt-2 text-pale">{m.texto}</p>
+				</li>
+			))
+		}
+	</ol>
+</div>
+
+<style>
+	.mtl {
+		--pulso: #8a91ff;
+	}
+
+	/* Pista del recorrido: horizontal en escritorio (de punto a borde), vertical a la izquierda en móvil */
+	.mtl::before,
+	.mtl-fill {
+		content: '';
+		position: absolute;
+		left: 9px;
+		top: calc(0.2rem + 10px);
+		bottom: 0;
+		width: 2px;
+	}
+	.mtl::before {
+		background: rgb(255 255 255 / 0.18);
+	}
+	.mtl-fill {
+		bottom: auto;
+		height: 0;
+		background: var(--color-code);
+	}
+	.mtl-fill[data-done] {
+		height: calc(100% - 0.2rem - 10px);
+	}
+	.mtl-dot {
+		top: 0.2rem;
+	}
+
+	@media (min-width: 768px) {
+		.mtl::before,
+		.mtl-fill {
+			left: 0;
+			right: 0;
+			top: calc(0.625rem - 1px);
+			bottom: auto;
+			width: auto;
+			height: 2px;
+		}
+		.mtl-fill {
+			right: auto;
+			width: 0;
+		}
+		.mtl-fill[data-done] {
+			height: 2px;
+			width: 100%;
+		}
+		.mtl-dot {
+			top: 0;
+		}
+	}
+
+	/* Cada punto espera apagado y se enciende con un pulso cuando llega el trazo */
+	.mtl-core,
+	.mtl-ring {
+		position: absolute;
+		inset: 0;
+		border-radius: 999px;
+	}
+	.mtl-core {
+		/* Opaco y del mismo tono que la pista (blanco al 18 % sobre el marino): la línea no lo atraviesa */
+		background: #44497f;
+		transform: scale(0.8);
+		transition:
+			background-color 0.4s var(--ease-out-expo),
+			transform 0.4s var(--ease-out-expo);
+	}
+	.mtl-dot[data-lit] .mtl-core {
+		background: var(--color-code);
+		transform: none;
+	}
+	.mtl-ring {
+		border: 2px solid var(--pulso);
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.mtl-core {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	// El trazo se colorea de punto en punto, una sola vez, y queda completo.
+	// Frena al llegar a cada punto y arranca despacio al salir (easing, no velocidad constante).
+	const ESPERA = 900; // da tiempo a leer el titular antes de que algo se mueva
+	const HOLD = 450; // pausa sobre cada punto
+	const MS_PX = 6.9; // el ritmo es el mismo en cada tramo, sea corto o largo
+	const slow = 'cubic-bezier(0.76, 0, 0.24, 1)';
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const desktop = matchMedia('(min-width: 768px)');
+
+	document.querySelectorAll<HTMLElement>('[data-metodo-recorrido]').forEach((ol) => {
+		const fill = ol.querySelector<HTMLElement>('.mtl-fill')!;
+		const dots = Array.from(ol.querySelectorAll<HTMLElement>('.mtl-dot'));
+		const light = (d: HTMLElement) => d.setAttribute('data-lit', '');
+		const wait = (ms: number) => new Promise<void>((res) => setTimeout(res, ms));
+
+		const pulse = (dot: HTMLElement) => {
+			light(dot);
+			dot.querySelector('.mtl-ring')!.animate(
+				[
+					{ transform: 'scale(1)', opacity: 0.85 },
+					{ transform: 'scale(2.8)', opacity: 0 }
+				],
+				{ duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+			);
+			dot.querySelector('.mtl-core')!.animate(
+				[{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }],
+				{ duration: 500, easing: 'ease-out' }
+			);
+		};
+
+		const finish = () => {
+			fill.getAnimations().forEach((a) => a.cancel());
+			fill.setAttribute('data-done', '');
+			dots.forEach(light);
+		};
+
+		const play = async () => {
+			const horizontal = desktop.matches;
+			const box = ol.getBoundingClientRect();
+			const prop = horizontal ? 'width' : 'height';
+			const origin = horizontal ? box.left : box.top;
+			const size = horizontal ? box.width : box.height;
+			const stops = dots.map((d) => {
+				const r = d.getBoundingClientRect();
+				return (horizontal ? r.left : r.top) - origin + 10;
+			});
+			stops.push(size);
+			const start = horizontal ? 0 : stops[0];
+
+			await wait(ESPERA);
+			pulse(dots[0]);
+			await wait(HOLD);
+			for (let i = 1; i < stops.length; i++) {
+				const dist = stops[i] - stops[i - 1];
+				const dur = Math.min(2600, Math.max(1400, dist * MS_PX));
+				fill.animate([{ [prop]: `${stops[i - 1] - start}px` }, { [prop]: `${stops[i] - start}px` }], { duration: dur, easing: slow, fill: 'forwards' });
+				await wait(dur);
+				if (i < dots.length) {
+					pulse(dots[i]);
+					await wait(HOLD);
+				}
+			}
+			finish();
+		};
+
+		if (reduce) {
+			finish();
+			return;
+		}
+		new IntersectionObserver(
+			([e], obs) => {
+				if (e.isIntersecting) {
+					obs.disconnect();
+					play();
+				}
+			},
+			{ threshold: 0.6, rootMargin: '0px 0px -10% 0px' }
+		).observe(ol);
+	});
+</script>

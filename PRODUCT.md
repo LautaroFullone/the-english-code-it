@@ -20,7 +20,7 @@ They arrive almost always from Instagram (@theenglishcode.it): a reel, an ad or 
 
 The English Code IT (TEC) is the English program of Tatiana (Tati) and Victoria (Vicky) for IT professionals who understand English but can't speak it. Today everything lives in Instagram (about 3,500 followers), a Calendly for advisory calls and WhatsApp; there is no website.
 
-The site gathers what is now scattered across highlights, reels and the sales call, and takes the visitor to book the free advisory call (30–40 min, Calendly). The lighter secondary step is a WhatsApp message with the keyword TECH. Success: more qualified bookings from Instagram traffic.
+The site gathers what is now scattered across highlights, reels and the sales call, and takes the visitor to book the free advisory call (30–40 min, Calendly). The lighter secondary step is a WhatsApp message ("Escribinos por WhatsApp", prefilled "Hola! Quiero info sobre The English Code"); the site no longer asks the visitor to send the keyword TECH. Success: more qualified bookings from Instagram traffic.
 
 ## Positioning
 

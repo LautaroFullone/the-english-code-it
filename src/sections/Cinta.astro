@@ -1,10 +1,10 @@
 ---
 import CurvedLoop from '../components/CurvedLoop';
 
-const frase = 'No es tu inglés · Es el método · Speak smart · Work global';
+const frase = 'Speak smart · Work global';
 ---
 
-<!-- Separador dentro de "Método": el mismo marino arriba y abajo. Azul claro para que la banda se lea sobre oscuro. -->
+<!-- Banda entre Preguntas y el cierre, sobre el marino profundo. Azul claro para que la banda se lea sobre oscuro. -->
 <div class="cinta" role="presentation">
 	<p class="sr-only">{frase}</p>
 	<div aria-hidden="true" class="-mx-[70%] md:-mx-[15%] lg:mx-0">
@@ -14,16 +14,16 @@ const frase = 'No es tu inglés · Es el método · Speak smart · Work global';
 			separator="·"
 			separatorColor="#eb3643"
 			shape="wave"
-			curveAmount={260}
+			curveAmount={220}
 			speed={1.1}
-			fontSize={44}
+			fontSize={50}
 			fontWeight={400}
 			letterSpacing={2}
 			color="#f2f4f5"
 			bandColor="#444dcc"
-			bandHeight={1.55}
-			padY={6}
-			edgeFade={0.12}
+			bandHeight={1.2}
+			padY={3.5}
+			edgeFade={0}
 			interactive={true}
 			className="font-display"
 		/>
@@ -34,11 +34,11 @@ const frase = 'No es tu inglés · Es el método · Speak smart · Work global';
 	/* Recorta solo a los costados; la curva tiene aire arriba y abajo */
 	.cinta {
 		overflow-x: clip;
-		padding-block: 2rem;
+		padding-block: 0;
 	}
 	@media (min-width: 768px) {
 		.cinta {
-			padding-block: 3rem;
+			padding-block: 0.5rem;
 		}
 	}
 </style>

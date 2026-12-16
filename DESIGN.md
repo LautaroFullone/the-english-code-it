@@ -107,15 +107,21 @@ components:
     rounded: "{rounded.control}"
     padding: "0 1rem"
     height: "2.75rem"
+  header-bar:
+    backgroundColor: "rgb(255 255 255 / 0.07)"
+    textColor: "{colors.pale-blue}"
+    rounded: "{rounded.card}"
+    height: "3.5rem"
+  header-bar-scrolled:
+    backgroundColor: "rgb(19 22 61 / 0.88)"
   header-cta-hover:
     backgroundColor: "{colors.red-deep}"
     textColor: "#ffffff"
   whatsapp-fab:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.navy-deep}"
+    backgroundColor: "{colors.code-blue}"
+    textColor: "{colors.paper}"
     rounded: "{rounded.full}"
-    padding: "0.75rem 1.25rem 0.75rem 1rem"
-    height: "3.5rem"
+    size: "3.5rem"
   word-bar:
     backgroundColor: "{colors.bar}"
     textColor: "{colors.paper}"
@@ -145,7 +151,7 @@ components:
 
 The site is their Instagram line set at web scale: deep navy grounds, cold paper reading sections, condensed caps that do the talking, and one red note that points at the action. Sections alternate between navy-family grounds (navy, deep navy, indigo, ink) and textured paper, each a full-bleed band with generous vertical air and left-aligned type. Hierarchy comes from scale contrast, not from decoration: display headlines are enormous, body copy is quiet and short-measured.
 
-Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in three places only (the hero's Grainient field and headline landing, the CurvedLoop band, the testimonial videos on click); everything else is still and fast.
+Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in four places only (the hero's Grainient field and headline landing, the CurvedLoop band, the Método journey line that colours itself once, the testimonial videos on click); everything else is still and fast.
 
 Confirmed rejections: cream or warm paper grounds; stock-photo academy heroes; dark terminal costume; eyebrow or kicker labels above headings.
 
@@ -165,13 +171,13 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 - **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
 
 ### Secondary
-- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients.
+- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients. On navy it is the CurvedLoop band fill, the WhatsApp FAB fill and the lit nodes and filled track of the Método journey line.
 - **Pale Blue** (pale-blue, #d3d8ea): Secondary text on navy grounds (subtitles, list copy, FAQ answers), the "INGLÉS." word in the hero, alternate chat bubble, focus ring on dark.
 
 ### Neutral
 - **Brand Navy** (navy, #1b2163): Method and Nosotras grounds, featured program card, icon discs on paper, body text color on paper.
-- **Deep Navy** (navy-deep, #13163d): Page base, header, Programas, FAQ, CurvedLoop band ground; headline text on paper.
-- **Indigo** (indigo, #2f2f75): Parte II ground, the CurvedLoop band fill, scrollbar thumb.
+- **Deep Navy** (navy-deep, #13163d): Page base, the scrolled header bar, Programas, FAQ and the CurvedLoop band ground; headline text on paper.
+- **Indigo** (indigo, #2f2f75): Parte II ground, scrollbar thumb.
 - **Ink** (ink, #0b0c1e): Footer ground, the "BUG" bar in the closing headline, shadow tint.
 - **Word Bar** (bar, #1f223a): The dark bar behind a single word on paper ("TE BLOQUEÁS.").
 - **Cold Paper** (paper, #f2f4f5): Reading-section ground (with a 6% navy-tinted noise), light text on navy, light buttons and the FAB.
@@ -216,7 +222,9 @@ One centred container, `min(100% - 2.5rem, 78rem)`, widening the gutter to 2.5re
 
 Desktop compositions are asymmetric two-column grids (roughly 1fr to 1.6fr, 5rem gap at lg): a headline column against a ruled list, or a photo against copy. Lists are three to five hairline-ruled rows (1.75 to 2.25rem vertical padding) with a fixed-width lead column (time, number or icon disc) and a copy column. Program and "qué es / qué no es" pairs sit in two equal columns with a 1.5rem gap. Everything stacks to a single column below lg; the testimonial videos become a horizontal snap row (78% then 46% columns) below md; hero CTAs stack full-width below sm.
 
-The hero fills the viewport under the 4 to 4.5rem sticky header, headline left-aligned, with a mono status row pinned to its bottom edge.
+The hero fills the viewport (`min-h-dvh`) with the floating header laid over it, headline left-aligned and vertically centred, with a mono status row pinned to its bottom edge.
+
+Método is a two-part block on navy: a two-column opening (headline against the origin copy) and the four-module journey below it. The CurvedLoop band sits on deep navy between FAQ and the closing section, with FAQ's bottom padding tightened so band and section read as one run.
 
 ## Elevation & Depth
 
@@ -253,10 +261,13 @@ Big, bold and few: two per action row at most.
 - **Internal Padding:** 2rem, 2.5 to 2.75rem from md.
 
 ### Navigation
-Solid deep navy sticky header with a 10% white bottom hairline, 4rem tall (4.5rem md). Glitch wordmark left, four Figtree 500 anchors centre in pale blue (8px rounded hover wash at 8% white, text to paper; hidden below lg), and a paper CTA right that turns Action Red on hover.
+Floating glass bar, fixed over the page with a 1.25rem inset: white at 7% with a 1px white hairline and backdrop blur, 16px corners. Past the hero it settles to deep navy at 88% with a soft shadow. Glitch wordmark left, four Figtree 500 anchors centre in pale blue (8px rounded hover wash at 8% white, text to paper; hidden below lg), and a paper CTA right that turns Action Red on hover.
 
 ### Ruled List Row
-The workhorse sequence: hairline top rule, last row closes with a bottom rule. A fixed lead column holds a mono time or number, or a 44px navy icon disc; then a Figtree title and body copy. The module list dims siblings to 45% on hover and turns the hovered title Signal Red.
+The workhorse sequence: hairline top rule, last row closes with a bottom rule. A fixed lead column holds a mono time or number, or a 44px navy icon disc; then a Figtree title and body copy.
+
+### Método Journey Line
+The four modules (01 to 04) sit in four equal columns, each with a node on a shared track: horizontal across the columns from md, vertical at the left on mobile. The track is white at 18%. Nodes start opaque and the same tone as the track so the line never shows through them. Once, when the block is well in view (0.9s wait to let the headline be read), a Code Blue fill colours the track from node to node and on to the right edge. Each segment eases in and out (`cubic-bezier(0.76, 0, 0.24, 1)`, about 6.9ms per px, 1.4 to 2.6s), so it slows into and out of every node. Each node turns Code Blue and rings once in `#8a91ff` on arrival. The line then stays complete. Reduced motion shows it finished.
 
 ### Word Bar
 A solid block behind one word or short phrase inside a display headline, padded 0.08em 0.16em 0, square corners. Dark (Word Bar on paper, Ink on the closing gradient) by default; the hero's "MÉTODO." is the red version and counts as that screen's red note.
@@ -268,10 +279,10 @@ A solid block behind one word or short phrase inside a display headline, padded 
 React Bits Grainient filling the hero: deep navy to navy to indigo to code blue to red at 118deg, slow drift, cursor stir, static CSS gradient fallback. The closing section reuses the same palette as a still CSS gradient with grain, not a second WebGL field.
 
 ### CurvedLoop Band
-React Bits CurvedLoop: one wave-shaped indigo band on deep navy carrying their phrases in Bebas caps, paper text, Signal Red separators.
+React Bits CurvedLoop: one wave-shaped Code Blue band (`#444dcc`) on deep navy carrying "Speak smart · Work global" in Bebas caps, paper text, Signal Red separators. A `padY` prop gives the wave vertical air, since the component's horizontal edge mask would otherwise clip the crests. It sits between FAQ and the closing section.
 
 ### WhatsApp FAB
-Round 3.5rem disc, icon only: code-blue fill, paper glyph and 2px paper ring, Floating Disc shadow, flips to paper with a navy glyph on hover. Appears only after the hero leaves and hides over the closing section.
+Round 3.5rem disc, icon only (`aria-label` "Escribinos por WhatsApp"): code-blue fill, paper glyph and 2px paper ring, Floating Disc shadow, flips to paper with a navy glyph on hover. Appears only after the hero leaves and hides over the closing section. The hero and closing ghost buttons carry the same "Escribinos por WhatsApp" copy.
 
 ### Chat Bubbles and Video Cards
 Testimonial messages are 16px bubbles alternating white (left) and pale blue (right) with a mono name. Video cards are 9:16 navy-gradient frames with the name in display caps and a centred play disc; the video loads only on click.
@@ -284,7 +295,8 @@ Testimonial messages are 16px bubbles alternating white (left) and pale blue (ri
 - **Do** put a dark bar behind single words for emphasis ("TE BLOQUEÁS.", "BUG"); in the hero, "MÉTODO." carries the red version.
 - **Do** use mono for times, numbering, meta and short labels only.
 - **Do** separate list items with hairline rules and a fixed lead column instead of boxing each one.
-- **Do** keep motion to the hero field and headline landing, the one CurvedLoop band, and click-to-play video; honour reduced motion.
+- **Do** keep motion to the hero field and headline landing, the one CurvedLoop band, the single Método journey line and click-to-play video; honour reduced motion.
+- **Do** make unlit nodes opaque and tone-matched to their track so lines never show through them.
 
 ### Don't:
 - **Don't** use cream or warm off-white grounds.
@@ -295,3 +307,5 @@ Testimonial messages are 16px bubbles alternating white (left) and pale blue (ri
 - **Don't** add a second CurvedLoop marquee or use the Grainient outside the hero.
 - **Don't** place a second red element in a section whose red CTA is visible.
 - **Don't** use hard offset shadows or grey shadows.
+- **Don't** loop the journey line; it plays once and stays complete.
+- **Don't** use gradient text.

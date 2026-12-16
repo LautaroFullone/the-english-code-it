@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T00:00:00Z",
+  "generatedAt": "2026-12-16T00:00:00Z",
   "title": "Design System: The English Code IT",
   "extensions": {
     "colorMeta": {
@@ -40,7 +40,8 @@
       { "name": "button-state", "value": "0.25s ease-out-expo", "purpose": "Button colour, border and press transitions." },
       { "name": "headline-land", "value": "0.9s ease-out-expo, 70ms stagger per word", "purpose": "Hero words land once from below with a clip reveal; the red block stamps in at 720ms." },
       { "name": "wordmark-jolt", "value": "0.42s steps(2, end)", "purpose": "Glitch jolt on the navbar wordmark, hover and focus only." },
-      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disables headline landing, wordmark jolt, smooth scroll and FAB transitions; Grainient pauses." }
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disables headline landing, wordmark jolt, smooth scroll and FAB transitions; Grainient pauses; the Método journey line shows already complete." },
+      { "name": "journey-line", "value": "cubic-bezier(0.76, 0, 0.24, 1), about 6.9ms per px (1.4 to 2.6s per segment), 0.9s initial wait", "purpose": "Método track colours once from node to node and to the right edge, slowing into each node; nodes ring once in #8a91ff." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -61,8 +62,8 @@
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Outlined secondary on navy grounds, for the WhatsApp TECH step.",
-      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Mandá TECH por WhatsApp</a>",
+      "description": "Outlined secondary on navy grounds, for the WhatsApp action.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Escribinos por WhatsApp</a>",
       "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0 1.6rem; border-radius: 0.75rem; border: 1.5px solid rgb(242 244 245 / 0.55); color: var(--color-paper, #f2f4f5); background: transparent; font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); font-weight: 700; font-size: 1.125rem; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: var(--color-paper, #f2f4f5); border-color: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-btn-ghost:active { transform: translateY(1px) scale(0.99); }"
     },
     {
@@ -77,9 +78,9 @@
       "name": "Header",
       "kind": "nav",
       "refersTo": "header-cta",
-      "description": "Solid deep navy sticky bar: glitch wordmark, anchors, paper CTA that turns red on hover.",
+      "description": "Floating glass bar over the page: glitch wordmark, anchors, paper CTA that turns red on hover; settles to deep navy past the hero.",
       "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">THE ENGLISH CODE</span><nav><a class=\"ds-nav-link\" href=\"#\">El método</a><a class=\"ds-nav-link\" href=\"#\">Programas</a><a class=\"ds-nav-link\" href=\"#\">Testimonios</a></nav><a class=\"ds-header-cta\" href=\"#\">Agendá tu asesoría</a></header>",
-      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.5rem; padding: 0 2.5rem; background: var(--color-navy-deep, #13163d); border-bottom: 1px solid rgb(255 255 255 / 0.1); font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); } .ds-wordmark { font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 1.2rem; color: var(--color-paper, #f2f4f5); text-shadow: -2px 0 var(--color-red, #eb3643), 2px 0 #35d4dd; white-space: nowrap; } .ds-header nav { display: flex; gap: 0.25rem; } .ds-nav-link { padding: 0.5rem 0.875rem; border-radius: 0.5rem; font-size: 0.95rem; font-weight: 500; color: var(--color-pale, #d3d8ea); text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-nav-link:hover { background: rgb(255 255 255 / 0.08); color: var(--color-paper, #f2f4f5); } .ds-nav-link:focus-visible, .ds-header-cta:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-header-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5rem; background: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-header-cta:hover { background: var(--color-red-deep, #c9202d); color: #fff; }"
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 3.5rem; margin: 1.25rem; padding: 0 1.25rem; border-radius: 1rem; background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.14); backdrop-filter: blur(14px); font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); } .ds-wordmark { font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 1.2rem; color: var(--color-paper, #f2f4f5); text-shadow: -2px 0 var(--color-red, #eb3643), 2px 0 #35d4dd; white-space: nowrap; } .ds-header nav { display: flex; gap: 0.25rem; } .ds-nav-link { padding: 0.5rem 0.875rem; border-radius: 0.5rem; font-size: 0.95rem; font-weight: 500; color: var(--color-pale, #d3d8ea); text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-nav-link:hover { background: rgb(255 255 255 / 0.08); color: var(--color-paper, #f2f4f5); } .ds-nav-link:focus-visible, .ds-header-cta:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-header-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5rem; background: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-header-cta:hover { background: var(--color-red-deep, #c9202d); color: #fff; }"
     },
     {
       "name": "Word Bar",
@@ -109,9 +110,9 @@
       "name": "WhatsApp FAB",
       "kind": "button",
       "refersTo": "whatsapp-fab",
-      "description": "Paper pill with WhatsApp glyph and mono TECH; turns Action Red on hover.",
-      "html": "<a class=\"ds-fab\" href=\"#\" aria-label=\"Escribinos TECH por WhatsApp\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg><span>TECH</span></a>",
-      "css": ".ds-fab { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3.5rem; padding: 0.75rem 1.25rem 0.75rem 1rem; border-radius: 999px; background: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); font-weight: 700; text-decoration: none; box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65); transition: background-color 0.2s, color 0.2s; } .ds-fab svg { width: 1.5rem; height: 1.5rem; } .ds-fab span { font-family: var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace); font-size: 0.875rem; letter-spacing: 0.06em; } .ds-fab:hover { background: var(--color-red-deep, #c9202d); color: #fff; } .ds-fab:focus-visible { outline: 2px solid var(--color-navy, #1b2163); outline-offset: 3px; }"
+      "description": "Round icon-only disc: Code Blue fill, paper glyph and ring; flips to paper on hover.",
+      "html": "<a class=\"ds-fab\" href=\"#\" aria-label=\"Escribinos por WhatsApp\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg></a>",
+      "css": ".ds-fab { display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: var(--color-code, #444dcc); color: var(--color-paper, #f2f4f5); border: 2px solid var(--color-paper, #f2f4f5); box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65); transition: background-color 0.2s, color 0.2s; } .ds-fab svg { width: 1.6rem; height: 1.6rem; } .ds-fab:hover { background: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); } .ds-fab:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; }"
     },
     {
       "name": "Chat Bubble",
@@ -124,7 +125,7 @@
   ],
   "narrative": {
     "northStar": "The Feed, Unmuted",
-    "overview": "The site is their Instagram line set at web scale: deep navy grounds, cold paper reading sections, condensed caps that do the talking, and one red note that points at the action. Sections alternate between navy-family grounds (navy, deep navy, indigo, ink) and textured paper, each a full-bleed band with generous vertical air and left-aligned type. Hierarchy comes from scale contrast, not from decoration: display headlines are enormous, body copy is quiet and short-measured.\n\nPersonality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in three places only (the hero's Grainient field and headline landing, the CurvedLoop band, the testimonial videos on click); everything else is still and fast.\n\nConfirmed rejections: cream or warm paper grounds; stock-photo academy heroes; dark terminal costume; eyebrow or kicker labels above headings.",
+    "overview": "The site is their Instagram line set at web scale: deep navy grounds, cold paper reading sections, condensed caps that do the talking, and one red note that points at the action. Sections alternate between navy-family grounds (navy, deep navy, indigo, ink) and textured paper, each a full-bleed band with generous vertical air and left-aligned type. Hierarchy comes from scale contrast, not from decoration: display headlines are enormous, body copy is quiet and short-measured.\n\nPersonality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in four places only (the hero's Grainient field and headline landing, the CurvedLoop band, the Método journey line that colours itself once, the testimonial videos on click); everything else is still and fast.\n\nConfirmed rejections: cream or warm paper grounds; stock-photo academy heroes; dark terminal costume; eyebrow or kicker labels above headings.",
     "keyCharacteristics": [
       "Navy-family grounds alternating with cool grey-white textured paper.",
       "Bebas Neue display caps at viewport scale over a quiet Figtree body.",
@@ -136,7 +137,7 @@
       { "name": "The One Red Note Rule", "body": "Red appears as one note per screen: the action, or the pivot word. When a red primary CTA is on screen it wins, and no other red competes in that section. The hero is the one authored pair: the pinned red \"MÉTODO.\" block and the red CTA it leads to. Secondary actions (header CTA, FAB) stay paper and turn red only on hover.", "section": "colors" },
       { "name": "The Cold Paper Rule", "body": "Paper sections are cool grey-white (paper) with navy-tinted grain. Never cream, never warm off-white.", "section": "colors" },
       { "name": "The Two Hands Rule", "body": "Caveat appears at most twice per page. Today: \"skill profesional.\" closing the method headline, and the polaroid caption \"De chicas, juntas.\" A third use means one of the others goes.", "section": "typography" },
-      { "name": "The Mono Is Meta Rule", "body": "JetBrains Mono is only for times, numbers, meta and short labels (09:30, 01, \"1:1 · 60 min · Meet\", \"TECH\", the sign-off). Never for sentences or prose.", "section": "typography" },
+      { "name": "The Mono Is Meta Rule", "body": "JetBrains Mono is only for times, numbers, meta and short labels (09:30, 01, \"1:1 · 60 min · Meet\", the sign-off). Never for sentences or prose.", "section": "typography" },
       { "name": "The No Kicker Rule", "body": "No eyebrow or kicker label sits above a heading. The heading opens the section; context goes beside or below it.", "section": "typography" },
       { "name": "The Soft Navy Shadow Rule", "body": "Every shadow is a negative-spread blur tinted with ink or deep navy. No hard offset shadows, no grey shadows.", "section": "elevation" }
     ],
@@ -146,7 +147,7 @@
       "Do put a dark bar behind single words for emphasis (\"TE BLOQUEÁS.\", \"BUG\"); in the hero, \"MÉTODO.\" carries the red version.",
       "Do use mono for times, numbering, meta and short labels only.",
       "Do separate list items with hairline rules and a fixed lead column instead of boxing each one.",
-      "Do keep motion to the hero field and headline landing, the one CurvedLoop band, and click-to-play video; honour reduced motion."
+      "Do keep motion to the hero field and headline landing, the one CurvedLoop band, the single Método journey line and click-to-play video; honour reduced motion."
     ],
     "donts": [
       "Don't use cream or warm off-white grounds.",
