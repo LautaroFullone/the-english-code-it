@@ -2,6 +2,26 @@
 import { Image } from 'astro:assets';
 import jardin from '../assets/fotos/tati-vicky-jardin.jpg';
 import deChicas from '../assets/fotos/de-chicas-2.webp';
+
+// Trazos rojos a mano alzada bajo los nombres: marcador que se afina, en diagonal suave y nunca perfecto.
+// `rise` = cuánto sube hacia la derecha (unidades del viewBox, ~6.5 ≈ 3.7°), `T` = grosor, `phase` = pulso de la mano.
+function trazo(rise: number, T: number, phase: number, flick = 0) {
+	const n = 30;
+	const top: string[] = [];
+	const bot: string[] = [];
+	for (let i = 0; i <= n; i++) {
+		const u = i / n;
+		const x = 1 + 98 * u;
+		let cy = 8.9 - rise * u + 0.3 * Math.sin(u * Math.PI * 1.8 + phase);
+		if (flick && u > 0.88) cy -= flick * ((u - 0.88) / 0.12) ** 2;
+		const t = T * (0.58 + 0.42 * Math.sin(Math.PI * (0.1 + 0.82 * u))) * (1 - 0.3 * u ** 3);
+		top.push(`${x.toFixed(1)} ${(cy - t / 2).toFixed(2)}`);
+		bot.push(`${x.toFixed(1)} ${(cy + t / 2).toFixed(2)}`);
+	}
+	return `M${top.join(' L')} L${bot.reverse().join(' L')} Z`;
+}
+const trazos = [trazo(2.2, 2.4, 0.4), trazo(2.7, 2.4, 2.1)]; // [Tati, Vicky]: casi recta, apenas en diagonal
+const nombres = ['Tati', 'Vicky'];
 ---
 
 <section id="nosotras" class="bg-navy py-24 md:py-36" aria-labelledby="nosotras-title">
@@ -34,7 +54,20 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 		</div>
 
 		<div class="lg:mt-0">
-			<h2 id="nosotras-title" class="nos-head display text-[clamp(3.2rem,6vw,5.5rem)]">Somos Tati y Vicky</h2>
+			<h2 id="nosotras-title" class="nos-head display text-[clamp(3.2rem,6vw,5.5rem)]">
+				Somos{' '}
+				{nombres.map((n, i) => (
+					<Fragment>
+					<span class="nombre">
+						{n}
+						<svg class="trazo" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+							<path d={trazos[i]} />
+						</svg>
+					</span>
+					{i === 0 ? <>{' y '}</> : null}
+					</Fragment>
+				))}
+			</h2>
 			<div class="nos-copy mt-8 max-w-[36rem] space-y-4 text-lg leading-relaxed text-pale">
 				<p>
 					Nacimos en Buenos Aires, estudiamos inglés desde chicas y somos profesoras recibidas. En 2020 fundamos English Station, una academia
@@ -125,4 +158,15 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 	#nosotras[data-anim][data-play] .nos-copy > :nth-child(1) { animation-delay: 0.1s; }
 	#nosotras[data-anim][data-play] .nos-copy > :nth-child(2) { animation-delay: 0.22s; }
 	#nosotras[data-anim][data-play] .nos-copy > :nth-child(3) { animation-delay: 0.34s; }
+</style>
+
+<style is:global>
+	.nombre { position: relative; display: inline-block; }
+	.trazo { position: absolute; left: -1.5%; bottom: -0.09em; width: 103%; height: 0.3em; overflow: visible; pointer-events: none; }
+	.trazo path { fill: var(--color-red); }
+	/* El subrayado se dibuja de izquierda a derecha: primero Tati, después Vicky */
+	@keyframes nos-subrayar { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+	#nosotras[data-anim]:not([data-play]) .trazo { clip-path: inset(-20% 100% -20% 0); }
+	#nosotras[data-anim][data-play] .trazo { animation: nos-subrayar 0.55s cubic-bezier(0.5, 0.05, 0.3, 1) 0.7s both; }
+	#nosotras[data-anim][data-play] .nombre:last-of-type .trazo { animation-delay: 1.35s; }
 </style>

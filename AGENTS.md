@@ -29,14 +29,14 @@ Astro 7 estático, Tailwind CSS 4 (plugin de Vite, tokens en `src/styles/global.
 
 Están completas en DESIGN.md. Las que más se violan:
 
-- Una sola nota roja por pantalla; el CTA rojo manda cuando está.
+- Una sola nota roja por pantalla; el CTA rojo manda cuando está. Excepción decidida con el cliente: en Nosotras la cinta roja de la polaroid y los subrayados a mano de «Tati» y «Vicky».
 - Caveat máximo dos veces en toda la página ("skill profesional." y el pie "De chicas, juntas.").
 - Mono solo para horas, números, meta y etiquetas cortas. Nunca prosa.
 - Sin eyebrows ni kickers sobre los títulos. Sin texto con degradé.
 - Papel frío gris-blanco, nunca crema.
 - Glitch solo en el wordmark del navbar.
 - Un solo CurvedLoop; Grainient solo en el hero.
-- El movimiento se limita al hero, al CurvedLoop, a la línea del recorrido de Método (una sola vez) y al click del video. Siempre respetar `prefers-reduced-motion`.
+- El movimiento se limita al hero, al CurvedLoop, a la línea del recorrido de Método (una sola vez), al click del video y a la entrada de Nosotras (sello de la polaroid, párrafos que suben, subrayados que se dibujan: Tati y después Vicky). Siempre respetar `prefers-reduced-motion`: sin movimiento todo debe verse ya terminado.
 
 ## Convenciones
 
@@ -45,6 +45,21 @@ Están completas en DESIGN.md. Las que más se violan:
 - Botones con `onClick` que abren un enlace (Calendly): un solo `window.open`, y probar que abre una única pestaña. Si el botón puede ser un enlace, preferir `<a target="_blank" rel="noopener">`.
 - **Versiones de diseño (siempre que se pidan variantes):** usar el selector global [src/components/VersionSwitch.astro](src/components/VersionSwitch.astro), que ya está montado en `Base.astro`. **Los selectores deben funcionar también en producción** (el cliente compara versiones en el sitio publicado): no condicionarlos a `import.meta.env.DEV` ni esconderlos en el build. No inventar switches propios ni parámetros de URL. Cada variante es un bloque con `data-vg="<seccion>"` y `data-v="a|b|c"` (la primera además lleva `data-default`); el panel flotante abajo a la izquierda lista un grupo por sección y recuerda la elección en localStorage. Verificar cada variante en el navegador del usuario (Chrome, `mcp__claude-in-chrome`) a 390px y a escritorio. Al elegir una, borrar las demás, los atributos `data-vg`/`data-v`/`data-default` y el CSS que sobre; cuando no quede ningún grupo, el panel no se muestra solo. Para el lanzamiento final sin variantes, quitar `<VersionSwitch />` de `Base.astro`. Las islas `client:visible` ocultas no se hidratan.
 - Capturas con Playwright: ocultar scrollbar y `astro-dev-toolbar`, y recorrer la página para hidratar las islas.
+
+## Nosotras: decisiones cerradas
+
+- La polaroid (`.polaroid`) lleva cinta roja (`::before`) y entra con un sello sin pulso. En mobile es chica (`polaroid-xs`, 27% del ancho) y solo asoma por la esquina inferior derecha de la foto: no tiene que tapar las caras. En `md+` es la grande, también en la esquina.
+- La cita «Sé inglés, pero no puedo hablarlo» va con comillas curvas “…” y marcador azul. No se usan « ».
+- El cierre «Nosotras pensamos distinto.» se sacó. Quedan instalados, sin usar, los componentes de React Bits RotatingText, TextType, DecryptedText, TrueFocus (editado para heredar fuente y alinear a la izquierda) y BlurText, con `motion` y `gsap`, para reusar la idea en otra sección. Si no se usan, borrarlos con sus dependencias.
+- Los subrayados de Tati y Vicky los genera la función `trazo()` en `Nosotras.astro` (marcador que se afina, casi recto, apenas en diagonal). Para cambiar la inclinación, tocar el `rise` (unidades del viewBox; 2.2 ≈ 1°).
+- La entrada se dispara con `data-anim`/`data-play` en `#nosotras` (script con IntersectionObserver). Con `prefers-reduced-motion` no se pone `data-anim` y no hay animación.
+
+## Trampas aprendidas
+
+- En Astro, el espacio entre texto y una expresión o componente en línea se pierde: escribirlo explícito con `{' '}`.
+- Un estilo con scope (`<style>`) pisa a uno global de igual especificidad: para sobrescribirlo, usar un selector compuesto (`figure.polaroid.polaroid-xs`).
+- Verificar en Chrome (`mcp__claude-in-chrome`): la ventana no se achica a ancho mobile, así que hay que armar una página con `<iframe>` de 390px (mismo origen) y mover el scroll del iframe por JS. El HMR recarga la pestaña y borra ese arnés: volver a armarlo tras cada edición.
+- Las capturas llegan después de que termina una animación: para validar tiempos, leer `getComputedStyle` en distintos instantes y usar el botón de replay del selector.
 
 ## Pendientes que dependen del cliente
 
