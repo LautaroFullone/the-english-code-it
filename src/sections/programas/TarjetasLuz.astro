@@ -1,0 +1,55 @@
+---
+import Icon from '../../components/Icon.astro';
+import SpotlightCard from '../../components/SpotlightCard';
+import { StarCta } from '../../components/programas/Ctas';
+import Precio from './Precio.astro';
+import { site } from '../../data/site';
+import { programas } from '../../data/programas';
+
+// Tarjetas con foco de luz que sigue el cursor y botón con estrella en el borde; cada botón a su ritmo.
+---
+
+<div class="grid gap-6 md:grid-cols-2">
+	{
+		programas.map((p) => (
+			<SpotlightCard
+				client:visible
+				spotlightColor="#8a91ff"
+				spotlightSize={420}
+				intensity={0.32}
+				borderGlow={0.9}
+				ambient
+				className="flex flex-col p-8 md:p-11"
+				style={{ '--spotlight-card-surface': p.destacado ? '#1b2163' : '#0b0c1e', '--spotlight-card-border': 'rgb(255 255 255 / 0.14)' }}
+			>
+				<h3 class="display text-[clamp(4.5rem,8vw,7rem)] leading-[0.82]">
+					{p.meses} <span class="text-pale">meses</span>
+				</h3>
+				<p class="mt-5 text-xl font-semibold leading-snug text-paper">{p.para}</p>
+				<ul class="mt-8 space-y-3">
+					{p.incluye.map((item) => (
+						<li class="flex items-start gap-3 text-pale">
+							<Icon name="check" class="icon mt-[0.2rem] text-pale" strokeWidth={2.5} />
+							{item}
+						</li>
+					))}
+				</ul>
+				<div class="mt-auto pt-10">
+					<Precio meses={p.meses} class="text-paper" />
+					<div class="mt-5">
+						<StarCta
+							client:visible
+							href={site.calendly}
+							solid={p.destacado}
+							duration={p.destacado ? 2.9 : 4.7}
+							direction={p.destacado ? 'counterclockwise' : 'clockwise'}
+							stars={p.destacado ? 2 : 1}
+						>
+							Agendá y vemos si es para vos
+						</StarCta>
+					</div>
+				</div>
+			</SpotlightCard>
+		))
+	}
+</div>

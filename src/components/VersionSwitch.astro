@@ -16,7 +16,7 @@
 		position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 2147483000;
 		display: flex; flex-direction: column; gap: 0.35rem; padding: 0.5rem 0.6rem;
 		background: rgb(11 12 30 / 0.92); color: #f2f4f5; border: 1px solid rgb(255 255 255 / 0.18);
-		border-radius: 0.75rem; font: 600 11px/1 ui-monospace, monospace; box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
+		max-width: calc(100vw - 1.5rem); overflow-x: auto; border-radius: 0.75rem; font: 600 11px/1 ui-monospace, monospace; box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
 	}
 	#vsw[hidden] { display: none; }
 	#vsw .row { display: flex; align-items: center; gap: 0.3rem; }
@@ -25,6 +25,7 @@
 		all: unset; cursor: pointer; padding: 0.4rem 0.6rem; border-radius: 0.4rem;
 		background: rgb(255 255 255 / 0.1); min-width: 1.6rem; text-align: center; text-transform: uppercase;
 	}
+	#vsw button.replay { background: transparent; border: 1px solid rgb(255 255 255 / 0.25); text-transform: none; }
 	#vsw button[aria-pressed='true'] { background: #eb3643; }
 	#vsw button:focus-visible { outline: 2px solid #f2f4f5; outline-offset: 2px; }
 </style>
@@ -51,6 +52,7 @@
 					b.setAttribute('aria-pressed', String(b.dataset.v === v));
 				});
 				try { localStorage.setItem(key(g), v); } catch (e) {}
+				document.dispatchEvent(new CustomEvent('vsw:change', { detail: { group: g, v: v } }));
 			}
 			var q = new URLSearchParams(location.search);
 			names.forEach(function (g) {
@@ -69,6 +71,10 @@
 				var want = q.get('v-' + g) || saved;
 				apply(g, want && groups[g][want] ? want : first);
 			});
+			var rp = document.createElement('button');
+			rp.type = 'button'; rp.className = 'replay'; rp.textContent = '↻ replay';
+			rp.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('vsw:replay')); });
+			panel.appendChild(rp);
 			panel.hidden = false;
 		})();
 	</script>

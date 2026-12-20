@@ -5,6 +5,11 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 ---
 
 <section id="nosotras" class="bg-navy py-24 md:py-36" aria-labelledby="nosotras-title">
+	<span hidden data-vg="animacion" data-v="a" data-default></span>
+	<span hidden data-vg="animacion" data-v="b"></span>
+	<span hidden data-vg="animacion" data-v="c"></span>
+	<span hidden data-vg="animacion" data-v="d"></span>
+	<span hidden data-vg="animacion" data-v="e"></span>
 	<div class="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
 		<div class="md:mb-0">
 			<!-- md+ : polaroid sobrepuesta en la esquina -->
@@ -14,7 +19,7 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 					alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín."
 					widths={[480, 817]}
 					sizes="(min-width: 1024px) 40rem, 92vw"
-					class="aspect-[817/500] w-full rounded-2xl object-cover"
+					class="nos-photo aspect-[817/500] w-full rounded-2xl object-cover"
 					loading="lazy"
 				/>
 				<figure class="polaroid absolute md:-bottom-20 md:-right-4 md:w-[22%] md:max-w-[9.5rem] lg:-bottom-16 lg:-right-8 lg:w-[24%] lg:max-w-[10.5rem]">
@@ -25,7 +30,7 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 
 			<!-- mobile: polaroid chica en la esquina inferior derecha -->
 			<div class="relative mb-6 md:hidden">
-				<Image src={jardin} alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín." widths={[480, 817]} sizes="92vw" class="aspect-[817/500] w-full rounded-2xl object-cover" loading="lazy" />
+				<Image src={jardin} alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín." widths={[480, 817]} sizes="92vw" class="nos-photo aspect-[817/500] w-full rounded-2xl object-cover" loading="lazy" />
 				<figure class="polaroid polaroid-xs absolute -bottom-7 -right-1 w-[27%]" style="--rot:10deg">
 					<Image src={deChicas} alt="Tati y Vicky de chicas, abrazadas." widths={[220, 440]} sizes="30vw" class="w-full" loading="lazy" />
 					<figcaption class="hand whitespace-nowrap pt-1 text-center text-[0.72rem] leading-none text-navy-deep">De chicas, juntas.</figcaption>
@@ -34,8 +39,8 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 		</div>
 
 		<div class="lg:mt-0">
-			<h2 id="nosotras-title" class="display text-[clamp(3.2rem,6vw,5.5rem)]">Somos Tati y Vicky</h2>
-			<div class="mt-8 max-w-[36rem] space-y-4 text-lg leading-relaxed text-pale">
+			<h2 id="nosotras-title" class="nos-head display text-[clamp(3.2rem,6vw,5.5rem)]">Somos Tati y Vicky</h2>
+			<div class="nos-copy mt-8 max-w-[36rem] space-y-4 text-lg leading-relaxed text-pale">
 				<p>
 					Nacimos en Buenos Aires, estudiamos inglés desde chicas y somos profesoras recibidas. En 2020 fundamos English Station, una academia
 					online.
@@ -50,10 +55,145 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 					internacionales por no poder explicar sus ideas en inglés. De ahí nacieron The English Code y el método T-TECH.
 				</p>
 			</div>
-			<p class="c-b mt-10">Nosotras pensamos <mark>distinto</mark>.</p>
+			<p class="c-b mt-10" aria-label="Nosotras pensamos distinto.">Nosotras pensamos <mark>distinto</mark>.</p>
 		</div>
 	</div>
 </section>
+
+<script>
+	const sec = document.getElementById('nosotras')!;
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+	const closing = sec.querySelector<HTMLElement>('.c-b')!;
+	const paras = [...sec.querySelectorAll<HTMLElement>('.nos-copy p')];
+	const touched = [closing, ...paras];
+	const timers: number[] = [];
+	let raf = 0;
+	let played = false;
+
+	const current = () => sec.querySelector<HTMLElement>('[data-vg="animacion"][data-active]')?.dataset.v ?? 'a';
+
+	function textNodes(el: Node, out: Text[] = []) {
+		el.childNodes.forEach((n) => (n.nodeType === 3 ? out.push(n as Text) : textNodes(n, out)));
+		return out;
+	}
+	function restore() {
+		timers.splice(0).forEach(clearTimeout);
+		cancelAnimationFrame(raf);
+		touched.forEach((el) => {
+			if (el.dataset.orig !== undefined) {
+				el.innerHTML = el.dataset.orig;
+				delete el.dataset.orig;
+			}
+		});
+	}
+	function save(el: HTMLElement) {
+		if (el.dataset.orig === undefined) el.dataset.orig = el.innerHTML;
+	}
+	// Palabras con índice para el blur escalonado
+	function splitWords() {
+		let i = 0;
+		touched.forEach((el) => {
+			save(el);
+			textNodes(el).forEach((t) => {
+				const frag = document.createDocumentFragment();
+				t.data.split(/(\s+)/).forEach((part) => {
+					if (!part) return;
+					if (/^\s+$/.test(part)) frag.append(part);
+					else {
+						const w = document.createElement('span');
+						w.className = 'w';
+						w.style.setProperty('--i', String(i++));
+						w.textContent = part;
+						frag.append(w);
+					}
+				});
+				t.replaceWith(frag);
+			});
+		});
+	}
+	// Letras ocultas que se revelan de a una (máquina de escribir)
+	function splitChars(el: HTMLElement) {
+		save(el);
+		textNodes(el).forEach((t) => {
+			const frag = document.createDocumentFragment();
+			[...t.data].forEach((ch) => {
+				const s = document.createElement('span');
+				s.className = 'ch';
+				s.textContent = ch;
+				frag.append(s);
+			});
+			t.replaceWith(frag);
+		});
+	}
+	function typewriter(delay = 0) {
+		const chars = [...closing.querySelectorAll<HTMLElement>('.ch')];
+		chars.forEach((c, i) => timers.push(window.setTimeout(() => c.classList.add('on'), delay + i * 38)));
+	}
+	// Descifrado: cada letra "tira" caracteres al azar hasta resolverse
+	function decrypt(delay = 0) {
+		const nodes = textNodes(closing);
+		const sets = nodes.map((n) => ({ n, text: n.data }));
+		const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+		const start = performance.now() + delay;
+		const per = 42;
+		const total = Math.max(...sets.map((s) => s.text.length)) * per + 500;
+		const tick = (now: number) => {
+			const t = now - start;
+			sets.forEach(({ n, text }) => {
+				n.data = [...text]
+					.map((ch, i) => (ch === ' ' || t > i * per + 380 ? ch : t < 0 ? ' ' : pool[(Math.random() * pool.length) | 0]))
+					.join('');
+			});
+			if (t < total) raf = requestAnimationFrame(tick);
+			else sets.forEach(({ n, text }) => (n.data = text));
+		};
+		sets.forEach(({ n }) => (n.data = n.data.replace(/\S/g, ' ')));
+		raf = requestAnimationFrame(tick);
+	}
+
+	function prep() {
+		restore();
+		delete sec.dataset.play;
+		if (reduce.matches) {
+			delete sec.dataset.anim;
+			return;
+		}
+		const v = current();
+		sec.dataset.anim = v;
+		if (v === 'c') splitWords();
+		if (v === 'e') splitChars(closing);
+		played = false;
+	}
+	function play() {
+		if (reduce.matches || played) return;
+		played = true;
+		delete sec.dataset.play;
+		void sec.offsetWidth;
+		sec.dataset.play = '';
+		const v = current();
+		if (v === 'b') decrypt(500);
+		if (v === 'e') typewriter(1500);
+	}
+	const inView = () => {
+		const r = sec.getBoundingClientRect();
+		return r.top < innerHeight * 0.7 && r.bottom > innerHeight * 0.2;
+	};
+
+	prep();
+	new IntersectionObserver(
+		(es) => es.some((e) => e.isIntersecting) && play(),
+		{ threshold: 0.35 },
+	).observe(sec);
+	document.addEventListener('vsw:change', () => {
+		prep();
+		if (inView()) play();
+	});
+	document.addEventListener('vsw:replay', () => {
+		prep();
+		play();
+	});
+	reduce.addEventListener('change', prep);
+</script>
 
 <style>
 	.polaroid {
@@ -87,4 +227,91 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 	/* Cierre: Bebas contenida, marcador azul detrás de "distinto" */
 	.c-b { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-pale); }
 	.c-b mark { background: var(--color-code); color: var(--color-paper); padding: 0.06em 0.18em 0; }
+</style>
+
+<style is:global>
+	/* ======== Animaciones de entrada (se activan con data-anim / data-play en la sección) ======== */
+	#nosotras { --anim-ease: var(--ease-out-expo); }
+
+	/* Sello de la polaroid (A, D, E comparten la caída; D arma la cinta aparte) */
+	@keyframes nos-stamp {
+		0% { opacity: 0; transform: translateY(-2rem) scale(1.5) rotate(calc(var(--rot, 11deg) + 9deg)); }
+		55% { opacity: 1; transform: translateY(0.12rem) scale(0.95) rotate(calc(var(--rot, 11deg) - 1.5deg)); }
+		75% { transform: translateY(-0.05rem) scale(1.02) rotate(calc(var(--rot, 11deg) + 0.5deg)); }
+		100% { opacity: 1; transform: translateY(0) scale(1) rotate(var(--rot, 11deg)); }
+	}
+	@keyframes nos-ring {
+		0% { opacity: 0; transform: scale(0.9); }
+		45% { opacity: 0.55; transform: scale(0.96); }
+		100% { opacity: 0; transform: scale(1.35); }
+	}
+	@keyframes nos-lift { from { opacity: 0; transform: translateY(0.9rem); } to { opacity: 1; transform: none; } }
+	@keyframes nos-fade { from { opacity: 0; } to { opacity: 1; } }
+	@keyframes nos-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+	@keyframes nos-tape { from { transform: translateX(-50%) rotate(-4deg) scaleX(0); } to { transform: translateX(-50%) rotate(-4deg) scaleX(1); } }
+	@keyframes nos-draw { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+	@keyframes nos-settle {
+		from { opacity: 0; transform: translateY(1.2rem) rotate(calc(var(--rot, 11deg) + 14deg)); }
+		to { opacity: 1; transform: translateY(0) rotate(var(--rot, 11deg)); }
+	}
+
+	.polaroid::after { content: ''; position: absolute; inset: -2px; border: 2px solid var(--color-paper); border-radius: 5px; opacity: 0; pointer-events: none; }
+	.q-b { background-repeat: no-repeat; }
+
+	/* ---------- A · Sello + texto que sube ---------- */
+	#nosotras[data-anim='a']:not([data-play]) .polaroid,
+	#nosotras[data-anim='a']:not([data-play]) .nos-copy > *,
+	#nosotras[data-anim='a']:not([data-play]) .c-b { opacity: 0; }
+	#nosotras[data-anim='a'][data-play] .polaroid { animation: nos-stamp 0.7s var(--anim-ease) 0.25s both; }
+	#nosotras[data-anim='a'][data-play] .polaroid::after { animation: nos-ring 0.7s ease-out 0.7s both; }
+	#nosotras[data-anim='a'][data-play] .nos-copy > * { animation: nos-lift 0.8s var(--anim-ease) both; }
+	#nosotras[data-anim='a'][data-play] .nos-copy > :nth-child(1) { animation-delay: 0.1s; }
+	#nosotras[data-anim='a'][data-play] .nos-copy > :nth-child(2) { animation-delay: 0.22s; }
+	#nosotras[data-anim='a'][data-play] .nos-copy > :nth-child(3) { animation-delay: 0.34s; }
+	#nosotras[data-anim='a'][data-play] .c-b { animation: nos-lift 0.8s var(--anim-ease) 0.5s both; }
+
+	/* ---------- B · Cierre descifrado + bloque azul que se barre ---------- */
+	#nosotras[data-anim='b']:not([data-play]) .polaroid,
+	#nosotras[data-anim='b']:not([data-play]) .c-b { opacity: 0; }
+	#nosotras[data-anim='b'][data-play] .polaroid { animation: nos-settle 0.9s var(--anim-ease) 0.15s both; }
+	#nosotras[data-anim='b'][data-play] .c-b { animation: nos-fade 0.2s linear 0.4s both; }
+	#nosotras[data-anim='b']:not([data-play]) .c-b mark { clip-path: inset(0 100% 0 0); }
+	#nosotras[data-anim='b'][data-play] .c-b mark { animation: nos-wipe 0.6s var(--anim-ease) 1.5s both; }
+
+	/* ---------- C · Texto con blur, palabra por palabra ---------- */
+	#nosotras .w { display: inline-block; }
+	#nosotras[data-anim='c']:not([data-play]) .w { opacity: 0; filter: blur(9px); transform: translateY(0.4em); }
+	#nosotras[data-anim='c'][data-play] .w { animation: nos-blur 0.75s var(--anim-ease) both; animation-delay: calc(var(--i) * 38ms + 150ms); }
+	@keyframes nos-blur { from { opacity: 0; filter: blur(9px); transform: translateY(0.4em); } to { opacity: 1; filter: blur(0); transform: none; } }
+	#nosotras[data-anim='c']:not([data-play]) .polaroid { opacity: 0; }
+	#nosotras[data-anim='c'][data-play] .polaroid { animation: nos-stamp 0.7s var(--anim-ease) 1.6s both; }
+	#nosotras[data-anim='c'][data-play] .polaroid::after { animation: nos-ring 0.7s ease-out 2.05s both; }
+
+	/* ---------- D · Marcadores que se dibujan + cinta que pega ---------- */
+	#nosotras[data-anim='d']:not([data-play]) .nos-photo { clip-path: inset(0 100% 0 0); }
+	#nosotras[data-anim='d'][data-play] .nos-photo { animation: nos-wipe 1s var(--anim-ease) both; }
+	#nosotras[data-anim='d']:not([data-play]) .polaroid { opacity: 0; }
+	#nosotras[data-anim='d'][data-play] .polaroid { animation: nos-stamp 0.6s var(--anim-ease) 0.9s both; }
+	#nosotras[data-anim='d'][data-play] .polaroid::before { animation: nos-tape 0.35s var(--anim-ease) 1.4s both; }
+	#nosotras[data-anim='d']:not([data-play]) .polaroid::before { transform: translateX(-50%) rotate(-4deg) scaleX(0); }
+	#nosotras[data-anim='d']:not([data-play]) .q-b { background-size: 0% 100%; }
+	#nosotras[data-anim='d'][data-play] .q-b { animation: nos-draw 0.8s var(--anim-ease) 0.7s both; }
+	#nosotras[data-anim='d']:not([data-play]) .c-b mark { clip-path: inset(0 100% 0 0); }
+	#nosotras[data-anim='d'][data-play] .c-b mark { animation: nos-wipe 0.6s var(--anim-ease) 1.2s both; }
+
+	/* ---------- E · Secuencia completa: foto, sello, texto y máquina de escribir ---------- */
+	#nosotras .ch { visibility: hidden; }
+	#nosotras .ch.on { visibility: visible; }
+	#nosotras[data-anim='e']:not([data-play]) .nos-photo { clip-path: inset(0 0 100% 0); }
+	#nosotras[data-anim='e'][data-play] .nos-photo { animation: nos-wipe-y 0.9s var(--anim-ease) both; }
+	@keyframes nos-wipe-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+	#nosotras[data-anim='e']:not([data-play]) .polaroid,
+	#nosotras[data-anim='e']:not([data-play]) .nos-copy > * { opacity: 0; }
+	#nosotras[data-anim='e'][data-play] .polaroid { animation: nos-stamp 0.7s var(--anim-ease) 0.8s both; }
+	#nosotras[data-anim='e'][data-play] .polaroid::after { animation: nos-ring 0.7s ease-out 1.25s both; }
+	#nosotras[data-anim='e'][data-play] .nos-copy > * { animation: nos-lift 0.7s var(--anim-ease) both; }
+	#nosotras[data-anim='e'][data-play] .nos-copy > :nth-child(1) { animation-delay: 0.4s; }
+	#nosotras[data-anim='e'][data-play] .nos-copy > :nth-child(2) { animation-delay: 0.55s; }
+	#nosotras[data-anim='e'][data-play] .nos-copy > :nth-child(3) { animation-delay: 0.7s; }
+	#nosotras[data-anim='e']:not([data-play]) .c-b mark { background: transparent; }
 </style>
