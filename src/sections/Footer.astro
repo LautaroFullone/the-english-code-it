@@ -1,10 +1,21 @@
 ---
 import Icon from '../components/Icon.astro';
 import { nav, site } from '../data/site';
+
+const year = new Date().getFullYear();
+
+// Crédito del desarrollador (no es contenido de TEC). El número vive en una variable pública:
+// PUBLIC_CONTACTO_DEV (solo dígitos, con código de país).
+const devWhatsapp = import.meta.env.PUBLIC_CONTACTO_DEV || '5492236801937';
+const devMensaje = encodeURIComponent(
+	'Hola Lautaro, vi la página de The English Code IT y me gustaría una para mi negocio.',
+);
+const devWeb = 'https://lautarofullone.dev';
 ---
 
-<footer class="bg-ink pb-28 pt-16 md:pb-16">
-	<div class="wrap grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+<footer class="bg-ink pt-20 md:pt-28">
+	<div class="wrap foot-in">
+	<div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
 		<div>
 			<p class="text-[1.15rem] font-black italic tracking-[-0.01em] text-paper">THE ENGLISH CODE</p>
 			<p class="mt-3 max-w-[22rem] leading-relaxed text-lavender">Inglés para profesionales IT que se bloquean al intentar hablar en inglés.</p>
@@ -41,7 +52,110 @@ import { nav, site } from '../data/site';
 			</li>
 		</ul>
 	</div>
-	<div class="wrap mt-14 border-t border-white/10 pt-6 font-mono text-xs text-lavender">
-		© {new Date().getFullYear()} The English Code IT · Tati y Vicky
+	<div class="mt-14 border-t border-white/10 pt-6 font-mono text-xs text-lavender">
+		© {year} The English Code IT · Tati y Vicky
+	</div>
+
+	<!-- Crédito del desarrollador (no es contenido de TEC) -->
+	<div class="foot-credit">
+		<div class="credit-links">
+			<p>
+				¿Te gustaría una página como esta?{' '}
+				<a href={`https://wa.me/${devWhatsapp}?text=${devMensaje}`} target="_blank" rel="noopener" class="credito-venta">
+					<em class="ix-link">Hagamos la tuya.</em>
+					<Icon name="whatsapp" class="icon icon-sm ix-flecha" />
+					<span class="sr-only">(se abre en una pestaña nueva)</span>
+				</a>
+			</p>
+			<a href={devWeb} target="_blank" rel="noopener" class="credito-firma">
+				<span>Creado por <span class="credito-nombre">Lautaro Fullone</span></span>
+				<Icon name="arrowUpRight" class="icon icon-sm ix-flecha" strokeWidth={2} />
+				<span class="sr-only">(se abre en una pestaña nueva)</span>
+			</a>
+		</div>
+	</div>
+
+	<!-- El nombre, una sola vez, a ancho completo; la base de las letras queda cortada por el borde inferior -->
+	<p class="foot-name" aria-hidden="true"><span>The English Code IT</span></p>
 	</div>
 </footer>
+
+<style>
+	.foot-in {
+		container-type: inline-size;
+	}
+	.foot-credit {
+		display: flex;
+		justify-content: flex-end;
+		margin-top: 2.5rem;
+		font-size: 0.9375rem;
+		color: var(--color-lavender);
+	}
+	.credit-links {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.25rem;
+		text-align: right;
+	}
+	.credito-venta,
+	.credito-firma {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		text-decoration: none;
+	}
+	.credito-venta { color: var(--color-paper); }
+	.credito-venta em { font-style: italic; }
+	.credito-firma { color: var(--color-lavender); }
+	/* Áreas táctiles de 48px sin separar las dos líneas del crédito */
+	.credito-venta::after,
+	.credito-firma::after {
+		content: '';
+		position: absolute;
+		inset: -0.8125rem -0.25rem;
+	}
+	.credito-nombre { transition: color 0.2s var(--ease-out-expo); }
+	.credito-firma:focus-visible .credito-nombre { color: var(--color-paper); }
+	.icon-sm { width: 0.875rem; height: 0.875rem; }
+	.ix-link { position: relative; text-decoration: none; }
+	.ix-link::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 -2px 0;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: right;
+		transition: transform 0.35s var(--ease-out-expo);
+	}
+	.ix-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+	.ix-flecha { transition: transform 0.3s var(--ease-out-expo); }
+	:is(a):focus-visible .ix-flecha { transform: translateX(2px); }
+	@media (hover: hover) {
+		.credito-firma:hover .credito-nombre { color: var(--color-paper); }
+		.ix-link:hover::after { transform: scaleX(1); transform-origin: left; }
+		:is(a):hover .ix-flecha { transform: translateX(2px); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.credito-nombre, .ix-link::after, .ix-flecha { transition: none; }
+	}
+
+	/* El nombre a ancho completo; la base de las letras queda cortada por el borde inferior */
+	.foot-name {
+		margin-top: 4rem;
+		overflow: hidden;
+		white-space: nowrap;
+		user-select: none;
+		font-family: var(--font-display);
+		font-size: 15.9cqw;
+		text-transform: uppercase;
+		line-height: 0.82;
+		color: color-mix(in srgb, var(--color-paper) 9%, transparent);
+	}
+	.foot-name span {
+		display: block;
+		transform: translateY(14%);
+	}
+</style>

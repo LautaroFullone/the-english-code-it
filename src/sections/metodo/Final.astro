@@ -118,7 +118,6 @@ import { origen, cierre, modulos } from '../../data/metodo';
 <script>
 	// El trazo se colorea de punto en punto, una sola vez, y queda completo.
 	// Frena al llegar a cada punto y arranca despacio al salir (easing, no velocidad constante).
-	const ESPERA = 900; // da tiempo a leer el titular antes de que algo se mueva
 	const HOLD = 450; // pausa sobre cada punto
 	const MS_PX = 6.9; // el ritmo es el mismo en cada tramo, sea corto o largo
 	const slow = 'cubic-bezier(0.76, 0, 0.24, 1)';
@@ -165,7 +164,6 @@ import { origen, cierre, modulos } from '../../data/metodo';
 			stops.push(size);
 			const start = horizontal ? 0 : stops[0];
 
-			await wait(ESPERA);
 			pulse(dots[0]);
 			await wait(HOLD);
 			for (let i = 1; i < stops.length; i++) {

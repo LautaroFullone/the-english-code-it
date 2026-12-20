@@ -7,7 +7,7 @@ import { semana } from '../../data/semana';
 const [indiv, grupal, feedback, material, comunidad] = semana;
 ---
 <div class="mt-14 grid gap-4 md:mt-16 lg:grid-cols-12 lg:gap-5">
-			<article class="rounded-2xl bg-navy-deep p-8 text-paper md:p-10 lg:col-span-12 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-12">
+			<article data-sc style="--d:0ms" class="rounded-2xl bg-navy-deep p-8 text-paper md:p-10 lg:col-span-12 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-12">
 				<div>
 					<span class="grid h-12 w-12 place-items-center rounded-full bg-code"><Icon name={indiv.icon} class="icon h-6 w-6" /></span>
 					<h3 class="display mt-12 text-[clamp(3rem,6vw,5.2rem)] lg:mt-16">{indiv.titulo}</h3>
@@ -17,7 +17,7 @@ const [indiv, grupal, feedback, material, comunidad] = semana;
 				</div>
 			</article>
 
-			<article class="rounded-2xl bg-paper-shade p-7 md:p-8 lg:col-span-5">
+			<article data-sc style="--d:0ms" class="rounded-2xl bg-paper-shade p-7 md:p-8 lg:col-span-5">
 				<div class="flex items-center justify-between gap-4">
 					<h3 class="text-2xl font-bold text-navy-deep">{grupal.titulo}</h3>
 					<Icon name={grupal.icon} class="icon h-6 w-6 text-navy" />
@@ -25,7 +25,7 @@ const [indiv, grupal, feedback, material, comunidad] = semana;
 				<p class="mt-3 max-w-[30rem] leading-relaxed text-navy">{grupal.texto}</p>
 			</article>
 
-			<article class="rounded-2xl bg-navy p-7 text-paper md:p-8 lg:col-span-7 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-8">
+			<article data-sc style="--d:110ms" class="rounded-2xl bg-navy p-7 text-paper md:p-8 lg:col-span-7 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-8">
 				<div>
 					<div class="flex items-center justify-between gap-4 lg:justify-start lg:gap-3">
 						<h3 class="text-2xl font-bold">{feedback.titulo}</h3>
@@ -37,8 +37,8 @@ const [indiv, grupal, feedback, material, comunidad] = semana;
 			</article>
 
 			{
-				[material, comunidad].map((c) => (
-					<article class="rounded-2xl border-[1.5px] border-navy/25 bg-paper p-7 md:p-8 lg:col-span-6">
+				[material, comunidad].map((c, k) => (
+					<article data-sc style={`--d:${k * 110}ms`} class="rounded-2xl border-[1.5px] border-navy/25 bg-paper p-7 md:p-8 lg:col-span-6">
 						<div class="flex items-center justify-between gap-4">
 							<h3 class="text-2xl font-bold text-navy-deep">{c.titulo}</h3>
 							<Icon name={c.icon} class="icon h-6 w-6 text-navy" />
@@ -48,3 +48,34 @@ const [indiv, grupal, feedback, material, comunidad] = semana;
 				))
 			}
 		</div>
+
+<style>
+	/* Las cards se arman al entrar en pantalla: suben, se asientan y, dentro de una fila, entran escalonadas.
+	   Solo si hay JS y el usuario admite movimiento; si no, quedan visibles tal cual. */
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		[data-sc] {
+			opacity: 0;
+			transform: translateY(36px) scale(0.97);
+			transition:
+				opacity 0.7s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) var(--d),
+				transform 0.9s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) var(--d);
+		}
+		[data-sc][data-in] {
+			opacity: 1;
+			transform: none;
+		}
+	}
+</style>
+
+<script>
+	const io = new IntersectionObserver(
+		(es) =>
+			es.forEach((e) => {
+				if (!e.isIntersecting) return;
+				e.target.setAttribute('data-in', '');
+				io.unobserve(e.target);
+			}),
+		{ threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+	);
+	document.querySelectorAll('[data-sc]').forEach((el) => io.observe(el));
+</script>

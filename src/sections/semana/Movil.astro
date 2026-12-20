@@ -154,6 +154,33 @@ import { tonos, tonoVars } from './tonos';
 			items.forEach((_, k) => estado(k, abrir && k === i));
 			if (abrir) setTimeout(() => items[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 520);
 		};
+		// Recorrido automático, una sola vez: cada card se queda el tiempo de leerla y pasa a la siguiente.
+		// En cuanto el usuario toca una card (o usa el teclado) se corta para siempre: ya sabe que son interactivas.
+		const lectura = (i: number) => 3500 + (items[i].querySelector('.ar-body')?.textContent?.length ?? 0) * 35;
+		let auto = 0;
+		let cortado = false;
+		const parar = () => {
+			cortado = true;
+			clearTimeout(auto);
+		};
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			['click', 'keydown'].forEach((ev) => root.addEventListener(ev, parar));
+			const siguiente = (actual: number) => {
+				auto = window.setTimeout(() => {
+					if (cortado || actual + 1 >= items.length) return;
+					items.forEach((_, k) => estado(k, k === actual + 1));
+					siguiente(actual + 1);
+				}, lectura(actual));
+			};
+			new IntersectionObserver(
+				([e], obs) => {
+					if (!e.isIntersecting) return;
+					obs.disconnect();
+					if (!cortado) siguiente(0);
+				},
+				{ threshold: 0.6 }
+			).observe(root);
+		}
 		btns.forEach((b, i) => {
 			b.addEventListener('click', () => alternar(i));
 			b.addEventListener('keydown', (e) => {

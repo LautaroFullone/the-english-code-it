@@ -29,9 +29,10 @@ export default function Spoiler() {
 		if (!el) return;
 		const io = new IntersectionObserver(
 			([e]) => {
-				clearTimeout(timer.current);
-				setFase('idle');
-				if (e.isIntersecting) timer.current = window.setTimeout(() => setFase('on'), 350);
+				// Se juega una sola vez: al entrar por primera vez y queda fijo.
+				if (!e.isIntersecting) return;
+				io.disconnect();
+				timer.current = window.setTimeout(() => setFase('on'), 350);
 			},
 			{ threshold: 0.8 }
 		);
