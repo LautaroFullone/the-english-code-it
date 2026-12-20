@@ -1,34 +1,35 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+
+/* Botón flotante: placa de cristal teñida (azul pálido) detrás de un vidrio esmerilado. Visible en toda la página salvo en el hero. */
+const common = {
+	href: site.whatsapp,
+	target: '_blank',
+	rel: 'noopener',
+	'aria-label': 'Escribinos por WhatsApp',
+	'data-visible': 'false',
+};
 ---
 
-<a
-	href={site.whatsapp}
-	target="_blank"
-	rel="noopener"
-	class="wa-flotante fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full no-underline md:bottom-7 md:right-7"
-	aria-label="Escribinos por WhatsApp"
-	data-visible="false"
->
-	<Icon name="whatsapp" class="icon h-7 w-7" />
+<a {...common} class="wa-flotante wa-a wa-d fixed bottom-5 right-5 z-40 md:bottom-7 md:right-7">
+	<span class="plate" aria-hidden="true"></span>
+	<span class="face" aria-hidden="true"><Icon name="whatsapp" class="icon h-[1.375rem] w-[1.375rem]" /></span>
+	<span class="tip" aria-hidden="true">Escribinos</span>
 </a>
 
 <style>
 	.wa-flotante {
-		background: var(--color-code);
-		color: var(--color-paper);
-		border: 2px solid rgb(242 244 245 / 0.9);
-		box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65);
+		--glass: rgb(19 22 61 / 0.62);
+		--hair: rgb(255 255 255 / 0.28);
+		color: var(--color-pale);
+		text-decoration: none;
 		transition:
 			transform 0.45s var(--ease-out-expo),
 			opacity 0.3s var(--ease-out-expo),
-			background-color 0.2s,
-			color 0.2s;
-	}
-	.wa-flotante:hover {
-		background: var(--color-paper);
-		color: var(--color-navy-deep);
+			background-color 0.25s var(--ease-out-expo),
+			color 0.25s var(--ease-out-expo),
+			border-color 0.25s var(--ease-out-expo);
 	}
 	/* Aparece cuando el hero, que ya tiene el botón, sale de pantalla */
 	.wa-flotante[data-visible='false'] {
@@ -36,29 +37,96 @@ import { site } from '../data/site';
 		transform: translateY(1.5rem);
 		pointer-events: none;
 	}
+
+	/* ── A · Placa de cristal ─────────────────────────────── */
+	.wa-a {
+		display: block;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.875rem;
+	}
+	.wa-a .plate,
+	.wa-a .face {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		transition: transform 0.5s var(--ease-out-expo);
+	}
+	.wa-a .face {
+		display: grid;
+		place-items: center;
+		background: var(--glass);
+		border: 1px solid var(--hair);
+		-webkit-backdrop-filter: blur(10px) saturate(1.4);
+		backdrop-filter: blur(10px) saturate(1.4);
+		box-shadow: 0 8px 20px -10px rgb(11 12 30 / 0.7);
+	}
+	.wa-a .tip {
+		position: absolute;
+		right: calc(100% + 0.75rem);
+		top: 50%;
+		translate: 0.5rem -50%;
+		padding: 0.4rem 0.7rem;
+		border-radius: 8px;
+		background: var(--color-navy-deep);
+		border: 1px solid var(--hair);
+		color: var(--color-paper);
+		font: 500 0.8125rem/1 var(--font-sans, 'Figtree Variable', ui-sans-serif, system-ui, sans-serif);
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 0.25s var(--ease-out-expo),
+			translate 0.4s var(--ease-out-expo);
+	}
+	.wa-a:hover .plate,
+	.wa-a:focus-visible .plate {
+		transform: rotate(-24deg) translate(-3px, 1px);
+	}
+	.wa-a:hover .face,
+	.wa-a:focus-visible .face {
+		transform: translate(2px, -2px);
+		color: var(--color-paper);
+	}
+	.wa-a:hover .tip,
+	.wa-a:focus-visible .tip {
+		opacity: 1;
+		translate: 0 -50%;
+	}
+
+	/* ── Placa de cristal teñida ───── */
+	.wa-d .plate {
+		transform: rotate(-16deg) translate(-2px, 2px);
+	}
+	.wa-d:hover .plate,
+	.wa-d:focus-visible .plate {
+		transform: rotate(-26deg) translate(-4px, 2px);
+	}
+		.wa-d .plate {
+		background: linear-gradient(145deg, rgb(179 184 204 / 0.32), rgb(68 77 204 / 0.18));
+		border: 1px solid rgb(211 216 234 / 0.28);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 10px 22px -12px rgb(11 12 30 / 0.5);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.wa-flotante {
+		.wa-flotante,
+		.wa-a .plate,
+		.wa-a .face,
+		.wa-a .tip {
 			transition: none;
 		}
 	}
 </style>
 
 <script>
-	const fab = document.querySelector<HTMLElement>('.wa-flotante');
+	const fabs = document.querySelectorAll<HTMLElement>('.wa-flotante');
 	const hero = document.getElementById('top');
-	const cierre = document.getElementById('asesoria');
-	if (fab && hero) {
-		let pastHero = false;
-		let atClose = false;
-		const sync = () => (fab.dataset.visible = String(pastHero && !atClose));
+	if (fabs.length && hero) {
+		// Aparece apenas el hero (que ya tiene su propio botón) sale de pantalla y queda siempre.
 		new IntersectionObserver(([e]) => {
-			pastHero = !e.isIntersecting;
-			sync();
+			fabs.forEach((f) => (f.dataset.visible = String(!e.isIntersecting)));
 		}).observe(hero);
-		if (cierre)
-			new IntersectionObserver(([e]) => {
-				atClose = e.isIntersecting;
-				sync();
-			}).observe(cierre);
 	}
 </script>

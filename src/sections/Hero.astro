@@ -55,9 +55,8 @@ const gradient = ['#13163d', '#1b2163', '#444dcc', '#eb3643', '#f2f4f5'];
 				Agendá tu asesoría gratis
 				<Icon name="arrowRight" class="icon btn-arrow" strokeWidth={2.25} />
 			</a>
-			<a href={site.whatsapp} target="_blank" rel="noopener" class="btn btn-ghost">
-				<Icon name="whatsapp" />
-				Escribinos por WhatsApp
+			<a href={site.whatsapp} target="_blank" rel="noopener" class="wg">
+				<Icon name="whatsapp" class="icon" />Escribinos por WhatsApp
 			</a>
 		</div>
 	</div>
@@ -113,11 +112,87 @@ const gradient = ['#13163d', '#1b2163', '#444dcc', '#eb3643', '#f2f4f5'];
 		color: #fff;
 		padding: 0.06em 0.14em 0;
 		margin-left: 0.02em;
-		box-shadow: 0 0.12em 0.4em rgb(11 12 30 / 0.35);
 	}
 
+	/* ── Botón secundario de vidrio (misma línea que el flotante) ── */
+	.wg {
+		--glass: rgb(19 22 61 / 0.45);
+		--hair: rgb(255 255 255 / 0.3);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		min-height: 3.5rem;
+		border-radius: 0.75rem;
+		color: var(--color-paper);
+		font-weight: 700;
+		font-size: 1.125rem;
+		line-height: 1.1;
+		text-decoration: none;
+		transition:
+			background-color 0.3s var(--ease-out-expo),
+			border-color 0.3s var(--ease-out-expo),
+			transform 0.25s var(--ease-out-expo);
+	}
+	.wg .icon {
+		width: 1.2em;
+		height: 1.2em;
+		flex: none;
+	}
+	.wg:active {
+		transform: translateY(1px) scale(0.99);
+	}
+
+	/* Vidrio liso: una sola pieza esmerilada con brillo en el borde superior (misma línea que el flotante) */
+	.wg {
+		padding: 0 1.6rem;
+		background: var(--glass);
+		border: 1px solid var(--hair);
+		-webkit-backdrop-filter: blur(12px) saturate(1.4);
+		backdrop-filter: blur(12px) saturate(1.4);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 10px 24px -12px rgb(11 12 30 / 0.7);
+	}
+	.wg:hover,
+	.wg:focus-visible {
+		background: rgb(255 255 255 / 0.18);
+		border-color: rgb(255 255 255 / 0.5);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wg {
+			transition: none;
+		}
+	}
+
+	/* Botón principal: rojo con relieve (filo de luz arriba, filo oscuro abajo); sube al apuntarlo y sigue rojo */
 	.hero-primary {
-		box-shadow: 0 10px 28px -10px rgb(11 12 30 / 0.7);
+		background: linear-gradient(180deg, #d62a38 0%, var(--color-red-deep) 100%);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.28),
+			inset 0 -1px 0 rgb(11 12 30 / 0.22),
+			0 10px 24px -10px rgb(11 12 30 / 0.75);
+		transition:
+			transform 0.3s var(--ease-out-expo),
+			box-shadow 0.3s var(--ease-out-expo);
+	}
+	.hero-primary:hover,
+	.hero-primary:focus-visible {
+		background: linear-gradient(180deg, #d62a38 0%, var(--color-red-deep) 100%);
+		color: #fff;
+		transform: translateY(-2px);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.32),
+			inset 0 -1px 0 rgb(11 12 30 / 0.22),
+			0 16px 28px -12px rgb(11 12 30 / 0.8);
+	}
+	.hero-primary:active {
+		transform: translateY(0) scale(0.99);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-primary {
+			transition: none;
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
