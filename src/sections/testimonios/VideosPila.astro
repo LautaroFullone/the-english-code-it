@@ -3,9 +3,8 @@ import VideoTestimonio from '../../components/VideoTestimonio.astro';
 
 interface Props {
 	videos: { nombre: string; rol: string; src?: string; poster?: ImageMetadata; duracion?: string }[];
-	caratula?: 'a' | 'b' | 'c';
 }
-const { videos, caratula = 'a' } = Astro.props;
+const { videos } = Astro.props;
 ---
 
 <!-- Mobile: cada tarjeta ocupa todo el ancho y tapa a la anterior al bajar. md+: columnas centradas. -->
@@ -13,7 +12,7 @@ const { videos, caratula = 'a' } = Astro.props;
 	{
 		videos.map((v, i) => (
 			<div class="pila" style={`--i:${i}`}>
-				<VideoTestimonio {...v} caratula={caratula} />
+				<VideoTestimonio {...v} />
 			</div>
 		))
 	}

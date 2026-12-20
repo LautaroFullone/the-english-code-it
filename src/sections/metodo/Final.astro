@@ -3,15 +3,14 @@ import { origen, cierre, modulos } from '../../data/metodo';
 ---
 
 <div class="wrap">
-	<div class="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16">
-		<h2 class="display text-[clamp(2.8rem,5.6vw,5rem)]">
-			No enseñamos inglés como materia. Lo entrenamos como una
-			<span class="hand block pt-2 text-[0.78em] text-pale">skill profesional.</span>
-		</h2>
-		<div class="max-w-[30rem] space-y-3 text-lg leading-relaxed text-pale">
-			<p>{origen}</p>
-			<p class="font-semibold text-paper">{cierre}</p>
-		</div>
+	<h2 class="display text-[clamp(2.6rem,5vw,4.5rem)]">
+		<span class="lg:block">No enseñamos inglés como materia.</span>
+		{' '}
+		<span class="lg:block">Lo entrenamos como una{' '}<span class="hand tit-mano text-pale">skill profesional.</span></span>
+	</h2>
+	<div class="mt-8 grid gap-4 text-lg leading-relaxed text-pale md:mt-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+		<p class="max-w-[34rem]">{origen}</p>
+		<p class="max-w-[30rem] text-[1.3rem] font-bold leading-snug text-paper">{cierre}</p>
 	</div>
 
 	<ol class="mtl relative mt-16 grid gap-8 md:mt-20 md:grid-cols-4 md:gap-6" data-metodo-recorrido>
@@ -33,6 +32,10 @@ import { origen, cierre, modulos } from '../../data/metodo';
 </div>
 
 <style>
+	/* "skill profesional." sigue en la misma línea que el resto de la frase, en la manuscrita */
+	.tit-mano {
+		font-size: 1.12em;
+	}
 	.mtl {
 		--pulso: #8a91ff;
 	}

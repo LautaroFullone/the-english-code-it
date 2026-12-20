@@ -7,35 +7,27 @@ interface Props {
 	rol: string;
 	/** MP4 en /public/videos. Sin src, la tarjeta queda como placeholder. */
 	src?: string;
-	/** Cuadro del video (9:16). Se optimiza a webp y se usa como portada y como `poster`. */
+	/** Cuadro del video (9:16). Se optimiza a webp y se usa como `poster`. */
 	poster?: ImageMetadata;
-	/** Duración para mostrar en la portada, por ejemplo "1:27". */
+	/** Duración para mostrar en la carátula, por ejemplo "1:27". */
 	duracion?: string;
-	/**
-	 * Carátula (se prueban tres):
-	 * a = el cuadro del video tal cual; al pausar no vuelve nada.
-	 * b = carátula simple azul que tapa todo el video: nombre, rol y play. Vuelve al pausar.
-	 * c = el cuadro del video con sombreado inferior y el nombre abajo. Al pausar vuelve sobre el cuadro en curso.
-	 */
-	caratula?: 'a' | 'b' | 'c';
 }
 
-const { nombre, rol, src, poster, duracion, caratula = 'a' } = Astro.props;
-const conPoster = !!poster && caratula !== 'b';
+const { nombre, rol, src, poster, duracion } = Astro.props;
 ---
 
+<!--
+	Carátula: el cuadro del video bajo una sombra azul profunda, con nombre, rol, duración y el play abajo a la derecha.
+	Es la misma al inicio que al pausar, y nunca tapa el video del todo.
+-->
 <figure class="video-testimonio relative">
-	<div class="frame relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink" data-src={src} data-nombre={nombre} data-caratula={caratula} data-estado="inicio">
-		<button
-			type="button"
-			class:list={['cover absolute inset-0 z-10 flex w-full flex-col items-start justify-end p-7 text-left disabled:cursor-default', !conPoster && 'cover-azul']}
-			aria-label={src ? `Reproducir el testimonio de ${nombre}, ${rol}` : `Testimonio de ${nombre}: video pendiente`}
-			disabled={!src}
-		>
+	<div class="frame relative aspect-[9/16] overflow-hidden rounded-2xl bg-navy-deep" data-src={src} data-nombre={nombre} data-estado="inicio">
+		<!-- El visor aloja el cuadro y, al tocar, el video. -->
+		<div class="visor absolute inset-0 overflow-hidden">
 			{
-				conPoster && (
+				poster && (
 					<Image
-						src={poster!}
+						src={poster}
 						alt=""
 						widths={[360, 540]}
 						sizes="(min-width: 768px) 25rem, 100vw"
@@ -47,94 +39,103 @@ const conPoster = !!poster && caratula !== 'b';
 					/>
 				)
 			}
-			{caratula === 'c' && <span class="sombra pointer-events-none absolute inset-x-0 bottom-0 h-[62%]" aria-hidden="true" />}
-			<span class="play absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 h-[4.5rem] w-[4.5rem] place-items-center rounded-full bg-paper text-navy-deep">
-				<Icon name="play" class="icon ml-1 h-7 w-7" strokeWidth={2} />
-			</span>
-			{
-				caratula === 'a' && poster ? (
-					duracion && (
-						<span class="relative inline-flex items-center gap-1.5 rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-xs text-paper">
-							<Icon name="volume2" class="icon h-3.5 w-3.5" strokeWidth={2} />
-							<span data-pildora>{duracion}</span>
-						</span>
-					)
-				) : (
-					<span class="info relative">
-						<span class="display block text-[3.2rem] leading-[0.9] text-paper">{nombre}</span>
-						<span class="mt-1 block text-lg font-semibold leading-tight text-pale">{rol}</span>
-						{!src && <span class="mt-4 block font-mono text-[0.8rem] text-pale">Video pendiente</span>}
-						{src && duracion && (
-							<span class="mt-4 inline-flex items-center gap-1.5 rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-xs text-paper">
+		</div>
+		<button
+			type="button"
+			class="cover absolute inset-0 z-10 flex w-full flex-col items-start justify-end p-7 text-left disabled:cursor-default"
+			aria-label={src ? `Reproducir el testimonio de ${nombre}, ${rol}` : `Testimonio de ${nombre}: video pendiente`}
+			disabled={!src}
+		>
+			<span class="velo-sombra pointer-events-none absolute inset-0" aria-hidden="true"></span>
+
+			<span class="info relative flex w-full items-end justify-between gap-4">
+				<span class="block min-w-0">
+					<span class="display block text-[3.2rem] leading-[0.9] text-paper">{nombre}</span>
+					<span class="mt-1 block text-lg font-semibold leading-tight text-pale">{rol}</span>
+					{!src && <span class="mt-4 block font-mono text-[0.8rem] text-pale">Video pendiente</span>}
+					{
+						src && duracion && (
+							<span class="pildora mt-4 inline-flex items-center gap-1.5 rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-xs text-paper">
 								<Icon name="volume2" class="icon h-3.5 w-3.5" strokeWidth={2} />
 								<span data-pildora>{duracion}</span>
 							</span>
-						)}
-					</span>
-				)
-			}
+						)
+					}
+				</span>
+				<span class="play shrink-0">
+					<Icon name="play" class="icon ml-1 h-7 w-7" strokeWidth={2} />
+				</span>
+			</span>
 		</button>
 	</div>
 	<figcaption class="sr-only">{nombre}, {rol}</figcaption>
 </figure>
 
 <style is:global>
-	.video-testimonio .cover-azul {
-		background:
-			radial-gradient(90% 55% at 100% 100%, rgb(68 77 204 / 0.5), rgb(68 77 204 / 0) 70%),
-			linear-gradient(165deg, var(--color-navy) 0%, var(--color-navy-deep) 70%);
-	}
-	.video-testimonio .sombra {
-		background: linear-gradient(to top, rgb(11 12 30 / 0.92) 0%, rgb(11 12 30 / 0.7) 38%, rgb(11 12 30 / 0) 100%);
-	}
+	/* Botón de play abajo a la derecha. El hover usa scale (no translate): crece desde su centro y no se mueve */
 	.video-testimonio .play {
+		display: grid;
+		place-items: center;
+		width: 4rem;
+		height: 4rem;
+		border-radius: 9999px;
+		background: var(--color-paper);
+		color: var(--color-navy-deep);
 		box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.8);
-		transition: transform 0.4s var(--ease-out-expo);
+		transition: scale 0.35s var(--ease-out-expo);
 	}
 	.video-testimonio .cover:not(:disabled):hover .play {
-		transform: translate(-50%, -50%) scale(1.08);
+		scale: 1.08;
 	}
 	.video-testimonio .cover:disabled .play {
 		background: rgb(242 244 245 / 0.14);
 	}
 
-	/* La carátula se va al reproducir y vuelve al pausar (menos en la versión a, que no vuelve) */
-	.video-testimonio .cover {
-		transition:
-			opacity 0.3s var(--ease-out-expo),
-			visibility 0.3s;
-	}
-	.video-testimonio .frame[data-estado='reproduciendo'] .cover,
-	.video-testimonio .frame[data-caratula='a'][data-estado='pausa'] .cover {
-		opacity: 0;
-		visibility: hidden;
-	}
-	/* En c el cuadro del póster deja paso al cuadro real donde se pausó */
-	.video-testimonio .frame[data-caratula='c'][data-estado='pausa'] .poster {
-		opacity: 0;
+	/* Sombra de la carátula: el video queda a la vista, más oscuro hacia abajo donde va el texto */
+	.video-testimonio .velo-sombra {
+		background:
+			radial-gradient(120% 70% at 50% 100%, rgb(11 12 30 / 0.92), rgb(11 12 30 / 0) 75%),
+			linear-gradient(to bottom, rgb(19 22 61 / 0.5), rgb(19 22 61 / 0.78));
 	}
 
+	/* La carátula se va rápido al reproducir y vuelve despacio al pausar */
+	.video-testimonio .cover {
+		transition:
+			opacity 0.9s ease 0.15s,
+			visibility 0.9s linear 0.15s;
+	}
+	.video-testimonio .frame[data-estado='reproduciendo'] .cover {
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 0.3s ease,
+			visibility 0.3s linear;
+	}
+
+	/* Al pausar, nombre, rol y duración suben uno tras otro y el play aparece al final */
 	@media (prefers-reduced-motion: no-preference) {
-		.video-testimonio .frame[data-estado='pausa'] .info {
-			animation: vt-sube 0.6s var(--ease-out-expo) both;
+		.video-testimonio .frame[data-estado='pausa'] .info > :first-child > * {
+			animation: vt-sube 0.9s var(--ease-out-expo) backwards;
 		}
-		.video-testimonio .frame[data-estado='pausa'] .sombra {
-			animation: vt-aparece 0.45s ease both;
-		}
+		.video-testimonio .frame[data-estado='pausa'] .info > :first-child > :nth-child(1) { animation-delay: 0.3s; }
+		.video-testimonio .frame[data-estado='pausa'] .info > :first-child > :nth-child(2) { animation-delay: 0.42s; }
+		.video-testimonio .frame[data-estado='pausa'] .info > :first-child > :nth-child(3) { animation-delay: 0.54s; }
 		.video-testimonio .frame[data-estado='pausa'] .play {
-			animation: vt-pop 0.5s var(--ease-out-expo) 0.08s both;
+			animation: vt-pop 0.8s var(--ease-out-expo) 0.45s backwards;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.video-testimonio .cover {
+			transition-duration: 0.01ms !important;
+			transition-delay: 0s !important;
 		}
 	}
 	@keyframes vt-sube {
-		from { opacity: 0; transform: translateY(1.25rem); }
+		from { opacity: 0; transform: translateY(0.9rem); }
 		to { opacity: 1; transform: none; }
 	}
-	@keyframes vt-aparece {
-		from { opacity: 0; }
-		to { opacity: 1; }
-	}
 	@keyframes vt-pop {
-		from { opacity: 0; scale: 0.8; }
+		from { opacity: 0; scale: 0.85; }
 		to { opacity: 1; scale: 1; }
 	}
 </style>
@@ -143,12 +144,44 @@ const conPoster = !!poster && caratula !== 'b';
 	// El video se crea recién al tocar: antes no se descarga nada más que el póster.
 	// Un solo video suena a la vez y se pausa solo cuando sale de pantalla; al pausar vuelve la carátula.
 	const todos = () => document.querySelectorAll<HTMLVideoElement>('.video-testimonio video');
-	const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+	// En celular las tarjetas forman una pila: la siguiente tapa a la anterior. Una tarjeta tapada deja de verse,
+// así que su video se pausa (si no, seguiría sonando sin que se vea). La última de la pila sigue sonando.
+const cubierta = (frame: HTMLElement) => {
+	const marcos = [...document.querySelectorAll<HTMLElement>('.video-testimonio .frame')];
+	const r = frame.getBoundingClientRect();
+	return marcos.slice(marcos.indexOf(frame) + 1).some((o) => {
+		const q = o.getBoundingClientRect();
+		const w = Math.min(r.right, q.right) - Math.max(r.left, q.left);
+		const h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
+		return w > 0 && h > 0 && (w * h) / (r.width * r.height) > 0.35;
+	});
+};
+let pendiente = false;
+const revisar = () => {
+	pendiente = false;
+	todos().forEach((v) => {
+		const frame = v.closest<HTMLElement>('.frame');
+		if (frame && !v.paused && cubierta(frame)) v.pause();
+	});
+};
+addEventListener(
+	'scroll',
+	() => {
+		if (!pendiente) {
+			pendiente = true;
+			requestAnimationFrame(revisar);
+		}
+	},
+	{ passive: true }
+);
+
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 	document.querySelectorAll<HTMLElement>('.video-testimonio .frame').forEach((frame) => {
 		const button = frame.querySelector<HTMLButtonElement>('.cover');
+		const visor = frame.querySelector<HTMLElement>('.visor');
 		const src = frame.dataset.src;
-		if (!button || !src) return;
+		if (!button || !visor || !src) return;
 		const pildora = frame.querySelector<HTMLElement>('[data-pildora]');
 		let video: HTMLVideoElement | null = null;
 
@@ -158,12 +191,14 @@ const conPoster = !!poster && caratula !== 'b';
 			v.controls = true;
 			v.playsInline = true; // en iPhone se reproduce dentro de la tarjeta, no a pantalla completa
 			v.preload = 'auto';
-			v.setAttribute('controlslist', 'nodownload');
+			// Sin pantalla completa ni picture-in-picture: el video se mira dentro de la tarjeta
+			v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
+			v.disablePictureInPicture = true;
 			const poster = frame.querySelector<HTMLImageElement>('.poster');
 			if (poster) v.poster = poster.currentSrc || poster.src;
 			v.className = 'absolute inset-0 h-full w-full bg-ink object-cover';
 			v.setAttribute('aria-label', `Testimonio de ${frame.dataset.nombre}`);
-			frame.appendChild(v);
+			visor.appendChild(v);
 
 			v.addEventListener('playing', () => {
 				frame.dataset.estado = 'reproduciendo';
@@ -173,7 +208,7 @@ const conPoster = !!poster && caratula !== 'b';
 			v.addEventListener('pause', () => {
 				frame.dataset.estado = 'pausa';
 				// Con carátula encima no se ven los controles nativos; al tocar la carátula vuelve a reproducir
-				if (frame.dataset.caratula !== 'a') v.controls = false;
+				v.controls = false;
 				if (pildora) pildora.textContent = v.ended ? 'Volver a ver' : `Seguir desde ${mmss(v.currentTime)}`;
 			});
 			new IntersectionObserver(([e]) => !e.isIntersecting && !v.paused && v.pause(), { threshold: 0.2 }).observe(v);
@@ -187,6 +222,8 @@ const conPoster = !!poster && caratula !== 'b';
 		};
 
 		button.addEventListener('click', () => {
+			// Tarjeta tapada por la siguiente de la pila: se la trae a la vista en vez de reproducir algo que no se ve
+			if (cubierta(frame)) return frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			video ??= crear();
 			frame.dataset.estado = 'reproduciendo'; // la carátula se va ya; el póster del video evita el parpadeo
 			// El toque es el gesto del usuario: arranca con audio. Si el navegador lo frena, quedan los controles.

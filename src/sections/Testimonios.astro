@@ -24,27 +24,17 @@ const videos = [
 			<p class="mt-5 max-w-[30rem] text-lg leading-relaxed text-navy">Lo cuentan nuestros alumnos, con sus palabras.</p>
 		</div>
 
-		<!-- Carátula de los videos: tres versiones a comparar (a = la actual) -->
 		<div class="mt-14">
-			<div data-vg="videos" data-v="a" data-default><VideosPila videos={videos} caratula="a" /></div>
-			<div data-vg="videos" data-v="b"><VideosPila videos={videos} caratula="b" /></div>
-			<div data-vg="videos" data-v="c"><VideosPila videos={videos} caratula="c" /></div>
+			<VideosPila videos={videos} />
 		</div>
 
 		<!-- Testimonios escritos. Alto fijo desde el primer render: nada de esta sección cambia el alto de la página.
 		     Escritorio: muro de tres columnas. Celular: chat en vivo que ya arranca con dos testimonios cargados. -->
 		<div class="mt-20 md:mt-28">
-			<!-- Separador entre videos y mensajes: tres versiones a comparar (a = ninguno, la actual) -->
-			<div data-vg="separador" data-v="a" data-default></div>
-			<div data-vg="separador" data-v="b" class="mb-12 flex items-center gap-4 md:mb-16 md:gap-5">
-				<Icon name="whatsapp" class="icon h-7 w-7 shrink-0 text-code md:h-8 md:w-8" />
-				<h3 class="display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-none text-navy-deep">Y esto nos escribieron por WhatsApp</h3>
-				<span class="hidden h-px flex-1 bg-navy/20 sm:block" aria-hidden="true"></span>
-			</div>
-			<div data-vg="separador" data-v="c" class="mb-12 flex items-center gap-4 md:mb-16">
-				<span class="h-px flex-1 bg-navy/20" aria-hidden="true"></span>
-				<span class="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-navy shadow-[0_6px_18px_-12px_rgb(19_22_61/0.4)]">Mensajes reales de alumnos</span>
-				<span class="h-px flex-1 bg-navy/20" aria-hidden="true"></span>
+			<div class="mb-12 flex items-center gap-4 md:mb-16 md:gap-5">
+				<Icon name="messageCircle" class="icon h-7 w-7 shrink-0 text-code md:h-8 md:w-8" strokeWidth={2} />
+				<h3 class="display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-none text-navy-deep">Y estos son algunos mensajes que recibimos</h3>
+				<span class="hidden h-px flex-1 bg-navy/20 lg:block" aria-hidden="true"></span>
 			</div>
 			<div class="md:hidden"><EnVivo semilla={['valentina', 'tici']} /></div>
 			<div class="hidden md:block"><Muro /></div>

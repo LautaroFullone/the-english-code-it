@@ -1,5 +1,5 @@
 // Copy del método. Las descripciones de pilares y módulos son propuesta: confirmar con Tati y Vicky.
-export const origen = 'T-TECH nació en una empresa de software: profesionales muy fuertes técnicamente perdían oportunidades por no poder explicar sus ideas en inglés.';
+export const origen = 'Nuestro método, T-TECH, nació en una empresa de software: profesionales muy fuertes técnicamente perdían oportunidades por no poder explicar sus ideas en inglés.';
 export const cierre = 'No necesitás inglés perfecto. Necesitás inglés que funcione en tu trabajo.';
 
 export const pilares = [
@@ -11,7 +11,7 @@ export const pilares = [
 export const modulos = [
 	{ nombre: 'Speaking bajo presión', texto: 'Responder cuando no hay tiempo para traducir.' },
 	{ nombre: 'Professional storytelling', texto: 'Contar tu experiencia con una historia clara.' },
-	{ nombre: 'Meetings and real interactions', texto: 'Dailies, reviews y reuniones con stakeholders, tal como se dan realmente.' },
+	{ nombre: 'Real interactions', texto: 'Dailies, reviews y reuniones con stakeholders.' },
 	{ nombre: 'Global communication', texto: 'Trabajar con equipos internacionales con confianza.' }
 ];
 
