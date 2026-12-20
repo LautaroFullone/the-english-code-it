@@ -3,8 +3,9 @@ import Grainient from '../components/Grainient';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
-// Paleta del feed: de marino oscuro a rojo, pasando por índigo y azul código.
-const gradient = ['#13163d', '#1b2163', '#2f2f75', '#444dcc', '#eb3643'];
+// Paleta del fondo: marino → azul código → rojo, cerrando en el blanco frío (paper) de la esquina inferior derecha.
+// Nunca crema: el blanco es el paper #f2f4f5 de la marca.
+const gradient = ['#13163d', '#1b2163', '#444dcc', '#eb3643', '#f2f4f5'];
 ---
 
 <section id="top" class="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
@@ -68,9 +69,10 @@ const gradient = ['#13163d', '#1b2163', '#2f2f75', '#444dcc', '#eb3643'];
 	/* Si WebGL no carga, queda el mismo degradé estático */
 	.hero-bg {
 		background:
-			radial-gradient(70% 60% at 92% 100%, #eb3643 0%, rgb(235 54 67 / 0) 70%),
-			radial-gradient(60% 70% at 70% 35%, #444dcc 0%, rgb(68 77 204 / 0) 70%),
-			linear-gradient(118deg, #13163d 0%, #1b2163 45%, #2f2f75 100%);
+			radial-gradient(45% 40% at 100% 100%, #f2f4f5 0%, rgb(242 244 245 / 0) 70%),
+			radial-gradient(70% 60% at 85% 85%, #eb3643 0%, rgb(235 54 67 / 0) 70%),
+			radial-gradient(60% 70% at 70% 30%, #444dcc 0%, rgb(68 77 204 / 0) 70%),
+			linear-gradient(118deg, #13163d 0%, #1b2163 50%, #2f2f75 100%);
 	}
 
 	/* Texto del hero no seleccionable: evita que la selección rompa el diseño */
