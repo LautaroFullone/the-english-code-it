@@ -42,11 +42,7 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 				</p>
 				<p>
 					Cuando empezamos a dar clases a profesionales escuchábamos siempre lo mismo:{' '}
-					<em data-vg="texto" data-v="a" data-default class="q-a">Sé inglés, pero no puedo hablarlo</em>
-					<em data-vg="texto" data-v="b" class="q-b">Sé inglés, pero no puedo hablarlo</em>
-					<em data-vg="texto" data-v="c" class="q-c">Sé inglés, pero no puedo hablarlo</em>
-					<em data-vg="texto" data-v="d" class="q-d">Sé inglés, pero no puedo hablarlo</em>
-					<em data-vg="texto" data-v="e" class="q-e">Sé inglés, pero no puedo hablarlo</em>
+					<em class="q-b">“Sé inglés, pero no puedo hablarlo”</em>
 				.
 				</p>
 				<p>
@@ -54,11 +50,7 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 					internacionales por no poder explicar sus ideas en inglés. De ahí nacieron The English Code y el método T-TECH.
 				</p>
 			</div>
-			<p data-vg="texto" data-v="a" data-default class="c-a mt-10">Nosotras pensamos <span>distinto.</span></p>
-			<p data-vg="texto" data-v="b" class="c-b mt-10">Nosotras pensamos <mark>distinto</mark>.</p>
-			<p data-vg="texto" data-v="c" class="c-c mt-10">Nosotras <b>pensamos</b> distinto.</p>
-			<p data-vg="texto" data-v="d" class="c-d mt-10"><span>Nosotras pensamos distinto.</span></p>
-			<p data-vg="texto" data-v="e" class="c-e mt-10"><span>Nosotras</span> <span>pensamos</span> <span>distinto.</span></p>
+			<p class="c-b mt-10">Nosotras pensamos <mark>distinto</mark>.</p>
 		</div>
 	</div>
 </section>
@@ -88,39 +80,11 @@ import deChicas from '../assets/fotos/de-chicas-2.webp';
 <style is:global>
 	figure.polaroid.polaroid-xs { padding: 0.28rem 0.28rem 0.22rem; border-radius: 3px; }
 	figure.polaroid.polaroid-xs::before { top: -0.4rem; width: 2rem; height: 0.75rem; }
-</style>
 
-<style is:global>
-	/* ---- Frase «Sé inglés…» (sin comillas) ---- */
-	.q-a { color: var(--color-paper); font-style: normal; font-weight: 700; }
-	.q-b { color: var(--color-paper); font-style: normal; font-weight: 700; background: linear-gradient(transparent 62%, rgb(68 77 204 / 0.75) 62%, rgb(68 77 204 / 0.75) 92%, transparent 92%); padding: 0 0 0 0.15em; margin: 0 0 0 -0.05em; }
-	.q-c { color: var(--color-paper); font-style: normal; font-weight: 800; letter-spacing: -0.01em; }
-	.q-d { color: var(--color-paper); font-style: normal; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-code); text-decoration-thickness: 0.18em; text-underline-offset: 0.22em; }
-	.q-e { color: var(--color-paper); font-style: normal; font-weight: 700; background: linear-gradient(var(--color-code), var(--color-code)) no-repeat 0 92% / 0% 0.16em; animation: q-draw 1s var(--ease-out-expo) both; animation-timeline: view(); animation-range: entry 40% entry 110%; }
-	@keyframes q-draw { to { background-size: 100% 0.16em; } }
+	/* Cita «Sé inglés…»: negrita con marcador azul */
+	.q-b { color: var(--color-paper); font-style: normal; font-weight: 700; background: linear-gradient(transparent 62%, rgb(68 77 204 / 0.75) 62%, rgb(68 77 204 / 0.75) 92%, transparent 92%); padding: 0 0.15em; margin: 0 -0.05em; }
 
-	/* ---- Cierre «Nosotras pensamos distinto.» ---- */
-	/* A: Figtree negrita en sentence case, "distinto." en azul claro */
-	.c-a { font-family: var(--font-sans); font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-paper); text-wrap: balance; }
-	.c-a span { color: var(--color-lavender); }
-	/* B: Bebas contenida con marcador azul detrás de "distinto" */
+	/* Cierre: Bebas contenida, marcador azul detrás de "distinto" */
 	.c-b { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-pale); }
 	.c-b mark { background: var(--color-code); color: var(--color-paper); padding: 0.06em 0.18em 0; }
-	/* C: contraste de peso, fino + negrita */
-	.c-c { font-family: var(--font-sans); font-weight: 300; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--color-pale); text-wrap: balance; }
-	.c-c b { font-weight: 800; color: var(--color-paper); }
-	/* D: placa de papel invertida, ligeramente girada */
-	.c-d { width: fit-content; max-width: 100%; transform: rotate(-1.5deg); }
-	.c-d span { display: inline-block; background: var(--color-paper); color: var(--color-navy-deep); font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; padding: 0.22em 0.4em 0.1em; box-shadow: 0 14px 30px -14px rgb(11 12 30 / 0.7); }
-	/* E: las palabras se encienden al scrollear (CSS puro, scroll-driven) */
-	.c-e { font-family: var(--font-display); font-size: clamp(2.2rem, 3.8vw, 3rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-paper); }
-	.c-e span { color: var(--color-paper); }
-	@supports (animation-timeline: view()) {
-		@media (prefers-reduced-motion: no-preference) {
-			.c-e span { animation: c-light linear both; animation-timeline: view(); animation-range: entry 55% entry 130%; }
-			.c-e span:nth-child(2) { animation-range: entry 70% entry 145%; }
-			.c-e span:nth-child(3) { animation-range: entry 85% entry 160%; }
-		}
-	}
-	@keyframes c-light { from { color: var(--color-indigo); } to { color: var(--color-paper); } }
 </style>

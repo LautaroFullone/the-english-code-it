@@ -1,14 +1,13 @@
 ---
 /*
- * Selector global de versiones (solo desarrollo).
+ * Selector global de versiones (desarrollo y producción).
  * Cada bloque a comparar lleva data-vg="<grupo>" data-v="<a|b|c>"; el primero también data-default.
  * El panel flotante lista un grupo por fila y deja elegir la versión. La elección se guarda en localStorage.
  * Al elegir una versión definitiva: borrar las otras, los atributos data-vg/data-v y este panel si ya no hay grupos.
  */
-const dev = import.meta.env.DEV;
 ---
 
-{dev && <aside id="vsw" aria-label="Selector de versiones" hidden></aside>}
+<aside id="vsw" aria-label="Selector de versiones" hidden></aside>
 
 <style is:global>
 	html[data-vsw] [data-vg]:not([data-active]) { display: none !important; }
@@ -30,8 +29,7 @@ const dev = import.meta.env.DEV;
 	#vsw button:focus-visible { outline: 2px solid #f2f4f5; outline-offset: 2px; }
 </style>
 
-{dev && (
-	<script is:inline>
+<script is:inline>
 		(function () {
 			var panel = document.getElementById('vsw');
 			if (!panel) return;
@@ -74,4 +72,3 @@ const dev = import.meta.env.DEV;
 			panel.hidden = false;
 		})();
 	</script>
-)}
