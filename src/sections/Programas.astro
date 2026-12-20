@@ -1,7 +1,6 @@
 ---
 import { FondoTupido } from '../components/programas/Fondos';
 import TarjetasLuz from './programas/TarjetasLuz.astro';
-
 ---
 
 <section id="programas" class="relative isolate overflow-hidden bg-navy-deep py-24 md:py-36" aria-labelledby="programas-title">
@@ -13,13 +12,7 @@ import TarjetasLuz from './programas/TarjetasLuz.astro';
 			</p>
 		</div>
 
-		<!-- A: tarjetas con foco de luz y botón con estrella en el borde, sobre el fondo liso -->
-		<div data-vg="programas" data-v="a" data-default class="mt-16">
-			<TarjetasLuz />
-		</div>
-
-		<!-- C: las mismas tarjetas sobre una tela fina de puntos translúcidos que se enciende con el cursor -->
-		<div data-vg="programas" data-v="c" class="mt-16">
+		<div class="mt-16">
 			<FondoTupido client:visible />
 			<TarjetasLuz />
 		</div>

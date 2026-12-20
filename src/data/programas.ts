@@ -1,9 +1,4 @@
-// Programas. El precio "desde" es PENDIENTE: valor de ejemplo hasta que Tati y Vicky confirmen la cifra.
-export const precioDesde = {
-	moneda: 'USD',
-	porMes: { 3: '000', 5: '000' } as Record<number, string>
-};
-
+// Programas. No se publican precios: el costo se cuenta en la asesoría.
 export const programas = [
 	{
 		meses: 3,

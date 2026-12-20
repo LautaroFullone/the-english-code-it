@@ -2,11 +2,11 @@
 import Icon from '../../components/Icon.astro';
 import SpotlightCard from '../../components/SpotlightCard';
 import { StarCta } from '../../components/programas/Ctas';
-import Precio from './Precio.astro';
 import { site } from '../../data/site';
 import { programas } from '../../data/programas';
 
-// Tarjetas con foco de luz que sigue el cursor y botón con estrella en el borde; cada botón a su ritmo.
+// Los dos programas en tarjetas con un destello fijo arriba a la izquierda (quietas, sin reaccionar al cursor). Cada botón con estrella va a su propio ritmo.
+// No se publican precios: el costo se cuenta en la asesoría.
 ---
 
 <div class="grid gap-6 md:grid-cols-2">
@@ -15,12 +15,17 @@ import { programas } from '../../data/programas';
 			<SpotlightCard
 				client:visible
 				spotlightColor="#8a91ff"
-				spotlightSize={420}
-				intensity={0.32}
-				borderGlow={0.9}
-				ambient
+				intensity={0}
+				borderGlow={0}
+				proximity={0}
+				flare={false}
 				className="flex flex-col p-8 md:p-11"
-				style={{ '--spotlight-card-surface': p.destacado ? '#1b2163' : '#0b0c1e', '--spotlight-card-border': 'rgb(255 255 255 / 0.14)' }}
+				style={{
+					'--spotlight-card-surface': p.destacado ? '#1b2163' : '#0b0c1e',
+					'--spotlight-card-border': 'rgb(255 255 255 / 0.14)',
+					// Destello fijo arriba a la izquierda: no se mueve ni reacciona al cursor
+					backgroundImage: 'radial-gradient(70% 60% at 0% 0%, rgb(138 145 255 / 0.34), transparent 70%)'
+				}}
 			>
 				<h3 class="display text-[clamp(4.5rem,8vw,7rem)] leading-[0.82]">
 					{p.meses} <span class="text-pale">meses</span>
@@ -35,8 +40,8 @@ import { programas } from '../../data/programas';
 					))}
 				</ul>
 				<div class="mt-auto pt-10">
-					<Precio meses={p.meses} class="text-paper" />
-					<div class="mt-5">
+					<p class="text-[0.95rem] text-pale">El costo te lo contamos en la asesoría.</p>
+					<div class="mt-4">
 						<StarCta
 							client:visible
 							href={site.calendly}
