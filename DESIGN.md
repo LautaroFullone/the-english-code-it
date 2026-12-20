@@ -168,10 +168,10 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 
 ### Primary
 - **Signal Red** (red, #eb3643): The brand red. Hero pivot-word block ("MÉTODO."), CurvedLoop separators, the red corner of the hero gradient, module-title hover, text selection.
-- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the Calendly widget's buttons when their plan allows custom colours, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
+- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
 
 ### Secondary
-- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients. On navy it is the CurvedLoop band fill, the WhatsApp FAB fill and the lit nodes and filled track of the Método journey line.
+- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients. In the Calendly widget it is the button and chosen day colour (when their plan applies custom colours). On navy it is the CurvedLoop band fill, the WhatsApp FAB fill and the lit nodes and filled track of the Método journey line.
 - **Pale Blue** (pale-blue, #d3d8ea): Secondary text on navy grounds (subtitles, list copy, FAQ answers), the "INGLÉS." word in the hero, alternate chat bubble, focus ring on dark.
 
 ### Neutral
@@ -288,7 +288,7 @@ Round 3.5rem disc, icon only (`aria-label` "Escribinos por WhatsApp"): code-blue
 React Bits RotatingText under the Agenda headline: "Preparate para tu próxima" in display caps, then a Signal-red-deep bar (`#c9202d`, square corners, 0.2em side padding, 0.14em from the fixed text) whose width follows the word. Letters drop in from above with a small bounce, staggered from the centre of the word (`drop`, 0.03s), one word every 1.9s: entrevista, daily, reunión, demo, presentación, llamada, review, negociación (all feminine, to agree with "próxima"). This bar is the Agenda screen's one red note. Reduced motion shows the first word still.
 
 ### Calendly Card (Agenda)
-The official Calendly inline embed (`CalendlyInline.astro`) in a white 16px card, lifted off the paper by a navy hairline and a soft navy shadow, so Calendly's white page joins it seamlessly on any plan. Until it loads, a still month skeleton (no shimmer); the script loads only near the viewport or on a click to #asesoria; height follows `calendly.page_height`; on failure, a red button to open Calendly directly. Details: CALENDLY.md.
+The official Calendly inline embed (`CalendlyInline.astro`) in a white 16px card, lifted off the paper by a navy hairline and a soft navy shadow, so Calendly's white page joins it seamlessly on any plan. Until it loads, a still month skeleton (no shimmer); the script loads only near the viewport or on a click to #asesoria; the card keeps one fixed height (580px, down to 520px on short screens) through every step, so the section never moves: the day picker sits centred, and the time list and the form scroll inside the card; on failure, a red button to open Calendly directly. Details: CALENDLY.md.
 
 ### Chat Bubbles and Video Cards
 Testimonial messages are 16px bubbles alternating white (left) and pale blue (right) with a mono name. Video cards are 9:16 navy-gradient frames with the name in display caps and a centred play disc; the video loads only on click.

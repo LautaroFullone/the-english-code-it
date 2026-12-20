@@ -16,7 +16,7 @@ Son ajustes de su cuenta, no del sitio:
 
 1. **Idioma en español (importante).** Hoy su página de reservas está en inglés ("Select a Day", "Select a Time"), mientras que la web y sus preguntas están en español. Hay que pasar el idioma de la cuenta o del evento a **Español** desde la configuración de Calendly. El cambio se ve en la web sin tocar nada.
 2. **Disponibilidad.** El calendario muestra exactamente los horarios que tienen libres en Calendly. Si casi no hay días marcados, el problema es la disponibilidad del evento, no la web.
-3. **Colores (opcional, según el plan).** La web le pide a Calendly fondo blanco, texto marino (`#13163d`) y botones rojos (`#c9202d`). Calendly aplica esos colores solo en sus planes pagos. En el gratuito se ve con su azul por defecto y la etiqueta "Powered by Calendly", que es lo que pasa hoy. Funciona igual: es solo estética.
+3. **Colores (opcional, según el plan).** La web le pide a Calendly fondo blanco, texto marino (`#13163d`) y botón y día elegido en azul código (`#444dcc`). No se usa rojo porque en esa sección el rojo es la barra de la palabra que rota. Calendly aplica esos colores solo en sus planes pagos. En el gratuito se ve con su azul por defecto y la etiqueta "Powered by Calendly", que es lo que pasa hoy. Funciona igual: es solo estética.
 4. **Página de confirmación.** Hoy la confirmación aparece dentro del mismo recuadro ("internal"), que es lo ideal para la web. Si la cambian por una redirección a otra página, la persona saldría del sitio al confirmar.
 
 ## Probar con tu propio Calendly (sin tocar el de ellas)
@@ -52,7 +52,7 @@ calendly: 'https://calendly.com/<usuario>/<evento>',
 Componente: `src/components/CalendlyInline.astro`. Usa el embed oficial de Calendly (`widget.js` + `Calendly.initInlineWidget`).
 
 - **Velocidad:** el script de Calendly no se baja al abrir la página. Se carga cuando el calendario está a ~900px de entrar en pantalla, o apenas alguien toca un botón que lleva a `#asesoria`.
-- **Alto automático:** escucha el mensaje `calendly.page_height` del iframe y ajusta el recuadro (el formulario es más largo que el calendario).
+- **Alto automático:** escucha el mensaje `calendly.page_height` del iframe y ajusta el recuadro. La tarjeta tiene siempre el mismo alto (580px; 520px como mínimo en pantallas bajas) en los tres pasos: elegir día, horarios y formulario. El calendario se ve entero y centrado, y la lista de horarios y el formulario se desplazan por dentro, así la sección no se mueve.
 - **Si no carga:** a los 12 s sin respuesta, o si el script falla (por ejemplo, por un bloqueador de anuncios), el recuadro muestra el botón "Elegí tu horario en Calendly", que abre el enlace directo. Sin JavaScript se ve ese mismo botón.
 - **Parámetros que agrega al enlace:**
   - `hide_event_type_details=1`: oculta el panel con el nombre y la descripción del evento, porque la web ya lo cuenta a la izquierda.

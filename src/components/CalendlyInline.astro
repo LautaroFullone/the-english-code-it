@@ -21,9 +21,11 @@ const { detalles = false, class: className = '' } = Astro.props;
 const params = new URLSearchParams({
 	hide_gdpr_banner: '1',
 	// Colores del widget: Calendly los aplica solo si su plan lo permite; si no, los ignora y queda su estilo.
+	// Fondo blanco (la tarjeta es blanca), texto marino profundo y botón/día elegido en azul código:
+	// el rojo de la sección es la barra de la palabra que rota, y no debe competir con el botón.
 	background_color: 'ffffff',
 	text_color: '13163d',
-	primary_color: 'c9202d',
+	primary_color: '444dcc',
 	// Para ver en Calendly qué reservas llegaron desde la web
 	utm_source: 'sitio-web',
 	utm_medium: 'landing'
@@ -70,7 +72,8 @@ const src = `${site.calendly}?${params.toString()}`;
 		/* En una grilla no se estira a la altura de la columna vecina */
 		align-self: start;
 		min-width: 0;
-		transition: height 0.45s var(--ease-out-expo);
+		/* Alto fijo desde el primer momento: sin saltos mientras carga ni entre pasos (ver ajustar() abajo) */
+		height: 36.25rem;
 	}
 	@media (min-width: 768px) {
 		.cal {
@@ -220,6 +223,21 @@ const src = `${site.calendly}?${params.toString()}`;
 			});
 	}
 
+	// La tarjeta tiene SIEMPRE el mismo alto (36rem, o menos en pantallas bajas): no cambia entre "elegí día",
+	// la lista de horarios y el formulario, así la sección no se mueve.
+	// - "Elegí día" (< 700px): el iframe va entero; la tarjeta recorta el vacío de abajo, sin scroll interno.
+	// - Horarios y formulario: el iframe tiene el alto de la tarjeta y se desplaza por dentro.
+	const altoTarjeta = () => Math.max(520, Math.min(580, window.innerHeight - 110));
+	function ajustar(caja: HTMLElement) {
+		const alto = parseInt(caja.dataset.alto ?? '', 10);
+		if (!alto) return;
+		const marco = caja.querySelector<HTMLElement>('[data-cal-frame]')!;
+		const h = altoTarjeta();
+		marco.style.height = `${alto < 700 ? alto : h}px`;
+		caja.style.height = `${h}px`;
+	}
+	window.addEventListener('resize', () => cajas.forEach(ajustar));
+
 	if (cajas.length) {
 		const io = new IntersectionObserver(
 			(entradas) => entradas.forEach((e) => e.isIntersecting && montar(e.target as HTMLElement)),
@@ -247,12 +265,8 @@ const src = `${site.calendly}?${params.toString()}`;
 			if (e.data.event === 'calendly.page_height') {
 				const alto = parseInt(e.data.payload?.height, 10);
 				if (alto > 300) {
-					// El iframe va siempre entero (si se achica, Calendly muestra scroll interno).
-					// En el paso "elegí día" deja ~130px vacíos abajo y ~40 arriba: se recorta el sobrante de la
-					// TARJETA, no del iframe, para que el calendario quede centrado. Horarios y formulario van enteros.
-					const recorte = alto < 700 ? 80 : 0;
-					caja.querySelector<HTMLElement>('[data-cal-frame]')!.style.height = `${alto}px`;
-					caja.style.height = `${alto - recorte}px`;
+					caja.dataset.alto = String(alto);
+					ajustar(caja);
 				}
 			}
 			if (e.data.event === 'calendly.event_scheduled') {
