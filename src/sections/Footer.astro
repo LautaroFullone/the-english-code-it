@@ -52,12 +52,9 @@ const devWeb = 'https://lautarofullone.dev';
 			</li>
 		</ul>
 	</div>
-	<div class="mt-14 border-t border-white/10 pt-6 font-mono text-xs text-lavender">
-		© {year} The English Code IT · Tati y Vicky
-	</div>
-
 	<!-- Crédito del desarrollador (no es contenido de TEC) -->
 	<div class="foot-credit">
+		<p class="foot-rights">Todos los derechos reservados © <span data-year>{year}</span></p>
 		<div class="credit-links">
 			<p>
 				¿Te gustaría una página como esta?{' '}
@@ -86,12 +83,19 @@ const devWeb = 'https://lautarofullone.dev';
 	}
 	.foot-credit {
 		display: flex;
-		justify-content: flex-end;
-		margin-top: 2.5rem;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1.5rem;
+		margin-top: 3.5rem;
+		border-top: 1px solid rgb(255 255 255 / 0.1);
+		padding-top: 1.5rem;
 		font-size: 0.9375rem;
 		color: var(--color-lavender);
 	}
+	.foot-rights { margin: 0; }
 	.credit-links {
+		margin-left: auto;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
@@ -149,13 +153,26 @@ const devWeb = 'https://lautarofullone.dev';
 		white-space: nowrap;
 		user-select: none;
 		font-family: var(--font-display);
-		font-size: 15.9cqw;
+		font-size: 12.8cqw;
+		text-align: center;
 		text-transform: uppercase;
-		line-height: 0.82;
-		color: color-mix(in srgb, var(--color-paper) 9%, transparent);
+		line-height: 1;
+		height: 0.74em;
+		/* Sin grano que lo asiente: se disuelve hacia abajo en vez de quedar como un bloque gris */
+		background: linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 8%, transparent) 10%, color-mix(in srgb, var(--color-paper) 3.5%, transparent) 74%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
 	.foot-name span {
 		display: block;
-		transform: translateY(14%);
+		transform: translateY(2%);
 	}
 </style>
+
+<script>
+	// El año se actualiza solo en el navegador, aunque el sitio estático no se vuelva a construir
+	document.querySelectorAll('[data-year]').forEach((el) => {
+		el.textContent = String(new Date().getFullYear());
+	});
+</script>
