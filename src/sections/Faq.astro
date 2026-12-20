@@ -5,52 +5,72 @@ import { site } from '../data/site';
 
 const preguntas = [
 	{
-		q: '¿Cuánto cuesta el programa?',
-		a: 'Depende del programa que te sirva. No publicamos precios: te lo contamos en la asesoría gratuita, después de ver tu nivel y lo que necesitás. Y si cambiamos la pregunta: ¿cuánto te está costando no hablar inglés?'
+		q: '¿En qué se diferencia de un curso de inglés tradicional?',
+		a: 'No es una clase de inglés tradicional: no estudiás más gramática, entrenás tu inglés para situaciones reales de trabajo, como entrevistas, dailies y presentaciones. Corregimos gramática y pronunciación, pero sin cortarte la conversación cada dos palabras.'
+	},
+	{
+		q: 'Ya hice otros cursos y no me sirvieron. ¿Por qué esto sería distinto?',
+		a: 'Porque acá el foco es hablar: practicás con corrección y con situaciones reales de IT, sin clases grabadas ni teoría de más. Si ya probaste cursos y seguís trabándote, no es tu inglés: es el método.'
 	},
 	{
 		q: '¿Qué nivel de inglés necesito?',
-		a: 'Si ya tenés base y te trabás al hablar, el de 3 meses. Si arrancás con un nivel más bajo, el de 5. Lo definimos juntos en la asesoría.'
+		a: 'No necesitás hablar perfecto. Si entendés pero te trabás al hablar, el programa es para vos: si ya tenés base, el de 3 meses; si arrancás desde un nivel más bajo, el de 5. Lo definimos juntas en la asesoría.'
 	},
 	{
 		q: '¿Cuánto tiempo por semana?',
-		a: 'Una clase individual de 60 minutos, la clase grupal si querés sumarte y una tarea de audio que te corregimos.'
+		a: 'Una clase individual de 60 minutos, la clase grupal si querés sumarte y una tarea de audio que te corregimos nosotras.'
+	},
+	{
+		q: '¿Cómo es la clase grupal?',
+		a: 'Es una vez por semana, opcional, con Tati o Vicky. Charlamos temas reales de IT para que practiques dar tu opinión en el momento, delante de otros profesionales.'
 	},
 	{
 		q: '¿Las clases son en vivo?',
-		a: 'Sí, por Meet. Además quedan grabadas en Google Classroom, junto con los PDFs.'
+		a: 'Sí, por Meet. Y después las tenés grabadas en Google Classroom, junto con los PDFs.'
 	},
 	{
 		q: '¿Qué pasa en la asesoría?',
-		a: 'Es gratis y dura entre 30 y 40 minutos. Vemos tu caso, tu nivel y tus objetivos, y te contamos cómo funciona el programa.'
+		a: 'Es una charla gratuita de 30 a 40 minutos. Nos contás tu caso, tu nivel y lo que querés lograr, y te explicamos cómo funciona el programa.'
+	},
+	{
+		q: '¿Qué pasa cuando termino el programa?',
+		a: 'Podés seguir con la Parte II: tres meses más, con más listening de conversaciones reales y un speaking más natural.'
+	},
+	{
+		q: '¿Cuánto cuesta el programa?',
+		a: 'Depende del programa que te sirva, y por eso no publicamos precios: lo vemos juntas en la asesoría gratuita, cuando ya sepamos tu nivel y lo que necesitás. Y mientras tanto, pensá cuánto te está costando no hablar inglés.'
 	}
 ];
 ---
 
 <section id="preguntas" class="faq-sec" aria-labelledby="faq-title">
-	<div class="wrap grid gap-12 pt-24 md:pt-36 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-		<h2 id="faq-title" class="display text-[clamp(3rem,5.6vw,5rem)]">Preguntas frecuentes</h2>
+	<div class="wrap grid gap-x-20 gap-y-10 pt-24 md:pt-36 lg:grid-cols-[1fr_1.6fr] lg:grid-rows-[auto_1fr]">
+		<h2 id="faq-title" class="display text-[clamp(3rem,5.6vw,5rem)] lg:col-start-1 lg:row-start-1">Preguntas frecuentes</h2>
 
-		<div class="faq">
-			{
-				preguntas.map((p, i) => (
-					<details class="group border-t border-white/15 last:border-b" open={i === 0}>
-						<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-semibold text-paper transition-colors duration-200 hover:text-pale [&::-webkit-details-marker]:hidden">
-							{p.q}
-							<span class="grid h-9 w-9 flex-none place-items-center rounded-full border border-white/25 transition-transform duration-300 group-open:rotate-45">
-								<Icon name="plus" class="icon h-4 w-4" strokeWidth={2.25} />
-							</span>
-						</summary>
-						<p class="max-w-[40rem] pb-7 pr-12 text-lg leading-relaxed text-pale">{p.a}</p>
-					</details>
-				))
-			}
-			<p class="mt-8 text-lg text-pale">
-				¿Te quedó otra duda?{' '}
-				<a href={site.whatsapp} target="_blank" rel="noopener" class="wa-link">
-					<Icon name="whatsapp" class="icon h-4 w-4" />Escribinos por WhatsApp
-				</a>
-			</p>
+		<p class="order-3 -mt-2 text-lg text-pale lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
+			¿Te quedó otra duda?{' '}
+			<a href={site.whatsapp} target="_blank" rel="noopener" class="wa-link">
+				<Icon name="whatsapp" class="icon h-4 w-4" />Escribinos por WhatsApp
+			</a>
+		</p>
+
+		<div class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+			<!-- Línea azul que se dibuja sobre la fila al apuntarla y al abrirla -->
+			<div class="fq">
+				{
+					preguntas.map((p, i) => (
+						<details open={i === 0}>
+							<summary>
+								<span class="q">{p.q}</span>
+								<span class="tog">
+									<Icon name="arrowDown" class="icon h-4 w-4" strokeWidth={2.25} />
+								</span>
+							</summary>
+							<p class="ans">{p.a}</p>
+						</details>
+					))
+				}
+			</div>
 		</div>
 	</div>
 
@@ -89,5 +109,117 @@ const preguntas = [
 	}
 	.wa-link:hover {
 		text-decoration-color: var(--color-paper);
+	}
+
+	/* ---------- Filas ---------- */
+	.fq details {
+		position: relative;
+		border-top: 1px solid rgb(255 255 255 / 0.15);
+		interpolate-size: allow-keywords;
+	}
+	.fq details:last-child {
+		border-bottom: 1px solid rgb(255 255 255 / 0.15);
+	}
+	.fq summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-block: 1.5rem;
+		cursor: pointer;
+		list-style: none;
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--color-paper);
+	}
+	.fq summary::-webkit-details-marker {
+		display: none;
+	}
+	.fq summary:focus-visible {
+		outline: 2px solid var(--color-pale);
+		outline-offset: 3px;
+		border-radius: 0.25rem;
+	}
+	.fq .tog {
+		position: relative;
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 9999px;
+		border: 1px solid rgb(255 255 255 / 0.25);
+		overflow: hidden;
+		transition:
+			background-color 0.35s var(--ease-out-expo),
+			border-color 0.35s var(--ease-out-expo),
+			color 0.35s var(--ease-out-expo);
+	}
+	/* La respuesta se abre y se cierra con altura animada (Chrome/Safari recientes; el resto, instantáneo) */
+	.fq details::details-content {
+		block-size: 0;
+		overflow: clip;
+		opacity: 0;
+		transition:
+			block-size 0.5s var(--ease-out-expo),
+			opacity 0.35s var(--ease-out-expo),
+			content-visibility 0.5s allow-discrete;
+	}
+	.fq details[open]::details-content {
+		block-size: auto;
+		opacity: 1;
+	}
+	.fq .ans {
+		max-width: 40rem;
+		padding: 0 3rem 1.75rem 0;
+		font-size: 1.125rem;
+		line-height: 1.625;
+		color: var(--color-pale);
+	}
+
+	/* Línea azul que se dibuja sobre la fila: un tramo al apuntarla, completa al abrirla */
+	.fq details::before {
+		content: '';
+		position: absolute;
+		inset: -1px 0 auto 0;
+		height: 1px;
+		background: #8a91ff;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.7s var(--ease-out-expo);
+	}
+	.fq details[open]::before {
+		transform: scaleX(1);
+	}
+	@media (hover: hover) {
+		.fq details:not([open]):has(summary:hover)::before {
+			transform: scaleX(0.18);
+		}
+	}
+	/* Flecha hacia abajo: gira al abrir y se rellena de papel */
+	.fq .tog :global(svg) {
+		transition: rotate 0.55s var(--ease-out-expo);
+	}
+	.fq details[open] .tog {
+		background: var(--color-paper);
+		border-color: var(--color-paper);
+		color: var(--color-navy);
+	}
+	.fq details[open] .tog :global(svg) {
+		rotate: 180deg;
+	}
+	@media (hover: hover) {
+		.fq summary:hover .tog {
+			border-color: rgb(242 244 245 / 0.7);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fq *,
+		.fq *::before,
+		.fq details::details-content {
+			transition-duration: 0.01ms !important;
+			animation: none !important;
+		}
 	}
 </style>

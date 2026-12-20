@@ -200,6 +200,14 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).
 			v.setAttribute('aria-label', `Testimonio de ${frame.dataset.nombre}`);
 			visor.appendChild(v);
 
+			// Capa transparente sobre el video, salvo la barra de controles: tocar la pantalla pausa o reanuda.
+			// Con la carátula visible (pausa) el toque lo recibe el botón de la carátula, que ya reproduce.
+			const capa = document.createElement('div');
+			capa.className = 'absolute inset-x-0 top-0 bottom-16 z-[5] cursor-pointer';
+			capa.setAttribute('aria-hidden', 'true');
+			capa.addEventListener('click', () => (v.paused ? v.play().catch(() => {}) : v.pause()));
+			visor.appendChild(capa);
+
 			v.addEventListener('playing', () => {
 				frame.dataset.estado = 'reproduciendo';
 				v.controls = true;
