@@ -4,6 +4,7 @@ import '@fontsource/caveat/500.css';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import VersionSwitch from '../components/VersionSwitch.astro';
 
 interface Props {
 	title?: string;
@@ -38,5 +39,6 @@ const {
 			>Ir al contenido</a
 		>
 		<slot />
+		<VersionSwitch />
 	</body>
 </html>

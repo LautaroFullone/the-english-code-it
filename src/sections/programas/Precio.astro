@@ -1,0 +1,16 @@
+---
+import { precioDesde } from '../../data/programas';
+
+interface Props {
+	meses: number;
+	class?: string;
+}
+const { meses, class: className = '' } = Astro.props;
+---
+
+<!-- Precio aproximado "desde" (valor PENDIENTE en data/programas.ts) -->
+<p class:list={['flex flex-wrap items-baseline gap-x-2.5', className]}>
+	<span class="text-base opacity-80">desde</span>
+	<span class="display text-[3.25rem] leading-none">{precioDesde.moneda} {precioDesde.porMes[meses]}</span>
+	<span class="text-base opacity-80">por mes</span>
+</p>

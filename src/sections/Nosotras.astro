@@ -1,27 +1,39 @@
 ---
 import { Image } from 'astro:assets';
 import jardin from '../assets/fotos/tati-vicky-jardin.jpg';
-import deChicas from '../assets/fotos/de-chicas.jpg';
+import deChicas from '../assets/fotos/de-chicas-2.webp';
 ---
 
 <section id="nosotras" class="bg-navy py-24 md:py-36" aria-labelledby="nosotras-title">
 	<div class="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
-		<div class="relative">
-			<Image
-				src={jardin}
-				alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín."
-				widths={[480, 817]}
-				sizes="(min-width: 1024px) 40rem, 92vw"
-				class="aspect-[817/500] w-full rounded-2xl object-cover"
-				loading="lazy"
-			/>
-			<figure class="polaroid absolute -bottom-10 right-4 w-[38%] max-w-[13rem] md:-bottom-14 md:-right-6">
-				<Image src={deChicas} alt="Tati y Vicky de chicas, abrazadas." widths={[220, 440]} sizes="13rem" class="w-full" loading="lazy" />
-				<figcaption class="hand pt-2 text-center text-[1.5rem] text-navy-deep">De chicas, juntas.</figcaption>
-			</figure>
+		<div class="md:mb-0">
+			<!-- md+ : polaroid sobrepuesta en la esquina -->
+			<div class="relative hidden md:block">
+				<Image
+					src={jardin}
+					alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín."
+					widths={[480, 817]}
+					sizes="(min-width: 1024px) 40rem, 92vw"
+					class="aspect-[817/500] w-full rounded-2xl object-cover"
+					loading="lazy"
+				/>
+				<figure class="polaroid absolute md:-bottom-20 md:-right-4 md:w-[22%] md:max-w-[9.5rem] lg:-bottom-16 lg:-right-8 lg:w-[24%] lg:max-w-[10.5rem]">
+					<Image src={deChicas} alt="Tati y Vicky de chicas, abrazadas." widths={[220, 440]} sizes="13rem" class="w-full" loading="lazy" />
+					<figcaption class="hand pt-2 whitespace-nowrap text-center text-[1.25rem] leading-tight text-navy-deep">De chicas, juntas.</figcaption>
+				</figure>
+			</div>
+
+			<!-- mobile: polaroid chica en la esquina inferior derecha -->
+			<div class="relative mb-6 md:hidden">
+				<Image src={jardin} alt="Tati y Vicky, espalda con espalda, sonriendo en un jardín." widths={[480, 817]} sizes="92vw" class="aspect-[817/500] w-full rounded-2xl object-cover" loading="lazy" />
+				<figure class="polaroid polaroid-xs absolute -bottom-7 -right-1 w-[27%]" style="--rot:10deg">
+					<Image src={deChicas} alt="Tati y Vicky de chicas, abrazadas." widths={[220, 440]} sizes="30vw" class="w-full" loading="lazy" />
+					<figcaption class="hand whitespace-nowrap pt-1 text-center text-[0.72rem] leading-none text-navy-deep">De chicas, juntas.</figcaption>
+				</figure>
+			</div>
 		</div>
 
-		<div class="mt-8 lg:mt-0">
+		<div class="lg:mt-0">
 			<h2 id="nosotras-title" class="display text-[clamp(3.2rem,6vw,5.5rem)]">Somos Tati y Vicky</h2>
 			<div class="mt-8 max-w-[36rem] space-y-4 text-lg leading-relaxed text-pale">
 				<p>
@@ -29,14 +41,24 @@ import deChicas from '../assets/fotos/de-chicas.jpg';
 					online.
 				</p>
 				<p>
-					Cuando empezamos a dar clases a profesionales escuchábamos siempre lo mismo: <em class="text-paper not-italic">«Sé inglés, pero no puedo hablarlo»</em>.
+					Cuando empezamos a dar clases a profesionales escuchábamos siempre lo mismo:{' '}
+					<em data-vg="texto" data-v="a" data-default class="q-a">Sé inglés, pero no puedo hablarlo</em>
+					<em data-vg="texto" data-v="b" class="q-b">Sé inglés, pero no puedo hablarlo</em>
+					<em data-vg="texto" data-v="c" class="q-c">Sé inglés, pero no puedo hablarlo</em>
+					<em data-vg="texto" data-v="d" class="q-d">Sé inglés, pero no puedo hablarlo</em>
+					<em data-vg="texto" data-v="e" class="q-e">Sé inglés, pero no puedo hablarlo</em>
+				.
 				</p>
 				<p>
 					Después Tati trabajó varios años en una empresa de software y vio de cerca a gente muy fuerte técnicamente perder oportunidades
 					internacionales por no poder explicar sus ideas en inglés. De ahí nacieron The English Code y el método T-TECH.
 				</p>
 			</div>
-			<p class="display mt-10 text-[clamp(2.4rem,4vw,3.2rem)] text-paper">Nosotras pensamos distinto.</p>
+			<p data-vg="texto" data-v="a" data-default class="c-a mt-10">Nosotras pensamos <span>distinto.</span></p>
+			<p data-vg="texto" data-v="b" class="c-b mt-10">Nosotras pensamos <mark>distinto</mark>.</p>
+			<p data-vg="texto" data-v="c" class="c-c mt-10">Nosotras <b>pensamos</b> distinto.</p>
+			<p data-vg="texto" data-v="d" class="c-d mt-10"><span>Nosotras pensamos distinto.</span></p>
+			<p data-vg="texto" data-v="e" class="c-e mt-10"><span>Nosotras</span> <span>pensamos</span> <span>distinto.</span></p>
 		</div>
 	</div>
 </section>
@@ -44,9 +66,61 @@ import deChicas from '../assets/fotos/de-chicas.jpg';
 <style>
 	.polaroid {
 		background: var(--color-paper);
-		padding: 0.6rem 0.6rem 0.4rem;
-		transform: rotate(4deg);
+		padding: 0.4rem 0.4rem 0.3rem;
+		transform: rotate(var(--rot, 11deg));
 		box-shadow: 0 18px 40px -14px rgb(11 12 30 / 0.7);
 		border-radius: 4px;
 	}
+	/* cinta roja que "pega" la polaroid */
+	.polaroid::before {
+		content: '';
+		position: absolute;
+		top: -0.55rem;
+		left: 50%;
+		width: 3.2rem;
+		height: 1.1rem;
+		transform: translateX(-50%) rotate(-4deg);
+		background: rgb(235 54 67 / 0.78);
+		border-radius: 2px;
+	}
+</style>
+
+<style is:global>
+	figure.polaroid.polaroid-xs { padding: 0.28rem 0.28rem 0.22rem; border-radius: 3px; }
+	figure.polaroid.polaroid-xs::before { top: -0.4rem; width: 2rem; height: 0.75rem; }
+</style>
+
+<style is:global>
+	/* ---- Frase «Sé inglés…» (sin comillas) ---- */
+	.q-a { color: var(--color-paper); font-style: normal; font-weight: 700; }
+	.q-b { color: var(--color-paper); font-style: normal; font-weight: 700; background: linear-gradient(transparent 62%, rgb(68 77 204 / 0.75) 62%, rgb(68 77 204 / 0.75) 92%, transparent 92%); padding: 0 0 0 0.15em; margin: 0 0 0 -0.05em; }
+	.q-c { color: var(--color-paper); font-style: normal; font-weight: 800; letter-spacing: -0.01em; }
+	.q-d { color: var(--color-paper); font-style: normal; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-code); text-decoration-thickness: 0.18em; text-underline-offset: 0.22em; }
+	.q-e { color: var(--color-paper); font-style: normal; font-weight: 700; background: linear-gradient(var(--color-code), var(--color-code)) no-repeat 0 92% / 0% 0.16em; animation: q-draw 1s var(--ease-out-expo) both; animation-timeline: view(); animation-range: entry 40% entry 110%; }
+	@keyframes q-draw { to { background-size: 100% 0.16em; } }
+
+	/* ---- Cierre «Nosotras pensamos distinto.» ---- */
+	/* A: Figtree negrita en sentence case, "distinto." en azul claro */
+	.c-a { font-family: var(--font-sans); font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-paper); text-wrap: balance; }
+	.c-a span { color: var(--color-lavender); }
+	/* B: Bebas contenida con marcador azul detrás de "distinto" */
+	.c-b { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-pale); }
+	.c-b mark { background: var(--color-code); color: var(--color-paper); padding: 0.06em 0.18em 0; }
+	/* C: contraste de peso, fino + negrita */
+	.c-c { font-family: var(--font-sans); font-weight: 300; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--color-pale); text-wrap: balance; }
+	.c-c b { font-weight: 800; color: var(--color-paper); }
+	/* D: placa de papel invertida, ligeramente girada */
+	.c-d { width: fit-content; max-width: 100%; transform: rotate(-1.5deg); }
+	.c-d span { display: inline-block; background: var(--color-paper); color: var(--color-navy-deep); font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; padding: 0.22em 0.4em 0.1em; box-shadow: 0 14px 30px -14px rgb(11 12 30 / 0.7); }
+	/* E: las palabras se encienden al scrollear (CSS puro, scroll-driven) */
+	.c-e { font-family: var(--font-display); font-size: clamp(2.2rem, 3.8vw, 3rem); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-paper); }
+	.c-e span { color: var(--color-paper); }
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			.c-e span { animation: c-light linear both; animation-timeline: view(); animation-range: entry 55% entry 130%; }
+			.c-e span:nth-child(2) { animation-range: entry 70% entry 145%; }
+			.c-e span:nth-child(3) { animation-range: entry 85% entry 160%; }
+		}
+	}
+	@keyframes c-light { from { color: var(--color-indigo); } to { color: var(--color-paper); } }
 </style>

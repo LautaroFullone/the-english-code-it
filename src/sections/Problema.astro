@@ -6,17 +6,17 @@ const escenas = [
 	{
 		hora: '09:30',
 		lugar: 'Daily',
-		texto: 'Entendés todo lo que dicen. Cuando te toca hablar, la respuesta no sale.'
+		texto: 'Entendés todo lo que dicen, pero cuando te toca hablar la respuesta no sale.'
 	},
 	{
 		hora: '11:00',
 		lugar: 'Entrevista técnica',
-		texto: 'Sabés la respuesta. Tu cabeza traduce, las palabras no salen y la oportunidad se va.'
+		texto: 'Sabés la respuesta, pero mientras tu cabeza traduce las palabras no salen y la oportunidad se va.'
 	},
 	{
 		hora: '16:00',
 		lugar: 'Meeting con stakeholders',
-		texto: 'Tenés que explicar tu trabajo y defender una idea. Te quedás en mute.'
+		texto: 'Tenés que explicar tu trabajo y defender una idea, y te quedás en mute.'
 	}
 ];
 ---
@@ -30,16 +30,15 @@ const escenas = [
 				<span class="block"><span class="bar">te bloqueás.</span></span>
 			</h2>
 			<p class="mt-8 max-w-[34rem] text-lg leading-relaxed text-navy">
-				Estudiaste inglés de la forma tradicional. Lo leés, lo escuchás, lo entendés. Pero cuando importa, en la entrevista o en la
-				meeting, te quedás en blanco.
+				Estudiaste inglés de la forma tradicional. Lo leés, lo escuchás y lo entendés, pero cuando mas lo necesitas, te quedás en blanco.
 			</p>
 		</div>
 
 		<ol class="self-end" aria-label="Un día cualquiera">
 			{
 				escenas.map((e) => (
-					<li class="escena grid grid-cols-[4.5rem_1fr] gap-x-5 border-t border-navy/20 py-7 last:border-b md:grid-cols-[5.5rem_1fr]">
-						<span class="pt-1 font-mono text-sm font-medium tabular-nums text-code">{e.hora}</span>
+					<li class="grid grid-cols-[5.5rem_1fr] gap-x-5 border-t border-navy/20 py-7 last:border-b md:grid-cols-[7rem_1fr] md:gap-x-6">
+						<span class="font-mono text-[1.625rem] font-bold leading-none tracking-tight tabular-nums text-code md:text-[2rem]">{e.hora}</span>
 						<div>
 							<h3 class="text-xl font-bold text-navy-deep">
 								{e.lugar}

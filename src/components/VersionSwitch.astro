@@ -1,0 +1,77 @@
+---
+/*
+ * Selector global de versiones (solo desarrollo).
+ * Cada bloque a comparar lleva data-vg="<grupo>" data-v="<a|b|c>"; el primero también data-default.
+ * El panel flotante lista un grupo por fila y deja elegir la versión. La elección se guarda en localStorage.
+ * Al elegir una versión definitiva: borrar las otras, los atributos data-vg/data-v y este panel si ya no hay grupos.
+ */
+const dev = import.meta.env.DEV;
+---
+
+{dev && <aside id="vsw" aria-label="Selector de versiones" hidden></aside>}
+
+<style is:global>
+	html[data-vsw] [data-vg]:not([data-active]) { display: none !important; }
+	html:not([data-vsw]) [data-vg]:not([data-default]) { display: none !important; }
+	#vsw {
+		position: fixed; left: 0.75rem; bottom: 0.75rem; z-index: 2147483000;
+		display: flex; flex-direction: column; gap: 0.35rem; padding: 0.5rem 0.6rem;
+		background: rgb(11 12 30 / 0.92); color: #f2f4f5; border: 1px solid rgb(255 255 255 / 0.18);
+		border-radius: 0.75rem; font: 600 11px/1 ui-monospace, monospace; box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
+	}
+	#vsw[hidden] { display: none; }
+	#vsw .row { display: flex; align-items: center; gap: 0.3rem; }
+	#vsw .name { min-width: 4.5rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.04em; }
+	#vsw button {
+		all: unset; cursor: pointer; padding: 0.4rem 0.6rem; border-radius: 0.4rem;
+		background: rgb(255 255 255 / 0.1); min-width: 1.6rem; text-align: center; text-transform: uppercase;
+	}
+	#vsw button[aria-pressed='true'] { background: #eb3643; }
+	#vsw button:focus-visible { outline: 2px solid #f2f4f5; outline-offset: 2px; }
+</style>
+
+{dev && (
+	<script is:inline>
+		(function () {
+			var panel = document.getElementById('vsw');
+			if (!panel) return;
+			var groups = {};
+			document.querySelectorAll('[data-vg]').forEach(function (el) {
+				var g = el.dataset.vg;
+				(groups[g] = groups[g] || {})[el.dataset.v] = true;
+			});
+			var names = Object.keys(groups);
+			if (!names.length) return;
+			document.documentElement.setAttribute('data-vsw', '');
+			var key = function (g) { return 'vsw:' + g; };
+			function apply(g, v) {
+				document.querySelectorAll('[data-vg="' + g + '"]').forEach(function (el) {
+					if (el.dataset.v === v) el.setAttribute('data-active', '');
+					else el.removeAttribute('data-active');
+				});
+				panel.querySelectorAll('[data-g="' + g + '"]').forEach(function (b) {
+					b.setAttribute('aria-pressed', String(b.dataset.v === v));
+				});
+				try { localStorage.setItem(key(g), v); } catch (e) {}
+			}
+			var q = new URLSearchParams(location.search);
+			names.forEach(function (g) {
+				var row = document.createElement('div');
+				row.className = 'row';
+				row.innerHTML = '<span class="name">' + g + '</span>';
+				Object.keys(groups[g]).sort().forEach(function (v) {
+					var b = document.createElement('button');
+					b.type = 'button'; b.textContent = v; b.dataset.g = g; b.dataset.v = v;
+					b.addEventListener('click', function () { apply(g, v); });
+					row.appendChild(b);
+				});
+				panel.appendChild(row);
+				var first = Object.keys(groups[g]).sort()[0], saved = null;
+				try { saved = localStorage.getItem(key(g)); } catch (e) {}
+				var want = q.get('v-' + g) || saved;
+				apply(g, want && groups[g][want] ? want : first);
+			});
+			panel.hidden = false;
+		})();
+	</script>
+)}
