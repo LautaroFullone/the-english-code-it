@@ -1,0 +1,22 @@
+---
+/*
+ * Titular de Agenda. La palabra destacada va en una barra inline-block con aire solo arriba,
+ * idéntica a "te bloqueás." de Problema (padding .08em .16em 0 y margin-top .06em): el fondo no toca los renglones vecinos.
+ */
+---
+
+<h2 class="display titulo text-[clamp(3rem,5.6vw,5rem)] text-navy-deep">
+	<span class="block">Que el inglés</span>
+	<span class="block">deje de ser el</span>
+	<span class="block"><span class="bug">bug</span> en tu carrera</span>
+</h2>
+
+<style>
+	.titulo :global(.bug) {
+		display: inline-block;
+		background: var(--color-bar);
+		color: var(--color-paper);
+		padding: 0.08em 0.16em 0;
+		margin-top: 0.06em;
+	}
+</style>

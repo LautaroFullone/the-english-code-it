@@ -3,10 +3,15 @@ export const site = {
   name: 'The English Code IT',
   instagram: 'https://www.instagram.com/theenglishcode.it/',
   instagramHandle: '@theenglishcode.it',
-  // Link de su bio de Instagram.
-  calendly: 'https://calendly.com/theenglishcode-it/asesorias',
-  // PENDIENTE: falta el número. Con número sería https://wa.me/549XXXXXXXXXX?text=Hola!%20Quiero%20info%20sobre%20The%20English%20Code
-  whatsapp: 'https://wa.me/?text=Hola!%20Quiero%20info%20sobre%20The%20English%20Code',
+  // Link real de su bio de Instagram (evento "Asesoría gratuita para mejorar tu inglés IT", 40 min, Google Meet).
+  // El calendario se muestra dentro de la página (sección #asesoria). Cómo cambiarlo: CALENDLY.md.
+  // Para probar con otro Calendly sin tocar el código: PUBLIC_CALENDLY_URL en .env (ver CALENDLY.md).
+  calendly: import.meta.env.PUBLIC_CALENDLY_URL || 'https://calendly.com/theenglishcode-it/asesorias',
+  // Todos los botones de "Agendá" bajan acá, al calendario integrado.
+  agenda: '#asesoria',
+  // WhatsApp de Tati y Vicky: +54 9 11 2294-2976 (formato wa.me: país + 9 + área + número, solo dígitos).
+  // Un solo mensaje para todos los botones. El emoji se codifica con encodeURIComponent.
+  whatsapp: `https://wa.me/5491122942976?text=${encodeURIComponent('Hola! Quería consultarles sobre el programa T-TECH 💻')}`,
   signature: 'Speak Smart. Work Global.'
 };
 

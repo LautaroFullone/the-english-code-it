@@ -13,13 +13,12 @@ const devMensaje = encodeURIComponent(
 const devWeb = 'https://lautarofullone.dev';
 ---
 
-<footer class="bg-ink pt-20 md:pt-28">
+<footer class="bg-ink pt-10 md:pt-14">
 	<div class="wrap foot-in">
 	<div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
 		<div>
 			<p class="text-[1.15rem] font-black italic tracking-[-0.01em] text-paper">THE ENGLISH CODE</p>
 			<p class="mt-3 max-w-[22rem] leading-relaxed text-lavender">Inglés para profesionales IT que se bloquean al intentar hablar en inglés.</p>
-			<p class="mt-6 font-mono text-xs uppercase tracking-[0.16em] text-pale">{site.signature}</p>
 		</div>
 		<nav aria-label="Secciones del pie">
 			<ul class="space-y-2.5">
@@ -46,8 +45,8 @@ const devWeb = 'https://lautarofullone.dev';
 				</a>
 			</li>
 			<li>
-				<a href={site.calendly} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-pale no-underline hover:text-paper">
-					<Icon name="arrowUpRight" class="icon h-4 w-4" />Agendá tu asesoría
+				<a href={site.agenda} class="inline-flex items-center gap-2.5 text-pale no-underline hover:text-paper">
+					<Icon name="arrowRight" class="icon h-4 w-4" />Agendá tu asesoría
 				</a>
 			</li>
 		</ul>
@@ -78,6 +77,10 @@ const devWeb = 'https://lautarofullone.dev';
 </footer>
 
 <style>
+	/* El mismo grano que el final de #asesoria, para que la costura no se vea */
+	footer {
+		background-image: var(--night-grain);
+	}
 	.foot-in {
 		container-type: inline-size;
 	}

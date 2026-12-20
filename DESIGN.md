@@ -151,7 +151,7 @@ components:
 
 The site is their Instagram line set at web scale: deep navy grounds, cold paper reading sections, condensed caps that do the talking, and one red note that points at the action. Sections alternate between navy-family grounds (navy, deep navy, indigo, ink) and textured paper, each a full-bleed band with generous vertical air and left-aligned type. Hierarchy comes from scale contrast, not from decoration: display headlines are enormous, body copy is quiet and short-measured.
 
-Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in six places only (the hero's Grainient field and headline landing, the CurvedLoop band, the Método journey line that colours itself once, the testimonial videos on click, the two stamps beside the Semana headline, the live audio capsule in Semana); everything else is still and fast. Semana's cards also open and close on mobile.
+Personality is warm, direct and a little playful, carried by devices from their feed: a solid bar behind a single word, a handwritten aside, monospace for times and facts, a glitch wordmark. Each device is rationed so it stays a signature instead of becoming texture. Motion lives in seven places only (the hero's Grainient field and headline landing, the CurvedLoop band, the Método journey line that colours itself once, the testimonial videos on click, the two stamps beside the Semana headline, the live audio capsule in Semana, the rotating word in Agenda); everything else is still and fast. Semana's cards also open and close on mobile.
 
 Confirmed rejections: cream or warm paper grounds; stock-photo academy heroes; dark terminal costume; eyebrow or kicker labels above headings.
 
@@ -167,18 +167,18 @@ Confirmed rejections: cream or warm paper grounds; stock-photo academy heroes; d
 A cold, saturated navy world with one hot red and a family of pale blue-greys for reading.
 
 ### Primary
-- **Signal Red** (red, #eb3643): The brand red. Hero pivot-word block ("MÉTODO."), CurvedLoop separators, the red corner of the hero and closing gradients, module-title hover, text selection.
-- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
+- **Signal Red** (red, #eb3643): The brand red. Hero pivot-word block ("MÉTODO."), CurvedLoop separators, the red corner of the hero gradient, module-title hover, text selection.
+- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the Calendly widget's buttons when their plan allows custom colours, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
 
 ### Secondary
 - **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients. On navy it is the CurvedLoop band fill, the WhatsApp FAB fill and the lit nodes and filled track of the Método journey line.
 - **Pale Blue** (pale-blue, #d3d8ea): Secondary text on navy grounds (subtitles, list copy, FAQ answers), the "INGLÉS." word in the hero, alternate chat bubble, focus ring on dark.
 
 ### Neutral
-- **Brand Navy** (navy, #1b2163): Method and Nosotras grounds, featured program card, icon discs on paper, body text color on paper.
-- **Deep Navy** (navy-deep, #13163d): Page base, the scrolled header bar, Programas, FAQ and the CurvedLoop band ground; headline text on paper.
+- **Brand Navy** (navy, #1b2163): Method, Nosotras and FAQ grounds (the FAQ fades to Ink), featured program card, icon discs on paper, body text color on paper.
+- **Deep Navy** (navy-deep, #13163d): Page base, the scrolled header bar, Programas, headline text on paper.
 - **Indigo** (indigo, #2f2f75): The light violet ground of the removed Parte II section, kept as a reserved token for a future section (a second stage, a callout band). Today it only colours the scrollbar thumb. Parte II is deliberately not mentioned anywhere on the site: it is an optional extra, and the page sells the two programs (3 and 5 months).
-- **Ink** (ink, #0b0c1e): Footer ground, the "BUG" bar in the closing headline, shadow tint.
+- **Ink** (ink, #0b0c1e): Footer ground and the end of the FAQ fade, shadow tint.
 - **Word Bar** (bar, #1f223a): The dark bar behind a single word on paper ("TE BLOQUEÁS.").
 - **Cold Paper** (paper, #f2f4f5): Reading-section ground (with a 6% navy-tinted noise), light text on navy, light buttons and the FAB.
 - **Paper Shade** (paper-shade, #e4e8ec): Reserved second paper tone in the theme.
@@ -201,7 +201,7 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 
 ### Hierarchy
 - **Display Hero** (400, clamp(4.25rem, 11.2vw, 11.5rem), 0.86): The hero headline only, one colour per word.
-- **Display** (400, clamp(3rem, 6.2vw, 5.75rem), 0.9): Section h2s, uppercase. Closing headline runs larger (to 7.5rem); program numbers ("3 meses") run to 7rem at 0.82.
+- **Display** (400, clamp(3rem, 6.2vw, 5.75rem), 0.9): Section h2s, uppercase. program numbers ("3 meses") run to 7rem at 0.82.
 - **Headline** (400, clamp(2.4rem, 4.4vw, 3.75rem), 0.9): Sub-headings inside sections, pull statements ("Nosotras pensamos distinto."), pillar and card titles at 2.4 to 2.6rem, module names.
 - **Title** (Figtree 700, 1.25 to 1.5rem): List-row heads (scenes, week items, teacher names) and FAQ questions (600, 1.25rem).
 - **Body Lead** (400, 1.125rem, 1.625): Section intros and subtitles, 30 to 38rem max width.
@@ -224,7 +224,7 @@ Desktop compositions are asymmetric two-column grids (roughly 1fr to 1.6fr, 5rem
 
 The hero fills the viewport (`min-h-dvh`) with the floating header laid over it, headline left-aligned and vertically centred, with a mono status row pinned to its bottom edge.
 
-Método is a two-part block on navy: a two-column opening (headline against the origin copy) and the four-module journey below it. The CurvedLoop band sits on deep navy between FAQ and the closing section, with FAQ's bottom padding tightened so band and section read as one run.
+Método is a two-part block on navy: a two-column opening (headline against the origin copy) and the four-module journey below it. The page ends with two sections. Agenda (#asesoria) is Cold Paper: headline, three one-line booking steps and the Calendly calendar, two columns on desktop (text | a 28rem calendar card with the WhatsApp text link under it), one column on mobile with the card running edge to edge. Then FAQ on Brand Navy fading to Ink with the CurvedLoop band at the seam and the footer on the same Ink and grain, so the three read as one piece.
 
 ## Elevation & Depth
 
@@ -249,7 +249,7 @@ Gently rounded, never pill-everything. Buttons are 12px; nav links and the heade
 ### Buttons
 Big, bold and few: two per action row at most.
 - **Shape:** gently rounded (12px), 3.5rem tall, Figtree 700 at 1.125rem, 1.6rem side padding.
-- **Primary:** Action Red fill, white text, trailing arrow. Used for the Calendly booking: hero, featured program card, closing section.
+- **Primary:** Action Red fill, white text, trailing arrow. Used for the booking: hero and featured program card, both linking to the on-page calendar (#asesoria).
 - **Hover / Focus:** primary flips to paper with deep navy text and the arrow slides 4px right; all buttons press 1px down at 99% scale on active; 0.25s expo-out. Focus is a 2px pale-blue outline (navy on paper) at 3px offset.
 - **Ghost:** 1.5px paper border at 55%, paper text, fills paper on hover. Used for "Escribinos por WhatsApp" next to the primary.
 - **Ghost Dark:** the paper-ground version, 1.5px deep navy border at 40%, fills deep navy on hover.
@@ -270,19 +270,25 @@ The workhorse sequence: hairline top rule, last row closes with a bottom rule. A
 The four modules (01 to 04) sit in four equal columns, each with a node on a shared track: horizontal across the columns from md, vertical at the left on mobile. The track is white at 18%. Nodes start opaque and the same tone as the track so the line never shows through them. Once, when the block is well in view (0.9s wait to let the headline be read), a Code Blue fill colours the track from node to node and on to the right edge. Each segment eases in and out (`cubic-bezier(0.76, 0, 0.24, 1)`, about 6.9ms per px, 1.4 to 2.6s), so it slows into and out of every node. Each node turns Code Blue and rings once in `#8a91ff` on arrival. The line then stays complete. Reduced motion shows it finished.
 
 ### Word Bar
-A solid block behind one word or short phrase inside a display headline, padded 0.08em 0.16em 0, square corners. Dark (Word Bar on paper, Ink on the closing gradient) by default; the hero's "MÉTODO." is the red version and counts as that screen's red note.
+A solid block behind one word or short phrase inside a display headline, padded 0.08em 0.16em 0, square corners. Dark (Word Bar on paper) by default; "BUG" in the Agenda is a Word Bar on paper; the hero's "MÉTODO." is the red version and counts as that screen's red note.
 
 ### Glitch Wordmark
 "THE ENGLISH CODE" in Figtree 900 italic, paper with a 2px Signal Red and Glitch Cyan offset; a short stepped jolt on hover or focus (off under reduced motion). The footer repeats the name plain, without the glitch.
 
 ### Grainient Hero Field
-React Bits Grainient filling the hero: deep navy to navy to indigo to code blue to red at 118deg, slow drift, cursor stir, static CSS gradient fallback. The closing section reuses the same palette as a still CSS gradient with grain, not a second WebGL field.
+React Bits Grainient filling the hero: deep navy to navy to indigo to code blue to red at 118deg, slow drift, cursor stir, static CSS gradient fallback. Nowhere else on the page repeats it.
 
 ### CurvedLoop Band
-React Bits CurvedLoop: one wave-shaped Code Blue band (`#444dcc`) on deep navy carrying "Speak smart · Work global" in Bebas caps, paper text, Signal Red separators. A `padY` prop gives the wave vertical air, since the component's horizontal edge mask would otherwise clip the crests. It sits between FAQ and the closing section.
+React Bits CurvedLoop: one wave-shaped Code Blue band (`#444dcc`) on deep navy carrying "Speak smart · Work global" in Bebas caps, paper text, Signal Red separators. A `padY` prop gives the wave vertical air, since the component's horizontal edge mask would otherwise clip the crests. It sits at the bottom of the FAQ, on the seam with the footer: it is their mail sign-off, so it signs the page. The sign-off text appears nowhere else.
 
 ### WhatsApp FAB
-Round 3.5rem disc, icon only (`aria-label` "Escribinos por WhatsApp"): code-blue fill, paper glyph and 2px paper ring, Floating Disc shadow, flips to paper with a navy glyph on hover. Appears only after the hero leaves and hides over the closing section. The hero and closing ghost buttons carry the same "Escribinos por WhatsApp" copy.
+Round 3.5rem disc, icon only (`aria-label` "Escribinos por WhatsApp"): code-blue fill, paper glyph and 2px paper ring, Floating Disc shadow, flips to paper with a navy glyph on hover. Appears only after the hero leaves and hides over the Agenda section, where it would cover the calendar. The hero ghost button carries the same "Escribinos por WhatsApp" copy; Agenda has a quiet WhatsApp text link.
+
+### Rotating Word (Agenda)
+React Bits RotatingText under the Agenda headline: "Preparate para tu próxima" in display caps, then a Signal-red-deep bar (`#c9202d`, square corners, 0.2em side padding, 0.14em from the fixed text) whose width follows the word. Letters drop in from above with a small bounce, staggered from the centre of the word (`drop`, 0.03s), one word every 1.9s: entrevista, daily, reunión, demo, presentación, llamada, review, negociación (all feminine, to agree with "próxima"). This bar is the Agenda screen's one red note. Reduced motion shows the first word still.
+
+### Calendly Card (Agenda)
+The official Calendly inline embed (`CalendlyInline.astro`) in a white 16px card, lifted off the paper by a navy hairline and a soft navy shadow, so Calendly's white page joins it seamlessly on any plan. Until it loads, a still month skeleton (no shimmer); the script loads only near the viewport or on a click to #asesoria; height follows `calendly.page_height`; on failure, a red button to open Calendly directly. Details: CALENDLY.md.
 
 ### Chat Bubbles and Video Cards
 Testimonial messages are 16px bubbles alternating white (left) and pale blue (right) with a mono name. Video cards are 9:16 navy-gradient frames with the name in display caps and a centred play disc; the video loads only on click.

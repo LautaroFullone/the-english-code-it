@@ -1,0 +1,264 @@
+---
+/*
+ * Calendario de Calendly dentro de la página (inline embed oficial: widget.js + initInlineWidget).
+ * - El script de Calendly se baja recién cuando el calendario está cerca de la pantalla
+ *   o cuando alguien toca un botón que lleva a #asesoria: la página sigue rápida.
+ * - La altura se ajusta sola con el evento calendly.page_height (el formulario es más largo que el calendario).
+ * - Si el script no carga (bloqueador, sin conexión) aparece el enlace directo a Calendly.
+ * Configuración y pasos para ellas: CALENDLY.md en la raíz del proyecto.
+ */
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+	/** Muestra el panel de Calendly con nombre, duración y descripción del evento. */
+	detalles?: boolean;
+	class?: string;
+}
+
+const { detalles = false, class: className = '' } = Astro.props;
+
+const params = new URLSearchParams({
+	hide_gdpr_banner: '1',
+	// Colores del widget: Calendly los aplica solo si su plan lo permite; si no, los ignora y queda su estilo.
+	background_color: 'ffffff',
+	text_color: '13163d',
+	primary_color: 'c9202d',
+	// Para ver en Calendly qué reservas llegaron desde la web
+	utm_source: 'sitio-web',
+	utm_medium: 'landing'
+});
+if (!detalles) params.set('hide_event_type_details', '1');
+const src = `${site.calendly}?${params.toString()}`;
+---
+
+<div class:list={['cal', className]} data-calendly={src} data-estado="espera">
+	<div class="cal-frame" data-cal-frame></div>
+
+	<div class="cal-espera" aria-hidden="true">
+		<span class="cal-mes"></span>
+		<span class="cal-grilla">{Array.from({ length: 35 }, () => <i />)}</span>
+	</div>
+
+	<div class="cal-error" role="status">
+		<p class="text-lg font-semibold text-navy-deep">No pudimos mostrar el calendario acá.</p>
+		<p class="mt-2 text-navy">Puede ser un bloqueador de anuncios. Abrilo directo en Calendly:</p>
+		<a href={site.calendly} target="_blank" rel="noopener" class="btn btn-primary mt-6">
+			Elegí tu horario en Calendly
+			<Icon name="arrowUpRight" class="icon btn-arrow" strokeWidth={2.25} />
+		</a>
+	</div>
+
+	<noscript>
+		<div class="cal-error" style="display:grid">
+			<a href={site.calendly} target="_blank" rel="noopener" class="btn btn-primary">Elegí tu horario en Calendly</a>
+		</div>
+	</noscript>
+</div>
+
+<style>
+	.cal {
+		position: relative;
+		overflow: hidden;
+		/* Mobile: de borde a borde de la pantalla, sin esquinas */
+		border-radius: 0;
+		background: #ffffff;
+		/* Sobre papel: sombra suave tintada de marino y un filo, para que el blanco se despegue */
+		box-shadow:
+			0 0 0 1px rgb(27 33 99 / 0.08),
+			0 16px 36px -16px rgb(19 22 61 / 0.35);
+		/* En una grilla no se estira a la altura de la columna vecina */
+		align-self: start;
+		min-width: 0;
+		transition: height 0.45s var(--ease-out-expo);
+	}
+	@media (min-width: 768px) {
+		.cal {
+			border-radius: 1rem;
+		}
+	}
+	.cal-frame {
+		/* Mobile: la tarjeta va de borde a borde, el calendario respira 0.75rem a cada lado */
+		padding-inline: 0.75rem;
+		box-sizing: border-box;
+		/* Alto inicial del paso "elegí día"; después lo ajusta calendly.page_height */
+		height: 44rem;
+		transition: height 0.45s var(--ease-out-expo);
+	}
+	@media (min-width: 768px) {
+		.cal-frame {
+			padding-inline: 0;
+		}
+	}
+	.cal-frame :global(.calendly-inline-widget),
+	.cal-frame :global(iframe) {
+		width: 100%;
+		height: 100%;
+		min-width: 320px;
+		border: 0;
+		display: block;
+	}
+
+	/* Mientras carga: la forma de un mes, quieta (sin shimmer) */
+	.cal-espera {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.75rem;
+		padding: 4.5rem 1.5rem;
+		transition: opacity 0.4s var(--ease-out-expo);
+	}
+	.cal-mes {
+		width: 9rem;
+		height: 0.9rem;
+		border-radius: 999px;
+		background: var(--color-paper-shade);
+	}
+	.cal-grilla {
+		display: grid;
+		grid-template-columns: repeat(7, 2.25rem);
+		gap: 0.6rem;
+	}
+	.cal-grilla i {
+		aspect-ratio: 1;
+		border-radius: 999px;
+		background: var(--color-paper);
+	}
+	.cal-grilla i:nth-child(n + 9):nth-child(-n + 26):not(:nth-child(7n)):not(:nth-child(7n + 1)) {
+		background: rgb(68 77 204 / 0.12);
+	}
+	.cal[data-estado='listo'] .cal-espera,
+	.cal[data-estado='error'] .cal-espera {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.cal-error {
+		position: absolute;
+		inset: 0;
+		display: none;
+		place-content: center;
+		justify-items: center;
+		padding: 2rem;
+		text-align: center;
+		background: #ffffff;
+	}
+	.cal[data-estado='error'] .cal-error {
+		display: grid;
+	}
+	.cal-error :global(.btn-primary) {
+		color: #ffffff;
+	}
+	.cal-error :global(.btn-primary:hover) {
+		background: var(--color-navy-deep);
+		color: var(--color-paper);
+	}
+
+	@media (max-width: 30rem) {
+		.cal-grilla {
+			grid-template-columns: repeat(7, 1.75rem);
+			gap: 0.5rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cal,
+		.cal-frame,
+		.cal-espera {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	type Calendly = { initInlineWidget: (o: { url: string; parentElement: HTMLElement }) => void };
+	const w = window as unknown as { Calendly?: Calendly };
+	const SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
+	let cargando: Promise<Calendly> | null = null;
+
+	function cargarScript(): Promise<Calendly> {
+		if (w.Calendly) return Promise.resolve(w.Calendly);
+		if (cargando) return cargando;
+		cargando = new Promise((ok, mal) => {
+			const s = document.createElement('script');
+			s.src = SCRIPT;
+			s.async = true;
+			s.onload = () => (w.Calendly ? ok(w.Calendly) : mal(new Error('Calendly no quedó disponible')));
+			s.onerror = () => mal(new Error('No cargó widget.js'));
+			document.head.appendChild(s);
+		});
+		cargando.catch(() => (cargando = null));
+		return cargando;
+	}
+
+	const cajas = Array.from(document.querySelectorAll<HTMLElement>('[data-calendly]'));
+
+	function montar(caja: HTMLElement) {
+		if (caja.dataset.estado !== 'espera') return;
+		// Las versiones ocultas del selector no se montan
+		if (!caja.offsetParent) return;
+		caja.dataset.estado = 'cargando';
+		const frame = caja.querySelector<HTMLElement>('[data-cal-frame]')!;
+		const plazo = window.setTimeout(() => (caja.dataset.estado = 'error'), 12000);
+		cargarScript()
+			.then((cal) => {
+				// Sin resize: true: el ajuste propio de Calendly encoge el recuadro a ~28px mientras carga.
+				// La altura la maneja el listener de calendly.page_height (abajo), que ignora alturas chicas.
+				cal.initInlineWidget({ url: caja.dataset.calendly!, parentElement: frame });
+				const iframe = frame.querySelector('iframe');
+				const listo = () => {
+					window.clearTimeout(plazo);
+					caja.dataset.estado = 'listo';
+				};
+				if (iframe) iframe.addEventListener('load', listo, { once: true });
+				else listo();
+			})
+			.catch(() => {
+				window.clearTimeout(plazo);
+				caja.dataset.estado = 'error';
+			});
+	}
+
+	if (cajas.length) {
+		const io = new IntersectionObserver(
+			(entradas) => entradas.forEach((e) => e.isIntersecting && montar(e.target as HTMLElement)),
+			{ rootMargin: '900px 0px' }
+		);
+		cajas.forEach((c) => io.observe(c));
+
+		// Quien toca "Agendá" arriba no espera: el calendario empieza a cargar mientras baja
+		document.addEventListener('click', (e) => {
+			const a = (e.target as Element).closest?.('a[href="#asesoria"]');
+			if (a) cajas.forEach(montar);
+		});
+
+		// Al cambiar de versión en el selector, montar la que quedó visible
+		document.addEventListener('vsw:change', () => requestAnimationFrame(() => cajas.forEach((c) => {
+			const r = c.getBoundingClientRect();
+			if (r.top < innerHeight + 900 && r.bottom > -900) montar(c);
+		})));
+
+		// Mensajes del iframe: altura de cada paso y reserva confirmada
+		window.addEventListener('message', (e) => {
+			if (e.origin !== 'https://calendly.com' || typeof e.data?.event !== 'string') return;
+			const caja = cajas.find((c) => c.querySelector('iframe')?.contentWindow === e.source);
+			if (!caja) return;
+			if (e.data.event === 'calendly.page_height') {
+				const alto = parseInt(e.data.payload?.height, 10);
+				if (alto > 300) {
+					// El iframe va siempre entero (si se achica, Calendly muestra scroll interno).
+					// En el paso "elegí día" deja ~130px vacíos abajo y ~40 arriba: se recorta el sobrante de la
+					// TARJETA, no del iframe, para que el calendario quede centrado. Horarios y formulario van enteros.
+					const recorte = alto < 700 ? 80 : 0;
+					caja.querySelector<HTMLElement>('[data-cal-frame]')!.style.height = `${alto}px`;
+					caja.style.height = `${alto - recorte}px`;
+				}
+			}
+			if (e.data.event === 'calendly.event_scheduled') {
+				caja.dataset.reservado = '';
+				document.dispatchEvent(new CustomEvent('tec:asesoria-agendada', { detail: e.data.payload }));
+			}
+		});
+	}
+</script>

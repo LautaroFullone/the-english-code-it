@@ -30,13 +30,15 @@ export function StarCta({
 	sparkle?: boolean;
 	hover?: StarBorderHover;
 }) {
+	// Los enlaces internos (#asesoria) bajan al calendario; solo los externos abren otra pestaña
+	const externo = /^https?:/.test(href);
 	return (
 		<>
 			<StarBorder
 				as="a"
 				href={href}
-				target="_blank"
-				rel="noopener"
+				target={externo ? '_blank' : undefined}
+				rel={externo ? 'noopener' : undefined}
 				radius={12}
 				duration={duration}
 				direction={direction}

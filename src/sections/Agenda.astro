@@ -1,0 +1,61 @@
+---
+import CalendlyInline from '../components/CalendlyInline.astro';
+import RotatingText from '../components/RotatingText';
+import Titulo from './agenda/Titulo.astro';
+
+// Situaciones en inglés de su día a día (todas femeninas, para concordar con "tu próxima").
+const palabras = ['entrevista', 'daily', 'reunión', 'demo', 'presentación', 'llamada', 'review', 'negociación'];
+---
+
+<!--
+	El calendario integrado, sobre papel como las secciones de lectura. Desktop: dos columnas (texto | calendario).
+	Mobile: una columna y el calendario a todo el ancho de la pantalla.
+-->
+<section id="asesoria" class="paper py-24 md:py-36" aria-label="Agendá tu asesoría">
+	<div class="wrap grid gap-10 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-center lg:gap-24">
+		<div>
+			<Titulo />
+			<p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-navy">
+				Agendá una asesoría gratuita de 30 a 40 minutos. Vemos tu caso y te contamos cómo funciona el programa.
+			</p>
+			<p class="rot-linea display mt-8">
+				<span>Preparate para tu próxima</span>
+				<RotatingText
+					client:visible
+					texts={palabras}
+					highlight
+					highlightColor="#c9202d"
+					effect="drop"
+					staggerFrom="center"
+					staggerDuration={0.03}
+					rotationInterval={1900}
+					mainClassName="rot"
+				/>
+			</p>
+		</div>
+
+		<div class="min-w-0">
+			<CalendlyInline />
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Línea con la palabra que rota: tamaño de subtítulo. El texto fijo y la barra van casi pegados */
+	.rot-linea {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.2em 0.14em;
+		font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+		color: var(--color-navy-deep);
+	}
+
+	/* La barra tiene las esquinas rectas de sus piezas y menos aire interno que el componente por defecto */
+	:global(span.rot) {
+		border-radius: 0;
+		padding-inline: 0.2em;
+		padding-top: 0.08em;
+		padding-bottom: 0;
+	}
+</style>

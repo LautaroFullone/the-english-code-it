@@ -1,5 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
+import Cinta from './Cinta.astro';
+import { site } from '../data/site';
 
 const preguntas = [
 	{
@@ -25,8 +27,8 @@ const preguntas = [
 ];
 ---
 
-<section class="bg-navy-deep pb-12 pt-24 md:pb-16 md:pt-36" aria-labelledby="faq-title">
-	<div class="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+<section id="preguntas" class="faq-sec" aria-labelledby="faq-title">
+	<div class="wrap grid gap-12 pt-24 md:pt-36 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
 		<h2 id="faq-title" class="display text-[clamp(3rem,5.6vw,5rem)]">Preguntas frecuentes</h2>
 
 		<div class="faq">
@@ -43,6 +45,48 @@ const preguntas = [
 					</details>
 				))
 			}
+			<p class="mt-8 text-lg text-pale">
+				¿Te quedó otra duda?{' '}
+				<a href={site.whatsapp} target="_blank" rel="noopener" class="wa-link">
+					<Icon name="whatsapp" class="icon h-4 w-4" />Escribinos por WhatsApp
+				</a>
+			</p>
 		</div>
 	</div>
+
+	<!-- La firma de sus mails, en la costura con el footer: el azul baja hasta el negro del footer -->
+	<div class="faq-cinta">
+		<Cinta />
+	</div>
 </section>
+
+<style>
+	.faq-sec {
+		background:
+			var(--night-grain),
+			linear-gradient(to bottom, var(--color-navy) 0%, var(--color-navy) 38%, var(--color-ink) 94%);
+		background-color: var(--color-ink);
+	}
+	.faq-cinta {
+		margin-top: 4rem;
+	}
+	@media (min-width: 768px) {
+		.faq-cinta {
+			margin-top: 6rem;
+		}
+	}
+	.wa-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: 700;
+		color: var(--color-paper);
+		text-decoration: underline;
+		text-decoration-color: rgb(242 244 245 / 0.4);
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color 0.2s var(--ease-out-expo);
+	}
+	.wa-link:hover {
+		text-decoration-color: var(--color-paper);
+	}
+</style>
