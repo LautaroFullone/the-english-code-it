@@ -29,18 +29,18 @@
       "hand": { "displayName": "Hand", "purpose": "Caveat aside, at most twice per page." }
     },
     "shadows": [
-      { "name": "lifted-cta", "value": "0 10px 28px -10px rgb(11 12 30 / 0.7)", "purpose": "Hero primary button over the gradient." },
-      { "name": "floating-disc", "value": "0 12px 30px -10px rgb(11 12 30 / 0.65)", "purpose": "WhatsApp FAB; the testimonial play disc uses 0.8 alpha." },
+      { "name": "lifted-cta", "value": "inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(11 12 30 / 0.22), 0 10px 24px -10px rgb(11 12 30 / 0.75)", "purpose": "Hero primary button: light top edge, dark bottom edge; rises 2px on hover." },
+      { "name": "glass-lift", "value": "inset 0 1px 0 rgb(255 255 255 / 0.24), 0 10px 24px -12px rgb(11 12 30 / 0.7)", "purpose": "Hero WhatsApp glass button and the FAB face." },
+      { "name": "floating-disc", "value": "0 12px 30px -10px rgb(11 12 30 / 0.65)", "purpose": "The testimonial play disc (0.8 alpha)." },
       { "name": "pinned-print", "value": "0 18px 40px -14px rgb(11 12 30 / 0.7)", "purpose": "The rotated polaroid." },
-      { "name": "bubble", "value": "0 6px 18px -10px rgb(19 22 61 / 0.35)", "purpose": "Chat bubbles on paper." },
-      { "name": "word-lift", "value": "0 0.12em 0.4em rgb(11 12 30 / 0.35)", "purpose": "The red hero word block." }
+      { "name": "bubble", "value": "0 6px 18px -10px rgb(19 22 61 / 0.35)", "purpose": "Chat bubbles on paper." }
     ],
     "motion": [
       { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Every transition and entrance in the system." },
       { "name": "button-state", "value": "0.25s ease-out-expo", "purpose": "Button colour, border and press transitions." },
       { "name": "headline-land", "value": "0.9s ease-out-expo, 70ms stagger per word", "purpose": "Hero words land once from below with a clip reveal; the red block stamps in at 720ms." },
       { "name": "wordmark-jolt", "value": "0.42s steps(2, end)", "purpose": "Glitch jolt on the navbar wordmark, hover and focus only." },
-      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disables headline landing, wordmark jolt, smooth scroll and FAB transitions; Grainient pauses; the Método journey line shows already complete." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Disables headline landing, wordmark jolt, smooth scroll, button and FAB transitions; Grainient pauses; the Método journey line shows already complete." },
       { "name": "journey-line", "value": "cubic-bezier(0.76, 0, 0.24, 1), about 6.9ms per px (1.4 to 2.6s per segment), 0.9s initial wait", "purpose": "Método track colours once from node to node and to the right edge, slowing into each node; nodes ring once in #8a91ff." }
     ],
     "breakpoints": [
@@ -56,15 +56,15 @@
       "refersTo": "button-primary",
       "description": "Action Red booking CTA with trailing arrow; one per action row.",
       "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Agendá tu asesoría gratis <svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0 1.6rem; border-radius: 0.75rem; font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); font-weight: 700; font-size: 1.125rem; line-height: 1.1; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.25s cubic-bezier(0.16,1,0.3,1), transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: translateY(1px) scale(0.99); } .ds-btn:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-btn-primary { background: var(--color-red-deep, #c9202d); color: #fff; box-shadow: 0 10px 28px -10px rgb(11 12 30 / 0.7); } .ds-btn-primary:hover { background: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); } .ds-arrow { width: 1.2em; height: 1.2em; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover .ds-arrow { transform: translateX(4px); }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0 1.6rem; border-radius: 0.75rem; font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); font-weight: 700; font-size: 1.125rem; line-height: 1.1; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.25s cubic-bezier(0.16,1,0.3,1), transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: translateY(1px) scale(0.99); } .ds-btn:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-btn-primary { background: linear-gradient(180deg, #d62a38, var(--color-red-deep, #c9202d)); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(11 12 30 / 0.22), 0 10px 24px -10px rgb(11 12 30 / 0.75); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 -1px 0 rgb(11 12 30 / 0.22), 0 16px 28px -12px rgb(11 12 30 / 0.8); } .ds-arrow { width: 1.2em; height: 1.2em; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover .ds-arrow { transform: translateX(4px); }"
     },
     {
-      "name": "Ghost Button",
+      "name": "Glass Button",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Outlined secondary on navy grounds, for the WhatsApp action.",
-      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Escribinos por WhatsApp</a>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0 1.6rem; border-radius: 0.75rem; border: 1.5px solid rgb(242 244 245 / 0.55); color: var(--color-paper, #f2f4f5); background: transparent; font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); font-weight: 700; font-size: 1.125rem; text-decoration: none; transition: background-color 0.25s cubic-bezier(0.16,1,0.3,1), color 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { background: var(--color-paper, #f2f4f5); border-color: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-btn-ghost:active { transform: translateY(1px) scale(0.99); }"
+      "refersTo": "button-glass",
+      "description": "Frosted secondary on the hero gradient, for the WhatsApp action; never turns red.",
+      "html": "<a class=\"ds-btn-glass\" href=\"#\">Escribinos por WhatsApp</a>",
+      "css": ".ds-btn-glass { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.5rem; padding: 0 1.6rem; border-radius: 0.75rem; background: rgb(19 22 61 / 0.45); border: 1px solid rgb(255 255 255 / 0.3); color: var(--color-paper, #f2f4f5); font-family: var(--font-sans, 'Figtree Variable', system-ui, sans-serif); font-weight: 700; font-size: 1.125rem; text-decoration: none; backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 10px 24px -12px rgb(11 12 30 / 0.7); transition: background-color 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-glass:hover { background: rgb(255 255 255 / 0.18); border-color: rgb(255 255 255 / 0.5); } .ds-btn-glass:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; } .ds-btn-glass:active { transform: translateY(1px) scale(0.99); }"
     },
     {
       "name": "Ghost Dark Button",
@@ -110,9 +110,10 @@
       "name": "WhatsApp FAB",
       "kind": "button",
       "refersTo": "whatsapp-fab",
-      "description": "Round icon-only disc: Code Blue fill, paper glyph and ring; flips to paper on hover.",
-      "html": "<a class=\"ds-fab\" href=\"#\" aria-label=\"Escribinos por WhatsApp\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg></a>",
-      "css": ".ds-fab { display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: var(--color-code, #444dcc); color: var(--color-paper, #f2f4f5); border: 2px solid var(--color-paper, #f2f4f5); box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65); transition: background-color 0.2s, color 0.2s; } .ds-fab svg { width: 1.6rem; height: 1.6rem; } .ds-fab:hover { background: var(--color-paper, #f2f4f5); color: var(--color-navy-deep, #13163d); } .ds-fab:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; }"
+      "description": "Glass plate, icon only: a tinted glass plate tilted behind a frosted face; plate swings and a label slides in on hover.",
+      "html": "<a class=\"ds-fab\" href=\"#\" aria-label=\"Escribinos por WhatsApp\"><span class=\"ds-fab-plate\"></span><span class=\"ds-fab-face\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg></span></a>",
+      "css": ".ds-fab { position: relative; display: inline-block; width: 3rem; height: 3rem; border-radius: 0.875rem; color: var(--color-pale, #d3d8ea); } .ds-fab-plate, .ds-fab-face { position: absolute; inset: 0; border-radius: inherit; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); } .ds-fab-plate { background: linear-gradient(145deg, rgb(179 184 204 / 0.32), rgb(68 77 204 / 0.18)); border: 1px solid rgb(211 216 234 / 0.28); backdrop-filter: blur(8px); transform: rotate(-16deg) translate(-2px, 2px); } .ds-fab-face { display: grid; place-items: center; background: rgb(19 22 61 / 0.62); border: 1px solid rgb(255 255 255 / 0.28); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 8px 20px -10px rgb(11 12 30 / 0.7); } .ds-fab svg { width: 1.375rem; height: 1.375rem; } .ds-fab:hover .ds-fab-plate { transform: rotate(-26deg) translate(-4px, 2px); } .ds-fab:hover .ds-fab-face { transform: translate(2px, -2px); color: var(--color-paper, #f2f4f5); } .ds-fab:focus-visible { outline: 2px solid var(--color-pale, #d3d8ea); outline-offset: 3px; }"
+    
     },
     {
       "name": "Chat Bubble",
@@ -134,7 +135,7 @@
       "Hairline-ruled lists instead of boxed cards for most sequences."
     ],
     "rules": [
-      { "name": "The One Red Note Rule", "body": "Red appears as one note per screen: the action, or the pivot word. When a red primary CTA is on screen it wins, and no other red competes in that section. The hero is the one authored pair: the pinned red \"MÉTODO.\" block and the red CTA it leads to. Secondary actions (header CTA, FAB) stay paper and turn red only on hover.", "section": "colors" },
+      { "name": "The One Red Note Rule", "body": "Red appears as one note per screen: the action, or the pivot word. When a red primary CTA is on screen it wins, and no other red competes in that section. The hero is the one authored pair: the pinned red \"MÉTODO.\" block and the red CTA it leads to. Secondary actions stay quiet: the header CTA is paper and turns red only on hover, and the WhatsApp actions (hero button, FAB) are glass and never red.", "section": "colors" },
       { "name": "The Cold Paper Rule", "body": "Paper sections are cool grey-white (paper) with navy-tinted grain. Never cream, never warm off-white.", "section": "colors" },
       { "name": "The Two Hands Rule", "body": "Caveat appears at most twice per page. Today: \"skill profesional.\" closing the method headline, and the polaroid caption \"De chicas, juntas.\" A third use means one of the others goes.", "section": "typography" },
       { "name": "The Mono Is Meta Rule", "body": "JetBrains Mono is only for times, numbers, meta and short labels (09:30, 01, \"1:1 · 60 min · Meet\", the sign-off). Never for sentences or prose.", "section": "typography" },

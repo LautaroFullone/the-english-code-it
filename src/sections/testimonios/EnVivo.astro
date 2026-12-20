@@ -1,0 +1,162 @@
+---
+import { mensajes } from '../../data/testimonios';
+import ItemChat from './ItemChat.astro';
+
+interface Props {
+	/**
+	 * Alumnos que ya están en pantalla desde el primer render (sin animar), en el orden en que se leen.
+	 * Así la ventana nunca arranca vacía; el chat sigue con los demás a partir de ahí.
+	 */
+	semilla?: string[];
+}
+const { semilla = [] } = Astro.props;
+// Un <li> por mensaje: el primero de cada alumno lleva la cabecera (avatar + nombre).
+const items = mensajes.flatMap((m) => m.textos.map((_, i) => ({ m, i })));
+const sembrados = items.filter(({ m }) => semilla.includes(m.id));
+---
+
+<div class="envivo" data-envivo data-semilla={semilla.join(',')}>
+	<!-- Versión estática: la que leen los lectores de pantalla y quien prefiere menos movimiento -->
+	<ul class="static" data-static>
+		{items.map(({ m, i }) => <ItemChat m={m} i={i} />)}
+	</ul>
+
+	<!-- Versión en vivo: alto fijo desde el primer render. La llena el script. -->
+	<div class="live" data-live aria-hidden="true">
+		<div class="track" data-track>
+			{sembrados.map(({ m, i }) => <ItemChat m={m} i={i} />)}
+		</div>
+	</div>
+</div>
+
+<style is:global>
+	.envivo {
+		max-width: 36rem;
+		margin-inline: auto;
+	}
+	.envivo .live {
+		display: none;
+	}
+	.tc-item {
+		margin-top: 0.2rem;
+		list-style: none;
+	}
+	.tc-item[data-primero] {
+		margin-top: 1.1rem;
+	}
+	.tc-item[data-primero] .tc-cabecera {
+		margin-bottom: 0.4rem;
+	}
+	.tc-item .tc-burbuja {
+		width: fit-content;
+		max-width: 94%;
+	}
+	.tc-item:not([data-primero]) .tc-burbuja {
+		border-top-left-radius: 0.35rem;
+	}
+	.tc-item:has(+ .tc-item:not([data-primero])) .tc-burbuja {
+		border-bottom-left-radius: 0.35rem;
+	}
+	/* Con movimiento permitido: ventana de alto fijo, sin saltos de layout al cargar */
+	@media (prefers-reduced-motion: no-preference) {
+		.envivo .static {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.envivo .live {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			height: 28rem;
+			overflow: hidden;
+			/* Sin esto el navegador "ancla" un mensaje que sube y compensa moviendo la página entera */
+			overflow-anchor: none;
+			-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+			mask-image: linear-gradient(to bottom, transparent 0, #000 24%);
+		}
+	}
+</style>
+<noscript>
+	<style>
+		.envivo .static { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; overflow: visible !important; }
+		.envivo .live { display: none !important; }
+	</style>
+</noscript>
+
+<script>
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.querySelectorAll<HTMLElement>('[data-envivo]').forEach((root) => {
+		if (reduce) return;
+		const items = [...root.querySelectorAll<HTMLElement>('[data-static] [data-item]')];
+		const live = root.querySelector<HTMLElement>('[data-live]')!;
+		const track = root.querySelector<HTMLElement>('[data-track]')!;
+		const semilla = (root.dataset.semilla ?? '').split(',').filter(Boolean);
+
+		let visible = false;
+		new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.25 }).observe(root);
+		const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+		// Espera `ms` solo mientras la sección se ve y la pestaña está activa.
+		const wait = async (ms: number) => {
+			for (let t = 0; t < ms; t += 100) {
+				await sleep(100);
+				if (!visible || document.hidden) t -= 100;
+			}
+		};
+
+		// Cambia el DOM y anima el empuje hacia arriba de lo que ya estaba.
+		const push = (cambio: () => void) => {
+			const antes = track.offsetHeight;
+			cambio();
+			const delta = track.offsetHeight - antes;
+			if (delta > 0) track.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+			const tope = live.getBoundingClientRect().top - 40;
+			while (track.firstElementChild && track.firstElementChild.getBoundingClientRect().bottom < tope) track.firstElementChild.remove();
+		};
+
+		const escribiendo = (src: HTMLElement) => {
+			const li = document.createElement('li');
+			li.className = 'tc-item';
+			if (src.hasAttribute('data-primero')) li.setAttribute('data-primero', '');
+			const cab = src.querySelector('.tc-cabecera');
+			if (cab) li.appendChild(cab.cloneNode(true));
+			const p = document.createElement('p');
+			p.className = 'tc-burbuja';
+			p.style.padding = '0.8rem 0.95rem';
+			p.innerHTML = '<span class="tc-typing" style="position:static;display:flex;padding:0;box-shadow:none;background:none"><i></i><i></i><i></i></span>';
+			li.appendChild(p);
+			return li;
+		};
+
+		(async () => {
+			while (!visible) await sleep(150);
+			// Sigue desde el mensaje que viene después del último sembrado
+			let n = semilla.length ? (items.map((it) => it.dataset.id).lastIndexOf(semilla[semilla.length - 1]) + 1) % items.length : 0;
+			let primera = true;
+			await wait(500);
+			for (; ; n = (n + 1) % items.length) {
+				const src = items[n];
+				const largo = src.textContent?.length ?? 0;
+				if (!primera && n === 0 && track.childElementCount) await wait(2000);
+				primera = false;
+				const li = escribiendo(src);
+				push(() => track.appendChild(li));
+				await wait(600 + Math.min(500, largo * 3));
+				const real = src.cloneNode(true) as HTMLElement;
+				const burbuja = real.querySelector<HTMLElement>('.tc-burbuja')!;
+				const t = burbuja.querySelector<SVGElement>('.tc-tick');
+				if (t) t.style.color = 'rgb(27 33 99 / 0.3)';
+				push(() => li.replaceWith(real));
+				burbuja.animate([{ opacity: 0, transform: 'scale(0.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+				await wait(500);
+				if (t) {
+					t.style.transition = 'color 0.4s';
+					t.style.color = '';
+				}
+				await wait(300 + Math.min(1700, largo * 7));
+			}
+		})();
+	});
+</script>

@@ -1,0 +1,32 @@
+---
+import VideoTestimonio from '../../components/VideoTestimonio.astro';
+
+interface Props {
+	videos: { nombre: string; rol: string; src?: string; poster?: ImageMetadata; duracion?: string }[];
+	caratula?: 'a' | 'b' | 'c';
+}
+const { videos, caratula = 'a' } = Astro.props;
+---
+
+<!-- Mobile: cada tarjeta ocupa todo el ancho y tapa a la anterior al bajar. md+: columnas centradas. -->
+<div class="grid gap-6 md:mx-auto md:max-w-[52rem] md:grid-cols-2 md:gap-8">
+	{
+		videos.map((v, i) => (
+			<div class="pila" style={`--i:${i}`}>
+				<VideoTestimonio {...v} caratula={caratula} />
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.pila :global(.frame) {
+		box-shadow: 0 18px 40px -14px rgb(11 12 30 / 0.7);
+	}
+	@media (max-width: 767px) {
+		.pila {
+			position: sticky;
+			top: calc(5rem + var(--i) * 1rem);
+		}
+	}
+</style>

@@ -1,0 +1,180 @@
+---
+import Icon from '../../components/Icon.astro';
+import { retardos, type Mensaje } from '../../data/testimonios';
+
+interface Props {
+	m: Mensaje;
+	/** Alinea el grupo a la derecha (mensajes "propios" de WhatsApp). */
+	der?: boolean;
+}
+const { m, der = false } = Astro.props;
+const demoras = retardos(m);
+const tonos: Record<string, string> = { valentina: 'navy', eze: 'code', nico: 'indigo', tici: 'navy-deep', calvin: 'navy', ezequiel: 'bar' };
+---
+
+<div class:list={['tc-grupo', der && 'tc-der']} data-grupo>
+	<div class="tc-cabecera">
+		<span class="tc-avatar display" style={`background:var(--color-${tonos[m.id] ?? 'navy'})`} aria-hidden="true">{m.nombre[0]}</span>
+		<span class="tc-nombre">{m.nombre}</span>
+	</div>
+	<div class="tc-cuerpo">
+		<span class="tc-typing" aria-hidden="true"><i></i><i></i><i></i></span>
+		{
+			m.textos.map((t, i) => (
+				<p class="tc-burbuja" style={`--d:${demoras[i]}ms`}>
+					{t}
+					{i === m.textos.length - 1 && (
+						<span class="tc-meta font-mono">
+							{m.hora}
+							<Icon name="checkCheck" class="icon tc-tick" strokeWidth={2.25} />
+						</span>
+					)}
+				</p>
+			))
+		}
+	</div>
+</div>
+
+<style is:global>
+	.tc-grupo {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		align-items: flex-start;
+	}
+	.tc-der {
+		align-items: flex-end;
+	}
+	.tc-cabecera {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+	.tc-der .tc-cabecera {
+		flex-direction: row-reverse;
+	}
+	.tc-avatar {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 9999px;
+		color: var(--color-paper);
+		font-size: 1.15rem;
+	}
+	.tc-nombre {
+		font-weight: 600;
+		color: var(--color-navy-deep);
+	}
+	.tc-cuerpo {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		align-items: flex-start;
+		max-width: min(32rem, 94%);
+	}
+	.tc-der .tc-cuerpo {
+		align-items: flex-end;
+	}
+	.tc-burbuja {
+		background: #fff;
+		color: var(--color-navy-deep);
+		border-radius: 1rem;
+		border-top-left-radius: 0.3rem;
+		padding: 0.6rem 0.9rem 0.4rem;
+		font-size: 1.0625rem;
+		line-height: 1.38;
+		box-shadow: 0 6px 18px -12px rgb(19 22 61 / 0.4);
+		transform-origin: top left;
+	}
+	.tc-der .tc-burbuja {
+		background: var(--color-pale);
+		border-top-left-radius: 1rem;
+		border-top-right-radius: 0.3rem;
+		transform-origin: top right;
+	}
+	/* Hora y vistos flotan al final del texto, como en WhatsApp: no suman una fila */
+	.tc-burbuja::after {
+		content: '';
+		display: table;
+		clear: both;
+	}
+	.tc-meta {
+		display: inline-flex;
+		float: right;
+		align-items: center;
+		gap: 0.25rem;
+		margin: 0.7rem 0 -0.2rem 0.75rem;
+		font-size: 0.6875rem;
+		color: rgb(27 33 99 / 0.72);
+	}
+	/* Mensajes seguidos de la misma persona: esquinas juntas, solo el primero lleva cola */
+	.tc-burbuja:not(:first-of-type) {
+		border-top-left-radius: 0.35rem;
+	}
+	.tc-burbuja:not(:last-of-type) {
+		border-bottom-left-radius: 0.35rem;
+	}
+	.tc-der .tc-burbuja:not(:first-of-type) {
+		border-top-left-radius: 1rem;
+		border-top-right-radius: 0.35rem;
+	}
+	.tc-der .tc-burbuja:not(:last-of-type) {
+		border-bottom-left-radius: 1rem;
+		border-bottom-right-radius: 0.35rem;
+	}
+	.tc-tick {
+		width: 0.875rem;
+		height: 0.875rem;
+		color: var(--color-code);
+	}
+	.tc-typing {
+		display: none;
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 0;
+		gap: 0.28rem;
+		align-items: center;
+		padding: 0.85rem 0.95rem;
+		background: #fff;
+		border-radius: 1rem;
+		border-top-left-radius: 0.3rem;
+		box-shadow: 0 6px 18px -12px rgb(19 22 61 / 0.4);
+	}
+	.tc-der .tc-typing {
+		left: auto;
+		right: 0;
+		background: var(--color-pale);
+		border-top-left-radius: 1rem;
+		border-top-right-radius: 0.3rem;
+	}
+	.tc-typing i {
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 9999px;
+		background: var(--color-navy);
+		opacity: 0.45;
+		animation: tc-dots 1s ease-in-out infinite;
+	}
+	.tc-typing i:nth-child(2) { animation-delay: 0.15s; }
+	.tc-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+	@keyframes tc-dots {
+		0%, 70%, 100% { transform: translateY(0); opacity: 0.4; }
+		35% { transform: translateY(-0.25rem); opacity: 1; }
+	}
+	@keyframes tc-pop {
+		from { opacity: 0; transform: translateY(0.6rem) scale(0.94); }
+		to { opacity: 1; transform: none; }
+	}
+	@keyframes tc-leido {
+		from { color: rgb(27 33 99 / 0.3); }
+		to { color: var(--color-code); }
+	}
+	@keyframes tc-typing-out {
+		0%, 82% { opacity: 1; transform: none; }
+		100% { opacity: 0; transform: scale(0.9); visibility: hidden; }
+	}
+</style>

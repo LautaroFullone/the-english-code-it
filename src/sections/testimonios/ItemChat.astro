@@ -1,0 +1,34 @@
+---
+import Icon from '../../components/Icon.astro';
+import type { Mensaje } from '../../data/testimonios';
+
+interface Props {
+	m: Mensaje;
+	i: number;
+}
+const { m, i } = Astro.props;
+const primero = i === 0;
+const ultimo = i === m.textos.length - 1;
+---
+
+<li class="tc-item" data-item data-id={m.id} data-primero={primero ? '' : undefined}>
+	{
+		primero && (
+			<div class="tc-cabecera">
+				<span class="tc-avatar display" style="background:var(--color-navy)" aria-hidden="true">{m.nombre[0]}</span>
+				<span class="tc-nombre">{m.nombre}</span>
+			</div>
+		)
+	}
+	<p class="tc-burbuja">
+		{m.textos[i]}
+		{
+			ultimo && (
+				<span class="tc-meta font-mono">
+					{m.hora}
+					<Icon name="checkCheck" class="icon tc-tick" strokeWidth={2.25} />
+				</span>
+			)
+		}
+	</p>
+</li>

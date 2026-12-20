@@ -11,7 +11,7 @@ export const pilares = [
 export const modulos = [
 	{ nombre: 'Speaking bajo presión', texto: 'Responder cuando no hay tiempo para traducir.' },
 	{ nombre: 'Professional storytelling', texto: 'Contar tu experiencia con una historia clara.' },
-	{ nombre: 'Meetings and real interactions', texto: 'Dailies, reviews y stakeholders, como pasan de verdad.' },
+	{ nombre: 'Meetings and real interactions', texto: 'Dailies, reviews y reuniones con stakeholders, tal como se dan realmente.' },
 	{ nombre: 'Global communication', texto: 'Trabajar con equipos internacionales con confianza.' }
 ];
 

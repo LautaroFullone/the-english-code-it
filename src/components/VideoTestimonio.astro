@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -6,69 +7,191 @@ interface Props {
 	rol: string;
 	/** MP4 en /public/videos. Sin src, la tarjeta queda como placeholder. */
 	src?: string;
-	poster?: string;
+	/** Cuadro del video (9:16). Se optimiza a webp y se usa como portada y como `poster`. */
+	poster?: ImageMetadata;
+	/** Duración para mostrar en la portada, por ejemplo "1:27". */
+	duracion?: string;
+	/**
+	 * Carátula (se prueban tres):
+	 * a = el cuadro del video tal cual; al pausar no vuelve nada.
+	 * b = carátula simple azul que tapa todo el video: nombre, rol y play. Vuelve al pausar.
+	 * c = el cuadro del video con sombreado inferior y el nombre abajo. Al pausar vuelve sobre el cuadro en curso.
+	 */
+	caratula?: 'a' | 'b' | 'c';
 }
 
-const { nombre, rol, src, poster } = Astro.props;
+const { nombre, rol, src, poster, duracion, caratula = 'a' } = Astro.props;
+const conPoster = !!poster && caratula !== 'b';
 ---
 
 <figure class="video-testimonio relative">
-	<div class="frame relative aspect-[9/16] overflow-hidden rounded-2xl" data-src={src} data-poster={poster}>
+	<div class="frame relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink" data-src={src} data-nombre={nombre} data-caratula={caratula} data-estado="inicio">
 		<button
 			type="button"
-			class="cover absolute inset-0 flex w-full flex-col items-start justify-end p-7 text-left disabled:cursor-default"
+			class:list={['cover absolute inset-0 z-10 flex w-full flex-col items-start justify-end p-7 text-left disabled:cursor-default', !conPoster && 'cover-azul']}
 			aria-label={src ? `Reproducir el testimonio de ${nombre}, ${rol}` : `Testimonio de ${nombre}: video pendiente`}
 			disabled={!src}
 		>
-			{poster && <img src={poster} alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />}
-						<span class="play absolute left-1/2 top-[42%] grid -translate-x-1/2 -translate-y-1/2 h-[4.5rem] w-[4.5rem] place-items-center self-center rounded-full bg-paper text-navy-deep">
+			{
+				conPoster && (
+					<Image
+						src={poster!}
+						alt=""
+						widths={[360, 540]}
+						sizes="(min-width: 768px) 25rem, 100vw"
+						format="webp"
+						quality={82}
+						class="poster absolute inset-0 h-full w-full object-cover"
+						loading="lazy"
+						decoding="async"
+					/>
+				)
+			}
+			{caratula === 'c' && <span class="sombra pointer-events-none absolute inset-x-0 bottom-0 h-[62%]" aria-hidden="true" />}
+			<span class="play absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 h-[4.5rem] w-[4.5rem] place-items-center rounded-full bg-paper text-navy-deep">
 				<Icon name="play" class="icon ml-1 h-7 w-7" strokeWidth={2} />
 			</span>
-			<span class="relative">
-				<span class="display block text-[3.2rem] leading-[0.9] text-paper">{nombre}</span>
-				<span class="mt-1 block text-lg font-semibold leading-tight text-pale">{rol}</span>
-				{!src && <span class="mt-4 block font-mono text-[0.8rem] text-pale">Video pendiente</span>}
-			</span>
+			{
+				caratula === 'a' && poster ? (
+					duracion && (
+						<span class="relative inline-flex items-center gap-1.5 rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-xs text-paper">
+							<Icon name="volume2" class="icon h-3.5 w-3.5" strokeWidth={2} />
+							<span data-pildora>{duracion}</span>
+						</span>
+					)
+				) : (
+					<span class="info relative">
+						<span class="display block text-[3.2rem] leading-[0.9] text-paper">{nombre}</span>
+						<span class="mt-1 block text-lg font-semibold leading-tight text-pale">{rol}</span>
+						{!src && <span class="mt-4 block font-mono text-[0.8rem] text-pale">Video pendiente</span>}
+						{src && duracion && (
+							<span class="mt-4 inline-flex items-center gap-1.5 rounded-md bg-ink/80 px-2.5 py-1.5 font-mono text-xs text-paper">
+								<Icon name="volume2" class="icon h-3.5 w-3.5" strokeWidth={2} />
+								<span data-pildora>{duracion}</span>
+							</span>
+						)}
+					</span>
+				)
+			}
 		</button>
 	</div>
 	<figcaption class="sr-only">{nombre}, {rol}</figcaption>
 </figure>
 
-<style>
-	.cover {
+<style is:global>
+	.video-testimonio .cover-azul {
 		background:
 			radial-gradient(90% 55% at 100% 100%, rgb(68 77 204 / 0.5), rgb(68 77 204 / 0) 70%),
 			linear-gradient(165deg, var(--color-navy) 0%, var(--color-navy-deep) 70%);
 	}
-	.play {
+	.video-testimonio .sombra {
+		background: linear-gradient(to top, rgb(11 12 30 / 0.92) 0%, rgb(11 12 30 / 0.7) 38%, rgb(11 12 30 / 0) 100%);
+	}
+	.video-testimonio .play {
 		box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.8);
 		transition: transform 0.4s var(--ease-out-expo);
 	}
-	.cover:not(:disabled):hover .play {
-		transform: scale(1.08);
+	.video-testimonio .cover:not(:disabled):hover .play {
+		transform: translate(-50%, -50%) scale(1.08);
 	}
-	.cover:disabled .play {
+	.video-testimonio .cover:disabled .play {
 		background: rgb(242 244 245 / 0.14);
+	}
+
+	/* La carátula se va al reproducir y vuelve al pausar (menos en la versión a, que no vuelve) */
+	.video-testimonio .cover {
+		transition:
+			opacity 0.3s var(--ease-out-expo),
+			visibility 0.3s;
+	}
+	.video-testimonio .frame[data-estado='reproduciendo'] .cover,
+	.video-testimonio .frame[data-caratula='a'][data-estado='pausa'] .cover {
+		opacity: 0;
+		visibility: hidden;
+	}
+	/* En c el cuadro del póster deja paso al cuadro real donde se pausó */
+	.video-testimonio .frame[data-caratula='c'][data-estado='pausa'] .poster {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.video-testimonio .frame[data-estado='pausa'] .info {
+			animation: vt-sube 0.6s var(--ease-out-expo) both;
+		}
+		.video-testimonio .frame[data-estado='pausa'] .sombra {
+			animation: vt-aparece 0.45s ease both;
+		}
+		.video-testimonio .frame[data-estado='pausa'] .play {
+			animation: vt-pop 0.5s var(--ease-out-expo) 0.08s both;
+		}
+	}
+	@keyframes vt-sube {
+		from { opacity: 0; transform: translateY(1.25rem); }
+		to { opacity: 1; transform: none; }
+	}
+	@keyframes vt-aparece {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+	@keyframes vt-pop {
+		from { opacity: 0; scale: 0.8; }
+		to { opacity: 1; scale: 1; }
 	}
 </style>
 
 <script>
+	// El video se crea recién al tocar: antes no se descarga nada más que el póster.
+	// Un solo video suena a la vez y se pausa solo cuando sale de pantalla; al pausar vuelve la carátula.
+	const todos = () => document.querySelectorAll<HTMLVideoElement>('.video-testimonio video');
+	const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
 	document.querySelectorAll<HTMLElement>('.video-testimonio .frame').forEach((frame) => {
 		const button = frame.querySelector<HTMLButtonElement>('.cover');
 		const src = frame.dataset.src;
 		if (!button || !src) return;
+		const pildora = frame.querySelector<HTMLElement>('[data-pildora]');
+		let video: HTMLVideoElement | null = null;
+
+		const crear = () => {
+			const v = document.createElement('video');
+			v.src = src;
+			v.controls = true;
+			v.playsInline = true; // en iPhone se reproduce dentro de la tarjeta, no a pantalla completa
+			v.preload = 'auto';
+			v.setAttribute('controlslist', 'nodownload');
+			const poster = frame.querySelector<HTMLImageElement>('.poster');
+			if (poster) v.poster = poster.currentSrc || poster.src;
+			v.className = 'absolute inset-0 h-full w-full bg-ink object-cover';
+			v.setAttribute('aria-label', `Testimonio de ${frame.dataset.nombre}`);
+			frame.appendChild(v);
+
+			v.addEventListener('playing', () => {
+				frame.dataset.estado = 'reproduciendo';
+				v.controls = true;
+			});
+			v.addEventListener('play', () => todos().forEach((o) => o !== v && o.pause()));
+			v.addEventListener('pause', () => {
+				frame.dataset.estado = 'pausa';
+				// Con carátula encima no se ven los controles nativos; al tocar la carátula vuelve a reproducir
+				if (frame.dataset.caratula !== 'a') v.controls = false;
+				if (pildora) pildora.textContent = v.ended ? 'Volver a ver' : `Seguir desde ${mmss(v.currentTime)}`;
+			});
+			new IntersectionObserver(([e]) => !e.isIntersecting && !v.paused && v.pause(), { threshold: 0.2 }).observe(v);
+			v.addEventListener('error', () => {
+				const aviso = document.createElement('p');
+				aviso.className = 'absolute inset-x-0 bottom-0 z-20 bg-ink/85 p-4 text-sm text-paper';
+				aviso.textContent = 'No pudimos cargar el video. Probá de nuevo en un momento.';
+				frame.appendChild(aviso);
+			});
+			return v;
+		};
+
 		button.addEventListener('click', () => {
-			const video = document.createElement('video');
-			video.src = src;
-			video.controls = true;
-			video.playsInline = true;
-			video.autoplay = true;
-			video.preload = 'auto';
-			if (frame.dataset.poster) video.poster = frame.dataset.poster;
-			video.className = 'absolute inset-0 h-full w-full object-cover bg-ink';
-			frame.appendChild(video);
-			button.remove();
-			video.focus();
+			video ??= crear();
+			frame.dataset.estado = 'reproduciendo'; // la carátula se va ya; el póster del video evita el parpadeo
+			// El toque es el gesto del usuario: arranca con audio. Si el navegador lo frena, quedan los controles.
+			video.play().catch(() => {});
+			video.focus({ preventScroll: true });
 		});
 	});
 </script>

@@ -83,16 +83,17 @@ components:
     padding: "0 1.6rem"
     height: "3.5rem"
   button-primary-hover:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.navy-deep}"
-  button-ghost:
+    backgroundColor: "{colors.red-deep}"
+    textColor: "#ffffff"
+  button-glass:
+    backgroundColor: "rgb(19 22 61 / 0.45)"
     textColor: "{colors.paper}"
     rounded: "{rounded.button}"
     padding: "0 1.6rem"
     height: "3.5rem"
-  button-ghost-hover:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.navy-deep}"
+  button-glass-hover:
+    backgroundColor: "rgb(255 255 255 / 0.18)"
+    textColor: "{colors.paper}"
   button-ghost-dark:
     textColor: "{colors.navy-deep}"
     rounded: "{rounded.button}"
@@ -118,10 +119,10 @@ components:
     backgroundColor: "{colors.red-deep}"
     textColor: "#ffffff"
   whatsapp-fab:
-    backgroundColor: "{colors.code-blue}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.full}"
-    size: "3.5rem"
+    backgroundColor: "rgb(19 22 61 / 0.62)"
+    textColor: "{colors.pale-blue}"
+    rounded: "14px"
+    size: "3rem"
   word-bar:
     backgroundColor: "{colors.bar}"
     textColor: "{colors.paper}"
@@ -168,10 +169,10 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 
 ### Primary
 - **Signal Red** (red, #eb3643): The brand red. Hero pivot-word block ("MÉTODO."), CurvedLoop separators, the red corner of the hero gradient, module-title hover, text selection.
-- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA and FAB hover, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
+- **Action Red** (red-deep, #c9202d): The darker, higher-contrast red for interaction and for red text on paper: primary button fill, header CTA hover, the single red word or line on paper sections ("mute", "Spoiler: ..."), mic-off icons in the problem scenes. The testimonial play disc is paper with a navy glyph, so the red heading word stays the only red on that screen.
 
 ### Secondary
-- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients. In the Calendly widget it is the button and chosen day colour (when their plan applies custom colours). On navy it is the CurvedLoop band fill, the WhatsApp FAB fill and the lit nodes and filled track of the Método journey line.
+- **Code Blue** (code-blue, #444dcc): Accent on paper. Mono times and meta, check and x icons, the "meses" word on the paper program card, the blue bloom in the gradients. In the Calendly widget it is the button and chosen day colour (when their plan applies custom colours). On navy it is the CurvedLoop band fill, the tint behind the WhatsApp FAB's glass plate and the lit nodes and filled track of the Método journey line.
 - **Pale Blue** (pale-blue, #d3d8ea): Secondary text on navy grounds (subtitles, list copy, FAQ answers), the "INGLÉS." word in the hero, alternate chat bubble, focus ring on dark.
 
 ### Neutral
@@ -180,13 +181,13 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 - **Indigo** (indigo, #2f2f75): The light violet ground of the removed Parte II section, kept as a reserved token for a future section (a second stage, a callout band). Today it only colours the scrollbar thumb. Parte II is deliberately not mentioned anywhere on the site: it is an optional extra, and the page sells the two programs (3 and 5 months).
 - **Ink** (ink, #0b0c1e): Footer ground and the end of the FAQ fade, shadow tint.
 - **Word Bar** (bar, #1f223a): The dark bar behind a single word on paper ("TE BLOQUEÁS.").
-- **Cold Paper** (paper, #f2f4f5): Reading-section ground (with a 6% navy-tinted noise), light text on navy, light buttons and the FAB.
+- **Cold Paper** (paper, #f2f4f5): Reading-section ground (with a 6% navy-tinted noise), light text on navy and light buttons.
 - **Paper Shade** (paper-shade, #e4e8ec): Reserved second paper tone in the theme.
 - **Lavender** (lavender, #b3b8cc): Quietest text on navy: mono module numbers, footer copy.
 - **Glitch Cyan** (glitch-cyan, #35d4dd): Exists only as the cyan half of the wordmark's offset.
 
 ### Named Rules
-**The One Red Note Rule.** Red appears as one note per screen: the action, or the pivot word. When a red primary CTA is on screen it wins, and no other red competes in that section. The hero is the one authored pair: the pinned red "MÉTODO." block and the red CTA it leads to. Secondary actions (header CTA, FAB) stay paper and turn red only on hover.
+**The One Red Note Rule.** Red appears as one note per screen: the action, or the pivot word. When a red primary CTA is on screen it wins, and no other red competes in that section. The hero is the one authored pair: the pinned red "MÉTODO." block and the red CTA it leads to. Secondary actions stay quiet: the header CTA is paper and turns red only on hover, and the WhatsApp actions (hero button, FAB) are glass and never red.
 
 **The Cold Paper Rule.** Paper sections are cool grey-white (paper) with navy-tinted grain. Never cream, never warm off-white.
 
@@ -220,7 +221,7 @@ A cold, saturated navy world with one hot red and a family of pale blue-greys fo
 
 One centred container, `min(100% - 2.5rem, 78rem)`, widening the gutter to 2.5rem per side from 768px. Sections are full-bleed colour bands with 6rem vertical padding on mobile and 8 to 9rem from md. Inside, blocks are separated by 5 to 7rem.
 
-Desktop compositions are asymmetric two-column grids (roughly 1fr to 1.6fr, 5rem gap at lg): a headline column against a ruled list, or a photo against copy. Lists are three to five hairline-ruled rows (1.75 to 2.25rem vertical padding) with a fixed-width lead column (time, number or icon disc) and a copy column. Program and "qué es / qué no es" pairs sit in two equal columns with a 1.5rem gap. Everything stacks to a single column below lg; the testimonial videos become a horizontal snap row (78% then 46% columns) below md; hero CTAs stack full-width below sm.
+Desktop compositions are asymmetric two-column grids (roughly 1fr to 1.6fr, 5rem gap at lg): a headline column against a ruled list, or a photo against copy. Lists are three to five hairline-ruled rows (1.75 to 2.25rem vertical padding) with a fixed-width lead column (time, number or icon disc) and a copy column. Program and "qué es / qué no es" pairs sit in two equal columns with a 1.5rem gap. Everything stacks to a single column below lg; the testimonial videos become a full-width sticky stack below md (each card covers the previous one as you scroll); hero CTAs stack full-width below sm.
 
 The hero fills the viewport (`min-h-dvh`) with the floating header laid over it, headline left-aligned and vertically centred, with a mono status row pinned to its bottom edge.
 
@@ -231,27 +232,27 @@ Método is a two-part block on navy: a two-column opening (headline against the 
 Depth is mostly tonal: alternating navy and paper bands, and navy cards on paper. Shadows are soft, low and navy-tinted, used only where something sits physically on top of something else.
 
 ### Shadow Vocabulary
-- **Lifted CTA** (`box-shadow: 0 10px 28px -10px rgb(11 12 30 / 0.7)`): The hero primary button over the gradient.
-- **Floating Disc** (`box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65)`): The WhatsApp FAB and the testimonial play disc (0.8 alpha).
+- **Lifted CTA** (`box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(11 12 30 / 0.22), 0 10px 24px -10px rgb(11 12 30 / 0.75)`): The hero primary button over the gradient, with a light edge on top and a dark edge below. On hover it rises 2px and the outer shadow deepens (`0 16px 28px -12px`).
+- **Glass Lift** (`box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 10px 24px -12px rgb(11 12 30 / 0.7)`): The hero WhatsApp glass button and the FAB's face.
+- **Floating Disc** (`box-shadow: 0 12px 30px -10px rgb(11 12 30 / 0.65)`): The testimonial play disc (0.8 alpha).
 - **Pinned Print** (`box-shadow: 0 18px 40px -14px rgb(11 12 30 / 0.7)`): The rotated polaroid.
 - **Bubble** (`box-shadow: 0 6px 18px -10px rgb(19 22 61 / 0.35)`): Chat bubbles on paper.
-- **Word Lift** (`box-shadow: 0 0.12em 0.4em rgb(11 12 30 / 0.35)`): The red hero word block.
 
 ### Named Rules
 **The Soft Navy Shadow Rule.** Every shadow is a negative-spread blur tinted with ink or deep navy. No hard offset shadows, no grey shadows.
 
 ## Shapes
 
-Gently rounded, never pill-everything. Buttons are 12px; nav links and the header CTA 8px; cards, photos, video frames and chat bubbles 16px; the FAB, icon discs and FAQ toggles are full circles; the polaroid and focus ring use a tight 4px. Word bars are square-cornered blocks. Lists and stats are drawn with hairline rules (white at 15 to 20% on navy, navy at 20% on paper) rather than boxes. The one tilted object is the polaroid (rotate 4deg).
+Gently rounded, never pill-everything. Buttons are 12px; nav links and the header CTA 8px; cards, photos, video frames and chat bubbles 16px; icon discs and FAQ toggles are full circles; the FAB is a 14px rounded square; the polaroid and focus ring use a tight 4px. Word bars are square-cornered blocks. Lists and stats are drawn with hairline rules (white at 15 to 20% on navy, navy at 20% on paper) rather than boxes. The one tilted object is the polaroid (rotate 4deg).
 
 ## Components
 
 ### Buttons
 Big, bold and few: two per action row at most.
 - **Shape:** gently rounded (12px), 3.5rem tall, Figtree 700 at 1.125rem, 1.6rem side padding.
-- **Primary:** Action Red fill, white text, trailing arrow. Used for the booking: hero and featured program card, both linking to the on-page calendar (#asesoria).
-- **Hover / Focus:** primary flips to paper with deep navy text and the arrow slides 4px right; all buttons press 1px down at 99% scale on active; 0.25s expo-out. Focus is a 2px pale-blue outline (navy on paper) at 3px offset.
-- **Ghost:** 1.5px paper border at 55%, paper text, fills paper on hover. Used for "Escribinos por WhatsApp" next to the primary.
+- **Primary:** Action Red fill with a faint top-to-bottom ramp (`#d62a38` to Action Red) and a light and dark inner edge, white text, trailing arrow. Used for the booking: hero and featured program card, both linking to the on-page calendar (#asesoria).
+- **Hover / Focus:** the hero primary stays red: it rises 2px, its shadow deepens and the arrow slides 4px right. The plain `.btn-primary` (Calendly fallback links) still flips to paper with deep navy text. Buttons press down at 99% scale on active; 0.25 to 0.3s expo-out. Focus is a 2px pale-blue outline (navy on paper) at 3px offset.
+- **Glass:** one frosted piece (deep navy at 45%, 12px blur with saturation 1.4, 1px white hairline at 30%, light top edge), paper text, WhatsApp glyph. On hover the fill lifts to white at 18% and the hairline to 50%. Used for "Escribinos por WhatsApp" next to the primary; it never turns red or paper, so the primary stays the only solid button. The copy keeps the channel name: "Escribinos" alone is ambiguous next to the booking button.
 - **Ghost Dark:** the paper-ground version, 1.5px deep navy border at 40%, fills deep navy on hover.
 
 ### Cards / Containers
@@ -282,7 +283,7 @@ React Bits Grainient filling the hero: deep navy to navy to indigo to code blue 
 React Bits CurvedLoop: one wave-shaped Code Blue band (`#444dcc`) on deep navy carrying "Speak smart · Work global" in Bebas caps, paper text, Signal Red separators. A `padY` prop gives the wave vertical air, since the component's horizontal edge mask would otherwise clip the crests. It sits at the bottom of the FAQ, on the seam with the footer: it is their mail sign-off, so it signs the page. The sign-off text appears nowhere else.
 
 ### WhatsApp FAB
-Round 3.5rem disc, icon only (`aria-label` "Escribinos por WhatsApp"): code-blue fill, paper glyph and 2px paper ring, Floating Disc shadow, flips to paper with a navy glyph on hover. Appears only after the hero leaves and hides over the Agenda section, where it would cover the calendar. The hero ghost button carries the same "Escribinos por WhatsApp" copy; Agenda has a quiet WhatsApp text link.
+Glass plate, 3rem, icon only (`aria-label` "Escribinos por WhatsApp"). Behind it sits a tinted glass plate (pale blue to Code Blue at 32% to 18%, 1px hairline, 8px blur) rotated -16deg; in front, a frosted face (deep navy at 62%, 10px blur, white hairline at 28%) with a pale-blue glyph. On hover or focus the plate swings to -26deg, the face shifts 2px up and right, and a small "Escribinos" label slides in to the left. Shown everywhere except the hero (which has its own WhatsApp button), including over Agenda. Same family as the hero glass button.
 
 ### Rotating Word (Agenda)
 React Bits RotatingText under the Agenda headline: "Preparate para tu próxima" in display caps, then a Signal-red-deep bar (`#c9202d`, square corners, 0.2em side padding, 0.14em from the fixed text) whose width follows the word. Letters drop in from above with a small bounce, staggered from the centre of the word (`drop`, 0.03s), one word every 1.9s: entrevista, daily, reunión, demo, presentación, llamada, review, negociación (all feminine, to agree with "próxima"). This bar is the Agenda screen's one red note. Reduced motion shows the first word still.
@@ -291,11 +292,12 @@ React Bits RotatingText under the Agenda headline: "Preparate para tu próxima" 
 The official Calendly inline embed (`CalendlyInline.astro`) in a white 16px card, lifted off the paper by a navy hairline and a soft navy shadow, so Calendly's white page joins it seamlessly on any plan. Until it loads, a still month skeleton (no shimmer); the script loads only near the viewport or on a click to #asesoria; the card keeps one fixed height (580px, down to 520px on short screens) through every step, so the section never moves: the day picker sits centred, and the time list and the form scroll inside the card; on failure, a red button to open Calendly directly. Details: CALENDLY.md.
 
 ### Chat Bubbles and Video Cards
-Testimonial messages are 16px bubbles alternating white (left) and pale blue (right) with a mono name. Video cards are 9:16 navy-gradient frames with the name in display caps and a centred play disc; the video loads only on click.
+Written testimonials are WhatsApp-style chats with no card per person: a round initial avatar and the name, then 16px white bubbles stacked tight (a 0.2rem gap, corners squared where messages run together, only the first carries the tail). Time and double ticks float at the end of the person's last bubble and turn from grey to Code Blue once "read". On md+ it is a three-column wall that types itself in once, person by person (typing dots, then the bubbles); below md it is a fixed-height live chat window that starts already loaded with two testimonials and keeps adding the rest, pushing older ones up under a fade. Both reserve their full height from the first render, so nothing here ever moves the page. Video cards are 9:16 navy-gradient frames with the name in display caps and a centred play disc; the video loads only on click, and on mobile they stack full-width.
 
 ## Do's and Don'ts
 
 ### Do:
+- **Do** use glass only where something floats over a changing ground (the navbar, the hero WhatsApp button, the FAB); keep it deep navy tinted so glyphs hold contrast on paper and on navy.
 - **Do** keep paper sections on Cold Paper (#f2f4f5) with the navy-tinted grain.
 - **Do** give each screen one red note, and let the red primary CTA own it when present.
 - **Do** put a dark bar behind single words for emphasis ("TE BLOQUEÁS.", "BUG"); in the hero, "MÉTODO." carries the red version.
@@ -313,6 +315,8 @@ Testimonial messages are 16px bubbles alternating white (left) and pale blue (ri
 - **Don't** add a second CurvedLoop marquee or use the Grainient outside the hero.
 - **Don't** place a second red element in a section whose red CTA is visible.
 - **Don't** use hard offset shadows or grey shadows.
+- **Don't** put a blurred shadow on the "MÉTODO." block: over the red of the gradient it reads as a dark rectangle with straight edges.
+- **Don't** make the red primary translucent or turn it paper on hover; solid red is what marks the main action.
 - **Don't** loop the journey line; it plays once and stays complete.
 - **Don't** use gradient text.
 
