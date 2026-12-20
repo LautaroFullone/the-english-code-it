@@ -171,10 +171,15 @@ const preguntas = [
 	}
 	.fq .ans {
 		max-width: 40rem;
-		padding: 0 3rem 1.75rem 0;
+		padding: 0 0 1.5rem 0;
 		font-size: 1.125rem;
 		line-height: 1.625;
 		color: var(--color-pale);
+	}
+	@media (min-width: 768px) {
+		.fq .ans {
+			padding: 0 3rem 1.75rem 0;
+		}
 	}
 
 	/* Línea azul que se dibuja sobre la fila: un tramo al apuntarla, completa al abrirla */
