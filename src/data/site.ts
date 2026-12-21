@@ -10,8 +10,8 @@ export const site = {
   // Todos los botones de "Agendá" bajan acá, al calendario integrado.
   agenda: '#asesoria',
   // WhatsApp de Tati y Vicky: +54 9 11 2294-2976 (formato wa.me: país + 9 + área + número, solo dígitos).
-  // Un solo mensaje para todos los botones. El emoji se codifica con encodeURIComponent.
-  whatsapp: `https://wa.me/5491122942976?text=${encodeURIComponent('Hola! Me gustaría consultarles sobre el programa T-TECH 💻')}`,
+  // Un solo mensaje para todos los botones. Sin emojis: WhatsApp Web/Desktop los rompe (�) en el texto precargado de wa.me.
+  whatsapp: `https://wa.me/5491122942976?text=${encodeURIComponent('Hola! Me gustaría consultarles sobre el programa T-TECH')}`,
   signature: 'Speak Smart. Work Global.'
 };
 
